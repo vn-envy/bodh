@@ -3,121 +3,153 @@
  * frame is one sentence and one picture; the last frame always holds the answer.
  */
 import { BAR, DEEP, HIGH, ON_TRAY, balls, bar, length, rowZ, toneOf, tray, type Block } from "./blocks.ts";
-import { formatAsIs as show, formatMixed, fraction, isWhole, lcm, simplify, withDenominator, type Fraction } from "./fraction.ts";
+import { formatAsIs as show, formatMixed, fraction, isWhole, lcm, multiply, simplify, withDenominator, type Fraction } from "./fraction.ts";
 import type { Frame } from "./lesson.ts";
 import { spelled, type Problem } from "./problem.ts";
 import { t, type Text } from "./text.ts";
 
-/** Finer cuts than this are drawn as one length; more wholes than this are described, not drawn. */
+/** Finer cuts than this are drawn as one length. */
 const FINEST = 24;
-const MOST_WHOLES = 4;
+/** Bars one behind the other that still read well on a phone. */
+const MOST_BARS = 8;
 
-const frame = (say: Text, ...blocks: readonly (Block | readonly Block[])[]): Frame => ({ say, scene: { blocks: blocks.flat() } });
+/** A picture; `cut` when there was not room for all of it. */
+type Picture = Readonly<{ blocks: readonly Block[]; cut: boolean }>;
+const whole = (...blocks: readonly (Block | readonly Block[])[]): Picture => ({ blocks: blocks.flat(), cut: false });
+const both = (...pictures: readonly Picture[]): Picture => ({ blocks: pictures.flatMap(({ blocks }) => blocks), cut: pictures.some(({ cut }) => cut) });
+
+const frame = (say: Text, picture: Picture): Frame => ({
+  say: picture.cut ? t(`${say.hi} तस्वीर में सिर्फ़ शुरू की पट्टियाँ हैं।`, `${say.en} The picture shows only the first bars.`) : say,
+  scene: { blocks: picture.blocks },
+});
 const wholesFor = (value: Fraction) => Math.max(1, Math.ceil(value.n / value.d));
+const ids = (name: string, count: number) => Array.from({ length: count }, (_, index) => `${name}${index}`);
+const raise = (block: Block, by = 1.1): Block => ({ ...block, at: [block.at[0], block.at[1] + by, block.at[2]] });
+/** "1 part", "2 parts". */
+const parts = (count: number) => t(`${count} ${count === 1 ? "हिस्सा" : "हिस्से"}`, `${count} part${count === 1 ? "" : "s"}`);
 
-/** `count` equal parts laid into trays in order, so pieces keep their identity as they move. */
-function laid(ids: readonly string[], size: number, options: Readonly<{ z?: number; trays?: number; named?: boolean; from?: (index: number) => string | undefined; look?: (index: number) => Block["look"]; tone?: (index: number) => Block["tone"] | undefined }> = {}): Block[] {
-  const count = options.trays ?? Math.max(1, Math.ceil(ids.length / size));
-  const blocks: Block[] = Array.from({ length: count }, (_, index) => tray(`tray-${options.z ?? 0}-${index}`, (options.z ?? 0) + rowZ(index, count)));
-  ids.forEach((id, index) => {
-    const whole = Math.floor(index / size);
-    const [piece] = bar({ id, parts: size, take: 1, left: -BAR / 2 + (BAR / size) * (index % size), y: ON_TRAY, z: (options.z ?? 0) + rowZ(whole, count), named: options.named && size <= 12 });
-    blocks.push({ ...piece, id, tone: options.tone?.(index) ?? piece.tone, look: options.look?.(index), from: options.from?.(index) });
+type Options = Readonly<{
+  z?: number;
+  /** The most bars to draw. */
+  bars?: number;
+  from?: (index: number) => string | undefined;
+  look?: (index: number) => Block["look"];
+  tone?: (index: number) => Block["tone"] | undefined;
+}>;
+
+/** Equal parts laid into trays in order, so pieces keep their identity as they move. */
+function laid(names: readonly string[], size: number, { z = 0, bars = MOST_BARS, from, look, tone }: Options = {}): Picture {
+  const needed = Math.max(1, Math.ceil(names.length / size));
+  const count = Math.min(needed, bars);
+  const pieces = names.slice(0, count * size).map((id, index): Block => {
+    const at = z + rowZ(Math.floor(index / size), count);
+    const [piece] = bar({ id, parts: size, take: 1, left: -BAR / 2 + (BAR / size) * (index % size), y: ON_TRAY, z: at, named: size <= 12 });
+    return { ...piece, id, tone: tone?.(index) ?? piece.tone, look: look?.(index), tag: look?.(index) === "ghost" ? undefined : piece.tag, from: from?.(index) };
   });
-  return blocks;
+  return { blocks: [...Array.from({ length: count }, (_, index) => tray(`tray-${z}-${index}`, z + rowZ(index, count))), ...pieces], cut: needed > count };
 }
 
-const ids = (name: string, count: number) => Array.from({ length: count }, (_, index) => `${name}${index}`);
-
 /** One amount in its trays: separate parts when they can be seen, otherwise one length with its name. */
-function amount(name: string, value: Fraction, z = 0, from?: (index: number) => string | undefined): Block[] {
-  const wholes = wholesFor(value);
-  if (value.d <= FINEST) return laid(ids(name, value.n), value.d, { z, named: true, from });
-  return Array.from({ length: wholes }, (_, index) => {
-    const here = Math.min(1, value.n / value.d - index);
-    const at = z + rowZ(index, wholes);
-    return [tray(`tray-${name}-${index}`, at), length(`${name}long${index}`, here, { y: ON_TRAY, z: at, tone: "d5", tag: index === 0 ? show(value) : undefined })];
-  }).flat();
+function amount(name: string, value: Fraction, options: Options = {}): Picture {
+  if (value.d <= FINEST) return laid(ids(name, value.n), value.d, options);
+  const { z = 0, bars = MOST_BARS } = options;
+  const count = Math.min(wholesFor(value), bars);
+  return {
+    cut: wholesFor(value) > count,
+    blocks: Array.from({ length: count }, (_, index) => {
+      const at = z + rowZ(index, count);
+      return [tray(`tray-${name}-${index}`, at), length(`${name}long${index}`, Math.min(1, value.n / value.d - index), { y: ON_TRAY, z: at, tone: "d5", tag: index === 0 ? show(value) : undefined })];
+    }).flat(),
+  };
 }
 
 /** Two amounts, one behind the other. */
-function pair(a: Fraction, b: Fraction, from?: Readonly<{ a: (index: number) => string; b: (index: number) => string }>): Block[] {
-  const [back, front] = [wholesFor(a), wholesFor(b)];
-  const total = back + front;
-  const middle = (first: number, count: number) => rowZ(first + (count - 1) / 2, total);
-  return [...amount("a", a, middle(0, back), from?.a), ...amount("b", b, middle(back, front), from?.b)];
+function pair(a: Fraction, b: Fraction, from?: Readonly<{ a: (index: number) => string; b: (index: number) => string }>): Picture {
+  const crowded = wholesFor(a) + wholesFor(b) > MOST_BARS + 1;
+  const [back, front] = [a, b].map((value) => crowded ? Math.min(wholesFor(value), MOST_BARS / 2) : wholesFor(value));
+  const middle = (first: number, count: number) => rowZ(first + (count - 1) / 2, back + front);
+  return both(amount("a", a, { z: middle(0, back), bars: back, from: from?.a }), amount("b", b, { z: middle(back, front), bars: front, from: from?.b }));
 }
-
-const seeable = (...values: readonly Fraction[]) => values.reduce((sum, value) => sum + wholesFor(value), 0) <= MOST_WHOLES + 1;
 
 function explainName(a: Fraction): Frame[] {
   if (a.n <= a.d) {
+    const cut = amount("p", fraction(a.d, a.d), { from: () => "whole" });
+    const bars = { hi: `पट्टी को ${a.d} बराबर हिस्सों में काटो। हरेक हिस्सा 1/${a.d} है।`, en: `Cut the bar into ${a.d} equal parts. Each part is 1/${a.d}.` };
     return [
-      frame(t("यह एक पूरी पट्टी है।", "This is one whole bar."), tray("tray"), bar({ id: "whole", y: ON_TRAY })),
-      frame(t(`इसे ${a.d} बराबर हिस्सों में काटो। हर हिस्सा 1/${a.d} है।`, `Cut it into ${a.d} equal parts. Each part is 1/${a.d}.`), tray("tray"), bar({ id: "p", parts: a.d, y: ON_TRAY, named: a.d <= 12, from: "whole" })),
-      frame(t(`${a.n} हिस्से लो। यही ${show(a)} है।`, `Take ${a.n} of them. That is ${show(a)}.`), tray("tray"),
-        bar({ id: "p", parts: a.d, y: ON_TRAY, named: a.d <= 12 }).map((block, index) => index < a.n ? { ...block, at: [block.at[0], block.at[1] + 1.1, block.at[2]] as const } : { ...block, look: "dim" as const })),
+      frame(t("यह एक पूरी पट्टी है।", "This is one whole bar."), whole(tray("tray-0-0"), bar({ id: "whole", y: ON_TRAY }))),
+      ...(a.d > 1 ? [frame(bars, cut)] : []),
+      frame(t(`ऐसे ${a.n} लो। यही ${show(a)} है।`, `Take ${a.n} of them. That is ${show(a)}.`), a.d > FINEST ? amount("p", a)
+        : whole(cut.blocks.map((block, index) => index === 0 ? block : index <= a.n ? raise(block) : { ...block, look: "dim" as const }))),
     ];
   }
   const wholes = Math.floor(a.n / a.d);
   const rest = a.n % a.d;
   return [
-    frame(t(`${a.d} हिस्से मिलकर एक पूरा बनाते हैं।`, `${a.d} parts make one whole.`), amount("a", fraction(a.d, a.d))),
+    ...(a.d > 1 ? [frame(t(`${a.d} हिस्से मिलकर एक पूरा बनाते हैं।`, `${a.d} parts make one whole.`), amount("a", fraction(a.d, a.d)))] : []),
     frame(rest === 0
       ? t(`${a.n} हिस्से ${wholes} पूरे भर देते हैं: ${spelled(a)}।`, `${a.n} parts fill ${wholes} wholes: ${spelled(a)}.`)
-      : t(`${a.n} हिस्से ${wholes} पूरे भरते हैं और ${rest} बचते हैं: ${spelled(a)}।`, `${a.n} parts fill ${wholes} whole${wholes === 1 ? "" : "s"}, with ${rest} left: ${spelled(a)}.`), amount("a", a)),
+      : t(`${a.n} हिस्से: ${wholes} ${wholes === 1 ? "पूरा भरा" : "पूरे भरे"}, ${rest} ${rest === 1 ? "बचा" : "बचे"}। यानी ${spelled(a)}।`, `${a.n} parts fill ${wholes} whole${wholes === 1 ? "" : "s"}, with ${rest} left. That is ${spelled(a)}.`), amount("a", a)),
   ];
 }
 
-/** Cutting both amounts until every part is the same size. */
+/** Cutting both amounts until every part is the same size, and a sentence that says only what was really cut. */
 function recut(a: Fraction, b: Fraction) {
   const size = lcm(a.d, b.d);
   const [fineA, fineB] = [withDenominator(a, size), withDenominator(b, size)];
   const from = { a: (index: number) => `a${Math.floor(index / (size / a.d))}`, b: (index: number) => `b${Math.floor(index / (size / b.d))}` };
-  return { size, fineA, fineB, from };
+  const one = size === b.d ? a : b;
+  const name = one.d === 1 ? t("हरेक पूरे", "each whole") : t(`हरेक 1/${one.d}`, `each 1/${one.d}`);
+  const cut = size === a.d || size === b.d
+    ? t(`${name.hi} को ${size / one.d} में काटो।`, `Cut ${name.en} into ${size / one.d}.`)
+    : t(`दोनों को 1/${size} के हिस्सों में काटो।`, `Cut both into parts of 1/${size}.`);
+  return { size, fineA, fineB, from, cut };
 }
 
 function explainAdd(a: Fraction, b: Fraction): Frame[] {
-  const { size, fineA, fineB, from } = recut(a, b);
+  const { size, fineA, fineB, from, cut } = recut(a, b);
   const total = fraction(fineA.n + fineB.n, size);
   const frames: Frame[] = [];
   if (a.d === b.d) {
     frames.push(frame(t(`सारे हिस्से एक ही नाप के हैं: 1/${size}।`, `All the parts are the same size: 1/${size}.`), pair(a, b)));
   } else {
+    const [one, other] = [a, b].map(({ d }) => (d === 1 ? t("एक पूरा", "A whole") : t(`1/${d}`, `1/${d}`)));
     frames.push(
-      frame(t(`1/${a.d} और 1/${b.d} अलग नाप के हैं, इसलिए इन्हें साथ नहीं गिन सकते।`, `1/${a.d} and 1/${b.d} are different sizes, so we cannot count them together.`), pair(a, b)),
-      frame(t(`दोनों को 1/${size} के हिस्सों में काटो। अब ${show(fineA)} और ${show(fineB)} हैं।`, `Cut both into parts of 1/${size}. Now we have ${show(fineA)} and ${show(fineB)}.`), pair(fineA, fineB, from)),
+      frame(t(`${one.hi} और ${other.hi === "एक पूरा" ? "पूरा" : other.hi} अलग नाप के हैं, इसलिए इन्हें साथ नहीं गिन सकते।`, `${one.en} and ${other.en.replace("A", "a")} are different sizes, so we cannot count them together.`), pair(a, b)),
+      frame(t(`${cut.hi} अब ${show(fineA)} और ${show(fineB)} हैं।`, `${cut.en} Now we have ${show(fineA)} and ${show(fineB)}.`), pair(fineA, fineB, from)),
     );
   }
-  const together = [...ids("a", fineA.n), ...ids("b", fineB.n)];
   frames.push(frame(t(`अब साथ गिनो: ${fineA.n} + ${fineB.n} = ${total.n} हिस्से, यानी ${spelled(total)}।`, `Now count them together: ${fineA.n} + ${fineB.n} = ${total.n} parts. That is ${spelled(total)}.`),
-    size <= FINEST ? laid(together, size, { named: true }) : amount("a", total)));
+    size <= FINEST ? laid([...ids("a", fineA.n), ...ids("b", fineB.n)], size) : amount("a", total)));
   return frames;
 }
 
 function explainSubtract(a: Fraction, b: Fraction): Frame[] {
-  const { size, fineA, fineB, from } = recut(a, b);
+  const { size, fineA, fineB, from, cut } = recut(a, b);
   const left = fraction(fineA.n - fineB.n, size);
+  // Parts leave from the end, unless the end is outside the picture.
+  const gone = (index: number) => (wholesFor(fineA) > MOST_BARS ? index < fineB.n : index >= left.n);
   const frames: Frame[] = [frame(a.d === b.d
-    ? t(`हमारे पास 1/${size} के ${fineA.n} हिस्से हैं।`, `We have ${fineA.n} parts of 1/${size}.`)
+    ? t(`हमारे पास 1/${size} ${fineA.n === 1 ? "का" : "के"} ${parts(fineA.n).hi} ${fineA.n === 1 ? "है" : "हैं"}।`, `We have ${parts(fineA.n).en} of 1/${size}.`)
     : t(`${show(a)} में से ${show(b)} निकालना है, पर हिस्सों की नाप अलग है।`, `We want to take ${show(b)} from ${show(a)}, but the parts are different sizes.`),
   a.d === b.d ? amount("a", a) : pair(a, b))];
-  if (a.d !== b.d) frames.push(frame(t(`दोनों को 1/${size} के हिस्सों में काटो: ${show(fineA)} और ${show(fineB)}।`, `Cut both into parts of 1/${size}: ${show(fineA)} and ${show(fineB)}.`), pair(fineA, fineB, from)));
-  frames.push(frame(t(`${fineB.n} हिस्से निकालो। ${left.n} बचे: ${spelled(left)}।`, `Take ${fineB.n} away. ${left.n} ${left.n === 1 ? "is" : "are"} left: ${spelled(left)}.`),
-    size <= FINEST ? laid(ids("a", fineA.n), size, { named: true, look: (index) => index >= left.n ? "ghost" : undefined }) : amount("a", left)));
+  if (a.d !== b.d) frames.push(frame(t(`${cut.hi} अब ${show(fineA)} और ${show(fineB)} हैं।`, `${cut.en} Now we have ${show(fineA)} and ${show(fineB)}.`), pair(fineA, fineB, from)));
+  frames.push(frame(left.n === 0
+    ? t(`${parts(fineB.n).hi} निकालो। कुछ नहीं बचा: 0।`, `Take ${fineB.n} away. Nothing is left: 0.`)
+    : t(`${parts(fineB.n).hi} निकालो। ${left.n} ${left.n === 1 ? "बचा" : "बचे"}: ${spelled(left)}।`, `Take ${fineB.n} away. ${left.n} ${left.n === 1 ? "is" : "are"} left: ${spelled(left)}.`),
+  size <= FINEST ? laid(ids("a", fineA.n), size, { look: (index) => (gone(index) ? "ghost" : undefined) }) : amount("a", left)));
   return frames;
 }
 
+/** Lots of the same amount, laid end to end; neighbouring lots differ in colour so they can be counted. */
 function explainCopies(times: number, a: Fraction): Frame[] {
   const total = fraction(times * a.n, a.d);
-  const each = wholesFor(a);
-  const drawn = Math.min(times, Math.max(1, Math.floor(MOST_WHOLES / each)));
-  const rows = Array.from({ length: drawn }, (_, copy) => laid(ids(`c${copy}-`, a.n), a.d, { z: rowZ(copy * each + (each - 1) / 2, drawn * each), named: true })).flat();
-  const first = frame(t(`एक बार में ${a.n} हिस्से हैं, हर एक 1/${a.d} का।`, `One lot is ${a.n} part${a.n === 1 ? "" : "s"} of 1/${a.d}.`), laid(ids("c0-", a.n), a.d, { named: true }));
-  const all = frame(t(`${times} बार लो: ${times} × ${a.n} = ${total.n} हिस्से।`, `Take ${times} lots: ${times} × ${a.n} = ${total.n} parts.`), a.d <= FINEST ? rows : amount("c", a));
-  const last = t(`हिस्से की नाप नहीं बदली, सिर्फ़ गिनती बदली: ${spelled(total)}।`, `The size of a part never changed, only how many: ${spelled(total)}.`);
   const every = Array.from({ length: times }, (_, copy) => ids(`c${copy}-`, a.n)).flat();
-  return [first, all, frame(last, seeable(total) && a.d <= FINEST ? laid(every, a.d, { named: true }) : a.d <= FINEST ? rows : amount("c", a))];
+  const lots = (index: number) => (Math.floor(index / a.n) % 2 === 0 ? "pick" as const : undefined);
+  const drawn = (apart: boolean) => (a.d <= FINEST ? laid(every, a.d, { tone: apart ? lots : undefined }) : amount("c", total));
+  const frames = [frame(t(`एक बार में 1/${a.d} ${a.n === 1 ? "का" : "के"} ${parts(a.n).hi} ${a.n === 1 ? "है" : "हैं"}।`, `One lot is ${parts(a.n).en} of 1/${a.d}.`), a.d <= FINEST ? laid(ids("c0-", a.n), a.d, { tone: lots }) : amount("c", a))];
+  if (times > 1) frames.push(frame(t(`${times} बार लो: ${times} × ${a.n} = ${parts(total.n).hi}।`, `Take ${times} lots: ${times} × ${a.n} = ${parts(total.n).en}.`), drawn(true)));
+  frames.push(frame(t(`हिस्से की नाप नहीं बदली, सिर्फ़ गिनती बदली: ${spelled(total)}।`, `The size of a part never changed, only how many: ${spelled(total)}.`), drawn(false)));
+  return times > 1 ? frames : [frame(t(`1 बार ${show(a)}, यानी वही ${spelled(a)}।`, `1 lot of ${show(a)} is just ${spelled(a)}.`), drawn(false))];
 }
 
 /** Cells of a bar cut both ways: `across` parts along it and `down` parts from back to front. */
@@ -137,93 +169,112 @@ export function grid(id: string, across: number, down: number, look: (column: nu
 }
 
 function explainPartOfPart(a: Fraction, b: Fraction): Frame[] {
+  // Taking 1/2 of 3/2 is easier to see than taking 3/2 of 1/2.
+  if (a.n > a.d && b.n <= b.d) return explainPartOfPart(b, a);
   const product = fraction(a.n * b.n, a.d * b.d);
-  const base = tray("tray", 0, { deep: DEEP * 2 });
-  const lift = (block: Block): Block => ({ ...block, at: [block.at[0], block.at[1] + 1.1, block.at[2]] });
-  if (a.n > a.d || b.n > b.d || a.d * b.d > 60) {
+  if (b.n > b.d || product.d > 60) {
+    const fine = withDenominator(b, product.d);
     return [
       frame(t(`${show(b)} से शुरू करो।`, `Start with ${show(b)}.`), amount("b", b)),
-      frame(t(`हर हिस्से को ${a.d} में काटो, फिर ${a.n} लो।`, `Cut every part into ${a.d}, then take ${a.n} of each.`), amount("b", withDenominator(b, a.d * b.d), 0, (index) => `b${Math.floor(index / a.d)}`)),
+      frame(a.n <= a.d
+        ? t(`हरेक हिस्से को ${a.d} में काटो, और हरेक से ऐसे ${a.n} लो।`, `Cut every part into ${a.d}, and take ${a.n} of those from each.`)
+        : t(`हरेक हिस्से को ${a.d} में काटो। हरेक हिस्से के बदले ऐसे ${a.n} छोटे हिस्से लो।`, `Cut every part into ${a.d}. For each part, take ${a.n} of these small parts.`),
+      amount("s", fine, { from: (index) => `b${Math.floor(index / a.d)}`, tone: (index) => (index % a.d < a.n && a.n <= a.d ? "pick" : undefined) })),
       frame(t(`ऊपर ${a.n} × ${b.n}, नीचे ${a.d} × ${b.d}: ${spelled(product)}।`, `On top ${a.n} × ${b.n}, below ${a.d} × ${b.d}: ${spelled(product)}.`), amount("b", product)),
     ];
   }
+  const base = tray("tray", 0, { deep: DEEP * 2 });
   return [
-    frame(t(`पहले ${show(b)} लो: ${b.d} में से ${b.n} हिस्से।`, `First take ${show(b)}: ${b.n} of ${b.d} parts.`), base,
-      grid("c", b.d, 1, (column) => ({ tone: toneOf(b.d), look: column < b.n ? undefined : "dim" }))),
-    frame(t(`अब पट्टी को दूसरी तरफ़ से ${a.d} में काटो। पूरे में ${product.d} छोटे हिस्से हुए।`, `Now cut the bar the other way into ${a.d}. The whole has ${product.d} small parts.`), base,
-      grid("g", b.d, a.d, (column) => ({ from: `c-${column}-0`, look: column < b.n ? undefined : "dim" }))),
-    frame(t(`उन ${show(b)} में से ${show(a)} उठाओ: ${product.d} में से ${product.n}, यानी ${spelled(product)}।`, `Lift ${show(a)} of that ${show(b)}: ${product.n} of ${product.d}. That is ${spelled(product)}.`), base,
+    frame(t(`पट्टी को ${b.d} बराबर हिस्सों में काटो और ${b.n} लो। यह ${show(b)} है।`, `Cut the bar into ${b.d} equal parts and take ${b.n}. This is ${show(b)}.`), whole(base,
+      grid("c", b.d, 1, (column) => ({ tone: toneOf(b.d), look: column < b.n ? undefined : "dim" })))),
+    frame(t(`अब पट्टी को दूसरी तरफ़ से ${a.d} में काटो। पूरे में ${product.d} छोटे हिस्से हुए।`, `Now cut the bar the other way into ${a.d}. The whole has ${product.d} small parts.`), whole(base,
+      grid("g", b.d, a.d, (column) => ({ from: `c-${column}-0`, look: column < b.n ? undefined : "dim" })))),
+    frame(t(`उस ${show(b)} का ${show(a)} उठाओ: 1/${product.d} ${product.n === 1 ? "का" : "के"} ${parts(product.n).hi}, यानी ${spelled(product)}।`, `Lift ${show(a)} of that ${show(b)}: ${parts(product.n).en} of 1/${product.d}. That is ${spelled(product)}.`), whole(base,
       grid("g", b.d, a.d, () => ({})).map((block) => {
         const [, column, row] = block.id.split("-").map(Number);
-        return column < b.n && row < a.n ? lift({ ...block, tone: "pick" }) : { ...block, look: "dim" as const };
-      })),
+        return column < b.n && row < a.n ? raise({ ...block, tone: "pick" }) : { ...block, look: "dim" as const };
+      }))),
   ];
 }
 
-function explainShare(a: Fraction, people: number): Frame[] {
+function explainShare(a: Fraction, into: number): Frame[] {
+  if (into === 1) return [frame(t(`1 में बाँटने पर पूरा ${show(a)} एक को मिलता है।`, `Shared into 1, all of ${show(a)} goes to one.`), amount("a", a))];
   if (a.d === 1) {
-    const share = fraction(a.n, people);
-    const drawn = Math.min(a.n, MOST_WHOLES);
-    const rows = (cut: boolean, only: boolean) => Array.from({ length: drawn }, (_, row) => [
-      tray(`tray-${row}`, rowZ(row, drawn)),
-      ...bar({ id: `w${row}${cut ? "c" : ""}`, parts: cut ? people : 1, y: ON_TRAY, z: rowZ(row, drawn), named: people <= 12, from: cut && !only ? `w${row}` : undefined })
-        .map((block, index) => only ? { ...block, tone: index === 0 ? "pick" as const : block.tone, look: index === 0 ? undefined : "dim" as const } : block),
-    ]).flat();
+    const share = fraction(a.n, into);
+    const bars = Math.min(a.n, MOST_BARS);
+    const rows = (parts: number, taken = false): Picture => ({
+      cut: a.n > bars,
+      blocks: Array.from({ length: bars }, (_, row) => [
+        tray(`tray-${row}`, rowZ(row, bars)),
+        ...bar({ id: parts === 1 ? `w${row}` : `w${row}c`, parts, y: ON_TRAY, z: rowZ(row, bars), named: parts <= 12, from: parts > 1 && !taken ? `w${row}` : undefined })
+          .map((block, index): Block => (!taken ? block : index === 0 ? { ...block, tone: "pick" } : { ...block, look: "dim" })),
+      ]).flat(),
+    });
+    const wholes = t(`${a.n} ${a.n === 1 ? "पूरा" : "पूरे"}`, `${a.n} whole${a.n === 1 ? "" : "s"}`);
+    const cut = into <= FINEST;
     return [
-      frame(t(`${a.n} पट्टियाँ ${people} लोगों में बराबर बाँटनी हैं।`, `Share ${a.n} bars equally among ${people}.`), rows(false, false)),
-      frame(t(`हर पट्टी को ${people} बराबर हिस्सों में काटो।`, `Cut every bar into ${people} equal parts.`), rows(true, false)),
-      frame(t(`एक को हर पट्टी से एक हिस्सा: 1/${people} के ${a.n}, यानी ${spelled(share)}।`, `One person gets one part from every bar: ${a.n} of 1/${people}. That is ${spelled(share)}.`), rows(true, true)),
+      frame(t(`एक पट्टी यानी 1 पूरा। ${wholes.hi} ${into} में बराबर ${a.n === 1 ? "बाँटना है" : "बाँटने हैं"}।`, `One bar is 1 whole. Share ${wholes.en} equally into ${into}.`), rows(1)),
+      ...(cut ? [frame(t(`हरेक पूरे को ${into} बराबर हिस्सों में काटो।`, `Cut every whole into ${into} equal parts.`), rows(into))] : []),
+      frame(t(`हरेक पूरे से 1/${into} लो: ऐसे ${parts(a.n).hi}, यानी ${spelled(share)}।`, `Take 1/${into} from every whole: ${parts(a.n).en} like that. That is ${spelled(share)}.`), cut ? rows(into, true) : amount("s", share)),
     ];
   }
-  const fine = fraction(a.n * people, a.d * people);
-  const share = fraction(a.n, a.d * people);
+  const fine = fraction(a.n * into, a.d * into);
+  const share = fraction(a.n, fine.d);
   return [
-    frame(t(`${show(a)} को ${people} बराबर हिस्सों में बाँटना है।`, `Share ${show(a)} equally into ${people}.`), amount("a", a)),
-    frame(t(`हर हिस्से को ${people} में काटो। अब छोटा हिस्सा 1/${fine.d} है।`, `Cut every part into ${people}. Now a small part is 1/${fine.d}.`), amount("a", fine, 0, (index) => `a${Math.floor(index / people)}`)),
-    frame(t(`एक के पास 1/${fine.d} के ${a.n}: ${spelled(share)}।`, `Each share gets ${a.n} of 1/${fine.d}: ${spelled(share)}.`),
-      fine.d <= FINEST ? laid(ids("a", fine.n), fine.d, { named: true, tone: (index) => index % people === 0 ? "pick" : undefined, look: (index) => index % people === 0 ? undefined : "dim" }) : amount("a", share)),
+    frame(t(`${show(a)} को ${into} में बराबर बाँटना है।`, `Share ${show(a)} equally into ${into}.`), amount("a", a)),
+    frame(t(`हरेक हिस्से को ${into} में काटो। अब छोटा हिस्सा 1/${fine.d} है।`, `Cut every part into ${into}. Now a small part is 1/${fine.d}.`), amount("s", fine, { from: (index) => `a${Math.floor(index / into)}` })),
+    frame(t(`हरेक से 1 छोटा हिस्सा लो: 1/${fine.d} ${a.n === 1 ? "का" : "के"} ${parts(a.n).hi}, यानी ${spelled(share)}।`, `Take 1 small part from each: ${parts(a.n).en} of 1/${fine.d}. That is ${spelled(share)}.`),
+      fine.d <= FINEST ? amount("s", fine, { tone: (index) => (index % into === 0 ? "pick" : undefined), look: (index) => (index % into === 0 ? undefined : "dim") }) : amount("s", share)),
   ];
+}
+
+/** Every second group is lifted, what is left over is paler, and the places its group still needs are outlined. */
+function inGroups(have: number, need: number, size: number): Picture {
+  const full = Math.floor(have / need);
+  const picture = laid([...ids("a", have), ...ids("empty", Math.ceil(have / need) * need - have)], size, {
+    tone: (index) => (index < full * need && Math.floor(index / need) % 2 === 0 ? "pick" : undefined),
+    look: (index) => (index >= have ? "ghost" : full > 0 && index >= full * need ? "dim" : undefined),
+  });
+  return { ...picture, blocks: picture.blocks.map((block) => (block.tone === "pick" ? raise(block, 0.7) : block)) };
 }
 
 function explainFit(a: Fraction, b: Fraction): Frame[] {
   const { size, fineA, fineB, from } = recut(a, b);
-  const answer = fraction(fineA.n, fineB.n);
-  const full = Math.floor(fineA.n / fineB.n);
-  const left = fineA.n % fineB.n;
-  const count = left === 0
-    ? t(`${fineA.n} हिस्से, हर समूह में ${fineB.n}: ${full} समूह बने। जवाब: ${full}।`, `${fineA.n} parts, ${fineB.n} in each group: that makes ${full} group${full === 1 ? "" : "s"}. The answer is ${full}.`)
-    : full === 0
-      ? t(`एक समूह को ${fineB.n} हिस्से चाहिए, हमारे पास ${left} हैं: ${spelled(answer)} समूह।`, `One group needs ${fineB.n} parts and we have ${left}: ${spelled(answer)} of a group.`)
-      : t(`${full} पूरे समूह, और ${left} हिस्से बचे, जो एक समूह का ${show(fraction(left, fineB.n))} हैं: ${formatMixed(answer)}।`, `${full} full group${full === 1 ? "" : "s"}, and ${left} left, which is ${show(fraction(left, fineB.n))} of a group: ${formatMixed(answer)}.`);
-  if (!seeable(a) || size > FINEST) {
+  const [have, need] = [fineA.n, fineB.n];
+  const answer = fraction(have, need);
+  const [full, left] = [Math.floor(have / need), have % need];
+  const asks = t(`${show(a)} में ${show(b)} कितनी बार आता है?`, `How many times does ${show(b)} fit in ${show(a)}?`);
+  if (size > FINEST || Math.ceil((full + 1) * need / size) > MOST_BARS) {
+    // Too much to draw: see how many fit in one whole, then take that many for every whole.
     const inOne = fraction(b.d, b.n);
+    const one = b.d <= FINEST && b.n <= b.d ? inGroups(b.d, b.n, b.d) : amount("b", b);
     return [
-      frame(t(`पहले एक पूरे में देखो: ${show(b)} कितनी बार आता है?`, `First look at one whole: how many times does ${show(b)} fit?`), amount("b", fraction(b.d <= FINEST ? b.d : 1, b.d <= FINEST ? b.d : 1))),
-      frame(t(`एक पूरे में ${spelled(inOne)} बार। हमारे पास ${show(a)} है, तो ${show(a)} × ${show(simplify(inOne))} = ${spelled(answer)}।`, `${spelled(inOne)} times in one whole. We have ${show(a)}, so ${show(a)} × ${show(simplify(inOne))} = ${spelled(answer)}.`),
-        amount("b", fraction(b.d <= FINEST ? b.d : 1, b.d <= FINEST ? b.d : 1))),
+      frame(asks, pair(a, b)),
+      frame(t(`पहले 1 पूरे में देखो: ${show(b)} वहाँ ${spelled(inOne)} बार आता है।`, `First look at 1 whole: ${show(b)} fits ${spelled(inOne)} times.`), one),
+      frame(t(`हमारे पास ${show(a)} है: ${show(a)} × ${show(simplify(inOne))} = ${spelled(multiply(a, inOne))}।`, `We have ${show(a)}: ${show(a)} × ${show(simplify(inOne))} = ${spelled(multiply(a, inOne))}.`), amount("a", a)),
     ];
   }
-  const frames = [frame(t(`${show(a)} में ${show(b)} कितनी बार समाता है?`, `How many times does ${show(b)} fit into ${show(a)}?`), pair(a, b))];
-  if (a.d !== b.d) frames.push(frame(t(`दोनों को 1/${size} के हिस्सों में काटो: ${fineA.n} हिस्से, और हर समूह में ${fineB.n}।`, `Cut both into parts of 1/${size}: ${fineA.n} parts, and ${fineB.n} in each group.`), pair(fineA, fineB, from)));
-  frames.push(frame(count, laid(ids("a", fineA.n), size, {
-    named: true,
-    tone: (index) => Math.floor(index / fineB.n) % 2 === 0 ? "pick" : undefined,
-    look: (index) => index >= full * fineB.n ? "dim" : undefined,
-  })));
+  const frames = [frame(asks, pair(a, b))];
+  if (a.d !== b.d) frames.push(frame(t(`दोनों को 1/${size} के टुकड़ों में काटो: हमारे पास ${have}, और हरेक समूह में ${need}।`, `Cut both into pieces of 1/${size}: we have ${have}, and each group has ${need}.`), pair(fineA, fineB, from)));
+  frames.push(frame(left === 0
+    ? t(`${have} टुकड़े, हरेक समूह में ${need}: ${full} समूह ${full === 1 ? "बना" : "बने"}। जवाब: ${full}।`, `${have} piece${have === 1 ? "" : "s"} with ${need} in each group: that makes ${full} group${full === 1 ? "" : "s"}. The answer is ${full}.`)
+    : full === 0
+      ? t(`एक समूह को ${need} टुकड़े चाहिए, हमारे पास ${have} ${have === 1 ? "है" : "हैं"}। जवाब: एक समूह का ${spelled(answer)}।`, `One group needs ${need} pieces and we have ${have}. The answer is ${spelled(answer)} of a group.`)
+      : t(`पूरे समूह: ${full}। बचे हुए टुकड़े: ${left}, जो एक समूह का ${show(fraction(left, need))} है। जवाब: ${formatMixed(answer)}।`, `Full groups: ${full}. Pieces left: ${left}, which is ${show(fraction(left, need))} of a group. The answer is ${formatMixed(answer)}.`), inGroups(have, need, size)));
   return frames;
 }
 
 function explainCompare(a: Fraction, b: Fraction): Frame[] {
   const order = a.n * b.d - b.n * a.d;
   const more = order === 0 ? t(`दोनों बराबर हैं: ${show(a)} = ${show(b)}।`, `They are the same amount: ${show(a)} = ${show(b)}.`)
-    : order > 0 ? t(`${show(a)} ज़्यादा है।`, `${show(a)} is more.`) : t(`${show(b)} ज़्यादा है।`, `${show(b)} is more.`);
-  const both = (first: Text) => t(`${first.hi} ${more.hi}`, `${first.en} ${more.en}`);
-  if (a.d === b.d) return [frame(both(t("हिस्सों की नाप एक जैसी है, इसलिए गिनती देखो।", "The parts are the same size, so look at how many.")), pair(a, b))];
-  if (a.n === b.n) return [frame(both(t(`दोनों में ${a.n} हिस्से हैं, इसलिए देखो किसका हिस्सा बड़ा है।`, `Both have ${a.n} part${a.n === 1 ? "" : "s"}, so look at whose parts are bigger.`)), pair(a, b))];
-  const { size, fineA, fineB, from } = recut(a, b);
+    : order > 0 ? t(`${show(a)} ज़्यादा है, ${show(b)} कम।`, `${show(a)} is more, ${show(b)} is less.`) : t(`${show(b)} ज़्यादा है, ${show(a)} कम।`, `${show(b)} is more, ${show(a)} is less.`);
+  const then = (first: Text) => t(`${first.hi} ${more.hi}`, `${first.en} ${more.en}`);
+  if (a.d === b.d) return [frame(then(t("हिस्सों की नाप एक जैसी है, इसलिए गिनती देखो।", "The parts are the same size, so look at how many.")), pair(a, b))];
+  if (a.n === b.n) return [frame(then(t(`दोनों में ${parts(a.n).hi} ${a.n === 1 ? "है" : "हैं"}, इसलिए देखो किसका हिस्सा बड़ा है।`, `Both have ${parts(a.n).en}, so look at whose parts are bigger.`)), pair(a, b))];
+  const { fineA, fineB, from, cut } = recut(a, b);
   return [
-    frame(t("पट्टियाँ एक ही नाप की हैं, पर हिस्से अलग हैं।", "The bars are the same size, but the parts are different."), pair(a, b)),
-    frame(both(t(`दोनों को 1/${size} में काटो: ${show(fineA)} और ${show(fineB)}।`, `Cut both into 1/${size}: ${show(fineA)} and ${show(fineB)}.`)), pair(fineA, fineB, from)),
+    frame(t("पट्टियाँ एक ही नाप की हैं, पर हिस्से अलग नाप के हैं।", "The bars are the same size, but the parts are different sizes."), pair(a, b)),
+    frame(then(t(`${cut.hi} अब ${show(fineA)} और ${show(fineB)} हैं।`, `${cut.en} Now we have ${show(fineA)} and ${show(fineB)}.`)), pair(fineA, fineB, from)),
   ];
 }
 
@@ -231,28 +282,32 @@ function explainOf(a: Fraction, n: number): Frame[] {
   if (n % a.d !== 0 || a.n > a.d) return explainCopies(n, a);
   const each = n / a.d;
   const answer = each * a.n;
-  if (n > 40) return [frame(t(`${n} को ${a.d} बराबर समूहों में बाँटो: हर समूह में ${each}। ${a.n} समूह लो: ${answer}।`, `Share ${n} into ${a.d} equal groups: ${each} in each. Take ${a.n}: ${answer}.`), amount("a", a))];
+  const groups = t(`${a.n} समूह लो: ${a.n} × ${each} = ${answer}।`, `Take ${a.n} group${a.n === 1 ? "" : "s"}: ${a.n} × ${each} = ${answer}.`);
+  if (n > 40) return [
+    frame(t(`एक पट्टी यानी पूरे ${n}। इसे ${a.d} बराबर हिस्सों में काटो: हरेक में ${each}।`, `One bar is all ${n}. Cut it into ${a.d} equal parts: ${each} in each.`), amount("a", fraction(a.d, a.d))),
+    frame(t(`ऐसे ${parts(a.n).hi} लो: ${a.n} × ${each} = ${answer}।`, `Take ${parts(a.n).en}: ${a.n} × ${each} = ${answer}.`), amount("a", a)),
+  ];
   return [
-    frame(t(`ये ${n} हैं।`, `Here are ${n}.`), balls("b", 1, n)),
-    frame(t(`इन्हें ${a.d} बराबर समूहों में बाँटो। हर समूह में ${each}।`, `Share them into ${a.d} equal groups. ${each} in each group.`), balls("b", a.d, each)),
-    frame(t(`${a.n} समूह लो: ${a.n} × ${each} = ${answer}।`, `Take ${a.n} group${a.n === 1 ? "" : "s"}: ${a.n} × ${each} = ${answer}.`), balls("b", a.d, each, { taken: a.n })),
+    frame(t(`ये ${n} हैं।`, `Here are ${n}.`), whole(balls("b", 1, n))),
+    frame(t(`इन्हें ${a.d} बराबर समूहों में बाँटो। हरेक समूह में ${each}।`, `Share them into ${a.d} equal groups. ${each} in each group.`), whole(balls("b", a.d, each))),
+    frame(groups, whole(balls("b", a.d, each, { taken: a.n }))),
   ];
 }
 
 function explainRename(a: Fraction, d?: number): Frame[] {
   const target = d ? fraction((a.n * d) / a.d, d) : simplify(a);
-  if (target.d === a.d) return explainName(a);
+  if (target.d === a.d) return [frame(t(`${show(a)} पहले से सबसे छोटी संख्याओं में है।`, `${show(a)} already has the smallest numbers.`), amount("a", a))];
   if (target.d > a.d) {
     const cut = target.d / a.d;
     return [
       frame(t(`यह ${show(a)} है।`, `This is ${show(a)}.`), amount("a", a)),
-      frame(t(`हर हिस्से को ${cut} में काटो। मात्रा वही है, नाम नया है: ${show(target)}।`, `Cut every part into ${cut}. The amount is the same, with a new name: ${show(target)}.`), amount("a", target, 0, (index) => `a${Math.floor(index / cut)}`)),
+      frame(t(`हरेक हिस्से को ${cut} में काटो। मात्रा वही है, नाम नया है: ${show(target)}।`, `Cut every part into ${cut}. The amount is the same, with a new name: ${show(target)}.`), amount("s", target, { from: (index) => `a${Math.floor(index / cut)}` })),
     ];
   }
   const join = a.d / target.d;
   return [
-    frame(t(`यह ${show(a)} है: छोटे-छोटे ${a.n} हिस्से।`, `This is ${show(a)}: ${a.n} small parts.`), amount("a", a)),
-    frame(t(`हर ${join} हिस्सों को जोड़कर एक बनाओ। मात्रा वही है: ${show(target)}।`, `Join every ${join} parts into one. The amount is the same: ${show(target)}.`), amount("j", target, 0, () => "a")),
+    frame(t(`यह ${show(a)} है: 1/${a.d} के ${parts(a.n).hi}।`, `This is ${show(a)}: ${parts(a.n).en} of 1/${a.d}.`), amount("a", a)),
+    frame(t(`${join}-${join} हिस्से जोड़कर एक बनाओ। मात्रा वही है: ${show(target)}।`, `Join every ${join} parts into one. The amount is the same: ${show(target)}.`), amount("j", target, { from: (index) => `a${index * join}` })),
   ];
 }
 

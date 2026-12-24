@@ -79,16 +79,25 @@ export function Parents() {
           "The order of the ideas comes from the Marble Skill Taxonomy, an open map of which idea rests on which.",
         ))}</p>
         <p className="small">
-          <a href={`${MARBLE.repository}/tree/${MARBLE.commit}`}>Marble Skill Taxonomy</a>{" · "}
+          <a href={`${MARBLE.repository}/tree/${MARBLE.commit}`}>Marble Skill Taxonomy (v1)</a>{" · © Generative Spark, Inc. (Marble) · "}
+          <a href="https://withmarble.com">withmarble.com</a>{" · "}
           <a href="https://opendatacommons.org/licenses/odbl/1-0/">{MARBLE.databaseLicense}</a>{" · "}
           <a href="https://creativecommons.org/licenses/by-sa/4.0/">{MARBLE.contentLicense}</a>{" · "}
-          {say(t("Bodh ने अपने शब्दों और चित्रों में ढाला", "adapted by Bodh into its own words and pictures"))}
+          {say(t("पाठ, चित्र और सवाल Bodh के अपने हैं", "the lessons, pictures and questions are Bodh's own"))}
         </p>
 
         <h2>{say(t("आपके बच्चे की जानकारी", "Your child's information"))}</h2>
         <p>{say(t(
-          "खाता नहीं बनता, विज्ञापन नहीं हैं, और बच्चे पर नज़र नहीं रखी जाती। सीखी हुई बातें सिर्फ़ इसी डिवाइस पर रहती हैं। अगर बच्चा सवाल की फ़ोटो लेता है या शब्दों वाला सवाल लिखता है, तो सिर्फ़ वही एक सवाल पढ़ने के लिए OpenAI को भेजा जाता है। Bodh उसे सहेजता नहीं।",
-          "There is no account, no advertising and no tracking. What your child has learned stays on this device only. If your child takes a photo of a question, or types one in words, that single question is sent to OpenAI to be read. Bodh does not store it.",
+          "खाता नहीं बनता, विज्ञापन नहीं हैं, और बच्चे पर नज़र नहीं रखी जाती। सीखी हुई बातें सिर्फ़ इसी डिवाइस पर रहती हैं। ",
+          "There is no account, no advertising and no tracking. What your child has learned stays on this device only.",
+        ))}</p>
+        <p>{say(t(
+          "कुछ साइटों पर Bodh सवाल की फ़ोटो भी पढ़ सकता है। तब पूरी फ़ोटो, या शब्दों में लिखा सवाल, पढ़ने के लिए OpenAI को भेजा जाता है, और OpenAI उसे 30 दिन तक रख सकता है। Bodh उसे सहेजता नहीं। बार-बार भेजने पर रोक के लिए Bodh आपके इंटरनेट पते का सिर्फ़ बदला हुआ, न पहचाना जा सकने वाला रूप गिनता है।",
+          "On some sites Bodh can also read a photo of a question. Then the whole photo, or a question typed in words, is sent to OpenAI to be read, and OpenAI may keep it for up to 30 days. Bodh does not store it. To limit how often this is used, Bodh counts only a scrambled form of your network address.",
+        ))}</p>
+        <p>{say(t(
+          "Bodh जब पढ़कर सुनाता है, तो वह आवाज़ कंप्यूटर या AI की होती है, किसी इंसान की नहीं।",
+          "When Bodh reads aloud, the voice comes from a computer or AI, not a person.",
         ))}</p>
         {started && (asking ? (
           <div className="does does-pair">

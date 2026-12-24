@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { describe } from "../lib/describe.ts";
 import { IDEAS } from "../lib/ideas/index.ts";
 import { mark } from "../lib/lesson.ts";
 import { IDEA_IDS } from "../lib/path.ts";
@@ -11,7 +12,7 @@ const SEEDS = Array.from({ length: 200 }, (_, seed) => seed);
 
 const DEVANAGARI = /[\u0900-\u097f]/;
 /** Second-person verbs that decide whether the child is a boy or a girl. */
-const GENDERED = /[\u0900-\u097f]*(ोगे|ोगी)(?![\u0900-\u097f])|(ते|ती|चुके|चुकी|रहे|रही|सके|सकी|के|गए|गई) हो(?![\u0900-\u097f])/;
+const GENDERED = /[\u0900-\u097f]*(ोगे|ोगी)(?![\u0900-\u097f])|(ते|ती|चुके|चुकी|रहे|रही|सके|सकी|के|गए|गई) हो(?![\u0900-\u097f])|(ते|ती) (रहो|जाओ)/;
 
 function goodText(text, where) {
   assert.ok(text?.hi?.trim() && text?.en?.trim(), `${where}: needs Hindi and English`);
@@ -39,6 +40,7 @@ function goodScene(scene, where) {
     assert.ok(reach(block, 1)[0] >= -0.01, `${where}: ${block.id} is under the table`);
     assert.ok((block.tag ?? "").length <= 7, `${where}: tag too long: ${block.tag}`);
   }
+  goodText(describe(scene), `${where}, described`);
   const wide = [0, 2].map((axis) => Math.max(...blocks.map((block) => reach(block, axis)[1])) - Math.min(...blocks.map((block) => reach(block, axis)[0])));
   assert.ok(wide[0] <= 44 && wide[1] <= 32, `${where}: ${wide.map(Math.round)} is too big for a phone`);
   const bodies = blocks.filter(({ look, tone }) => look !== "ghost" && tone !== "mark");

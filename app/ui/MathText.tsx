@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 
-const FRACTION = /(\d+ )?(\d+|\?)\/(\d+|\?)/g;
+/** A fraction, with any mark that follows it, so a full stop never starts a line. */
+const FRACTION = /(\d+ )?(\d+|\?)\/(\d+|\?)([.,:;?!।)”]*)/g;
 
 export function Fraction({ whole, top, bottom }: { whole?: string; top: string; bottom: string }) {
   return (
@@ -17,7 +18,7 @@ export function MathText({ children }: { children: string }) {
   let from = 0;
   for (const match of children.matchAll(FRACTION)) {
     parts.push(children.slice(from, match.index));
-    parts.push(<Fraction whole={match[1]?.trim()} top={match[2]} bottom={match[3]} />);
+    parts.push(<span className="fraction-line"><Fraction whole={match[1]?.trim()} top={match[2]} bottom={match[3]} />{match[4]}</span>);
     from = match.index + match[0].length;
   }
   parts.push(children.slice(from));

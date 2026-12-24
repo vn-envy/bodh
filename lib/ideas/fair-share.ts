@@ -2,15 +2,9 @@ import { BAR, HIGH, ON_TRAY, ROW, bar, rowZ, tray, trays, type Block, type Scene
 import { explain } from "../explain.ts";
 import { formatMixed, fraction } from "../fraction.ts";
 import { tasks, type Frame, type Idea, type Question, type Slip } from "../lesson.ts";
-import { spelled } from "../problem.ts";
 import { random } from "../random.ts";
 import { t, type Text } from "../text.ts";
-import { same, scene } from "./kit.ts";
-
-/** Numbers to choose from, lying in front of the blocks. */
-const tiles = (tags: readonly string[], z: number) => tags.map((tag, index): Block => ({
-  id: `tile-${tag}`, at: [(index - (tags.length - 1) / 2) * 3.6, 0.3, z], size: [2.8, 0.6, 3.4], tone: "pick", tag, tap: tag,
-}));
+import { cards, same, scene } from "./kit.ts";
 
 /** Three bars in a pile, cut straight down through all of them. */
 const pile = (parts: number, z: number, gap?: number) => [0, 1, 2].flatMap((layer) => bar({
@@ -54,15 +48,7 @@ const fromOne = (a: number, b: number): Slip => ({
   value: fraction(1, b), say: t(`1/${b} तो सिर्फ़ 1 पूरे से मिला। यहाँ ${a} पूरे बाँटने हैं।`, `1/${b} is the share from just 1 whole. Here there are ${a} to share.`),
 });
 
-/** The shared pictures, with words that also suit litres and pots. */
-const worked = (a: number, b: number): Frame[] => {
-  const says = [
-    t(`एक पट्टी यानी 1 पूरा। ${a} पूरे ${b} में बराबर बाँटने हैं।`, `One bar is 1 whole. Share ${a} wholes equally into ${b}.`),
-    t(`हरेक पूरे को ${b} बराबर हिस्सों में काटो।`, `Cut every whole into ${b} equal parts.`),
-    t(`हरेक पूरे से 1 हिस्सा लो: 1/${b} के ${a} हिस्से, यानी ${spelled(fraction(a, b))}।`, `Take 1 part from every whole: ${a} parts of 1/${b}. That is ${spelled(fraction(a, b))}.`),
-  ];
-  return explain({ kind: "divide", a: fraction(a), b: fraction(b) }).map((frame, index) => ({ ...frame, say: says[index] }));
-};
+const worked = (a: number, b: number) => explain({ kind: "divide", a: fraction(a), b: fraction(b) });
 
 type Sharing = readonly [a: number, b: number, ask: Text];
 
@@ -176,7 +162,7 @@ export const fairShare: Idea = {
     },
     {
       say: t("4 बच्चों को बराबर देना है। ढेर को कितने बराबर हिस्सों में काटना है?", "All 4 children must get the same. Into how many equal parts should we cut the pile?"),
-      scene: ([parts]) => scene(tray("t"), pile(Number(parts ?? 1), 0, 0.5), parts ? [] : tiles(["2", "3", "4"], 5)),
+      scene: ([parts]) => scene(tray("t"), pile(Number(parts ?? 1), 0, 0.5), parts ? [] : cards(["2", "3", "4"], 5)),
       notice: ([parts]) => (parts === "4" ? null : t(`${parts} बराबर ढेर बने, पर बच्चे 4 हैं।`, `That makes ${parts} equal piles, but there are 4 children.`)),
     },
     {
@@ -186,7 +172,7 @@ export const fairShare: Idea = {
     },
     {
       say: t("एक बच्चे को एक पूरी पट्टी का कितना हिस्सा मिला?", "How much of one whole bar did this child get?"),
-      scene: ([name]) => ({ blocks: [...share.blocks, ...(name ? [] : tiles(["1/4", "3/4", "4/3"], 5))] }),
+      scene: ([name]) => ({ blocks: [...share.blocks, ...(name ? [] : cards(["1/4", "3/4", "4/3"], 5))] }),
       notice: ([name]) => (name === "3/4" ? null : name === "1/4"
         ? t("1/4 तो एक टुकड़ा है। यहाँ ऐसे कितने टुकड़े हैं?", "1/4 is just one piece. How many of those are here?")
         : t("4/3 तो एक पूरी पट्टी से ज़्यादा है। यहाँ ट्रे पूरी भरी भी नहीं।", "4/3 is more than one whole bar. This tray is not even full.")),

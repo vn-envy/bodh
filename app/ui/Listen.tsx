@@ -8,7 +8,7 @@ import { useLanguage } from "./language";
 /** Set once the server says it has no voice, so it is not asked again on this visit. */
 let hostedVoice = true;
 
-/** Reads the sentence on screen aloud: Bodh's recorded voice when there is one, the device's own otherwise. */
+/** Reads the sentence on screen aloud: Bodh's AI voice when the site has one, the device's own otherwise. */
 export function Listen({ text, clip }: { text: Text; clip?: string }) {
   const { language, say } = useLanguage();
   const [playing, setPlaying] = useState(false);
@@ -32,7 +32,8 @@ export function Listen({ text, clip }: { text: Text; clip?: string }) {
     if (playing) return stopRef.current();
     setPlaying(true);
     if (!clip || !hostedVoice) return withDevice();
-    const audio = new Audio(`/api/voice/${language}/${clip}.mp3`);
+    // The words are in the address, so a corrected sentence is never played from an old copy.
+    const audio = new Audio(`/api/voice/${language}/${clip}.mp3?${encodeURIComponent(sentence)}`);
     let stopped = false;
     stopRef.current = () => { stopped = true; audio.pause(); setPlaying(false); };
     audio.onended = () => setPlaying(false);

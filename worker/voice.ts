@@ -2,8 +2,9 @@ import { IDEAS } from "../lib/ideas/index.ts";
 import { isIdeaId } from "../lib/path.ts";
 import { spoken } from "../lib/spoken.ts";
 import { SPEECH_LOCALE, isLanguage, type Language } from "../lib/text.ts";
+import { mayCall, type LimitEnv } from "./limit.ts";
 
-export type VoiceEnv = Readonly<{ OPENAI_API_KEY?: string; BODH_TTS_MODEL?: string; BODH_TTS_VOICE?: string; BODH_TTS_RUNTIME_ENABLED?: string }>;
+export type VoiceEnv = LimitEnv & Readonly<{ OPENAI_API_KEY?: string; BODH_TTS_MODEL?: string; BODH_TTS_VOICE?: string; BODH_TTS_RUNTIME_ENABLED?: string }>;
 
 const LARGEST = 4 * 1024 * 1024;
 const MANNER: Record<Language, string> = {
@@ -54,7 +55,8 @@ export async function handleVoice(request: Request, env: VoiceEnv, language: str
 
   let recording = making.get(url.pathname);
   if (!recording) {
-    recording = record(line, language, env).finally(() => making.delete(url.pathname));
+    if (!await mayCall(request, env, "voice")) return silent(503);
+    recording = making.get(url.pathname) ?? record(line, language, env).finally(() => making.delete(url.pathname));
     making.set(url.pathname, recording);
   }
   const bytes = await recording;

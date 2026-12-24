@@ -99,7 +99,7 @@ export const half: Idea = {
     },
     {
       say: t("क्या ये सच में बराबर हैं? एक टुकड़ा उठाकर दूसरे पर रखो।", "Are they really equal? Lift one piece onto the other."),
-      scene: () => scene(tray("t"), pieces(1 / 2).map((block, index) => (index === 1 ? { ...block, tap: "lift" } : block))),
+      scene: () => scene(tray("t"), pieces(1 / 2).map((block) => ({ ...block, tap: "lift" }))),
     },
     {
       say: t("ठीक बराबर! हरेक टुकड़ा आधा है। इसे 1/2 लिखते हैं।", "They match exactly! Each piece is a half. We write 1/2."),

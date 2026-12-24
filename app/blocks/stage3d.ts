@@ -8,7 +8,7 @@ import {
   OrthographicCamera, PCFShadowMap, PlaneGeometry, Raycaster, RedFormat, Scene as World, ShadowMaterial, SphereGeometry, Vector2, Vector3, WebGLRenderer,
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { VIEW, project, type Block, type Scene } from "../../lib/blocks";
+import { VIEW, corners, project, type Block, type Scene } from "../../lib/blocks";
 import { INK, colorOf, shadesOf } from "./palette";
 
 export type Box = Readonly<{ left: number; top: number; width: number; height: number }>;
@@ -24,6 +24,10 @@ type Piece = { block: Block; solid: Mesh; line: Mesh; now: Pose; from: Pose; to:
 
 const MOVE = 460;
 const LINE = 0.05;
+/** The outline of the block the keyboard is on. */
+const THICK = 0.2;
+/** How near a tap must be, in pixels, for a finger that just misses a small block. */
+const NEAR = 24;
 const ease = (time: number) => 1 - (1 - time) ** 3;
 const poseOf = (block: Block, scale = 1): Pose => ({ x: block.at[0], y: block.at[1], z: block.at[2], sx: scale, sy: scale, sz: scale });
 
@@ -61,8 +65,7 @@ export function createStage3D(canvas: HTMLCanvasElement, options: Readonly<{
   const shapes = new Map<string, BufferGeometry>();
   const paints = new Map<string, MeshToonMaterial>();
   const ink = new MeshBasicMaterial({ color: INK, side: BackSide });
-  const glow = new MeshBasicMaterial({ color: "#bd3e66", side: BackSide });
-  const faint = new MeshBasicMaterial({ color: INK, side: BackSide, transparent: true, opacity: 0.35 });
+  const faint = new MeshBasicMaterial({ color: INK, side: BackSide, transparent: true, opacity: 0.6 });
 
   function shapeOf(block: Block, extra = 0) {
     const size = block.size.map((side) => side + extra * 2);
@@ -195,13 +198,16 @@ export function createStage3D(canvas: HTMLCanvasElement, options: Readonly<{
     pieces.delete(id);
   }
 
+  const edgeOf = (block: Block) => shapeOf(block, lit === block.id ? THICK : LINE);
   function lineOf(block: Block) {
-    return lit === block.id ? glow : block.look === "dim" || block.look === "ghost" ? faint : ink;
+    return block.look === "dim" || block.look === "ghost" ? faint : ink;
   }
 
   function show(scene: Scene, next: Box) {
     const time = performance.now();
+    const opening = !framedOnce;
     box = next;
+    if (!scene.blocks.some((block) => block.id === lit && block.tap)) lit = null;
     const staying = new Set(scene.blocks.map((block) => block.id));
     const cutFrom = new Set(scene.blocks.map((block) => block.from).filter(Boolean));
     for (const [id, piece] of pieces) {
@@ -218,7 +224,7 @@ export function createStage3D(canvas: HTMLCanvasElement, options: Readonly<{
         const ratio = block.size.map((side, axis) => old.block.size[axis] / side);
         old.solid.geometry = shapeOf(block);
         old.solid.material = paintOf(block);
-        old.line.geometry = shapeOf(block, LINE);
+        old.line.geometry = edgeOf(block);
         old.line.material = lineOf(block);
         const from = { ...old.now, sx: old.now.sx * ratio[0], sy: old.now.sy * ratio[1], sz: old.now.sz * ratio[2] };
         const moved = Math.hypot(from.x - target.x, from.y - target.y, from.z - target.z) > 0.01;
@@ -228,13 +234,13 @@ export function createStage3D(canvas: HTMLCanvasElement, options: Readonly<{
       }
       if (old) remove(block.id);
       const solid = new Mesh(shapeOf(block), paintOf(block));
-      const line = new Mesh(shapeOf(block, LINE), lineOf(block));
+      const line = new Mesh(edgeOf(block), lineOf(block));
       solid.castShadow = block.look !== "ghost";
       solid.receiveShadow = true;
       solid.userData.id = block.id;
       world.add(solid, line);
       // Cut pieces start touching, so the seam is seen to open; new blocks grow in place.
-      const from = block.from && pieces.size > 0 ? { ...target, sx: 1.06 } : poseOf(block, pieces.size > 0 || framedOnce ? 0.001 : 1);
+      const from = opening ? target : block.from ? { ...target, sx: 1.06 } : poseOf(block, 0.001);
       const piece: Piece = { block, solid, line, now: { ...from }, from, to: target, start: time + (block.from ? 0 : wait), leaving: false };
       pieces.set(block.id, piece);
       place(piece);
@@ -252,7 +258,24 @@ export function createStage3D(canvas: HTMLCanvasElement, options: Readonly<{
     ray.setFromCamera(new Vector2(((event.clientX - edge.left) / edge.width) * 2 - 1, -((event.clientY - edge.top) / edge.height) * 2 + 1), camera);
     const hit = ray.intersectObjects([...pieces.values()].filter((piece) => !piece.leaving).map((piece) => piece.solid))[0];
     const piece = hit ? pieces.get(hit.object.userData.id as string) ?? null : null;
-    return piece?.block.tap ? piece : null;
+    return piece?.block.tap ? piece : nearest(event.clientX - edge.left, event.clientY - edge.top);
+  }
+
+  /** The block to tap closest to a finger that touched none of them. */
+  function nearest(x: number, y: number) {
+    const unit = (framed.right - framed.left) / (canvas.clientWidth || 1);
+    const view = { yaw: VIEW.yaw + peek, pitch: VIEW.pitch };
+    let best: Piece | null = null;
+    let least = NEAR;
+    for (const piece of pieces.values()) {
+      if (!piece.block.tap || piece.leaving) continue;
+      const points = corners({ at: [piece.now.x, piece.now.y, piece.now.z], size: piece.block.size }).map((corner) => project(corner, view));
+      const across = points.map((point) => (point.x - framed.left) / unit);
+      const down = points.map((point) => (framed.top - point.y) / unit);
+      const away = Math.hypot(Math.max(Math.min(...across) - x, 0, x - Math.max(...across)), Math.max(Math.min(...down) - y, 0, y - Math.max(...down)));
+      if (away < least) [best, least] = [piece, away];
+    }
+    return best;
   }
 
   const down = (event: PointerEvent) => {
@@ -296,6 +319,9 @@ export function createStage3D(canvas: HTMLCanvasElement, options: Readonly<{
     }
     request();
   };
+  // A finger on a block lifts it; a finger on the empty table still scrolls the page.
+  const grab = (event: TouchEvent) => { if (held?.piece) event.preventDefault(); };
+  canvas.addEventListener("touchstart", grab, { passive: false });
   canvas.addEventListener("pointerdown", down);
   canvas.addEventListener("pointermove", move);
   canvas.addEventListener("pointerup", up);
@@ -305,21 +331,24 @@ export function createStage3D(canvas: HTMLCanvasElement, options: Readonly<{
     show,
     highlight(id) {
       lit = id;
-      for (const piece of pieces.values()) piece.line.material = lineOf(piece.block);
+      for (const piece of pieces.values()) piece.line.geometry = edgeOf(piece.block);
       request();
     },
     resize: fit,
     dispose() {
       cancelAnimationFrame(queued);
+      canvas.removeEventListener("touchstart", grab);
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerup", up);
       canvas.removeEventListener("pointercancel", up);
       shapes.forEach((shape) => shape.dispose());
       paints.forEach((paint) => paint.dispose());
-      [ink, glow, faint, flat].forEach((item) => item.dispose());
+      [ink, faint, flat].forEach((item) => item.dispose());
       table.geometry.dispose();
       renderer.dispose();
+      // Give the memory back at once: the next question brings a new stage.
+      renderer.forceContextLoss();
     },
   };
 }

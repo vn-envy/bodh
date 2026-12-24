@@ -11,11 +11,12 @@ import { t } from "../../../lib/text";
 import { Stage } from "../../blocks/Stage";
 import { Bodh } from "../../ui/Bodh";
 import { Exercise } from "../../ui/Exercise";
-import { Listen } from "../../ui/Listen";
 import { MathText } from "../../ui/MathText";
+import { Says, useArrival } from "../../ui/Says";
 import { LanguageSwitch } from "../../ui/Top";
 import { useLanguage } from "../../ui/language";
 import { update, useProgress } from "../../ui/progress";
+import { useUnhurried } from "../../ui/unhurried";
 
 type Part = "build" | "why" | "practise" | "done";
 const PARTS = [["build", t("बनाओ", "Build")], ["why", t("समझो", "Why")], ["practise", t("करो", "Practise")]] as const;
@@ -25,18 +26,16 @@ function BuildPart({ id, onDone }: { id: IdeaId; onDone: () => void }) {
   const { build } = IDEAS[id];
   const [state, setState] = useState<unknown>(build.start);
   const view = build.view(state);
+  const unhurried = useUnhurried(state);
   const act = (action: string) => setState((before: unknown) => build.act(before, action));
   return (
     <section className="moment">
-      <div className="says">
-        <h2 aria-live="polite"><MathText>{say(view.say)}</MathText></h2>
-        <Listen text={view.say} key={say(view.say)} />
-      </div>
-      <Stage scene={view.scene} onTap={view.done ? undefined : act} tapNames={(_, index) => say(t(`टुकड़ा ${index + 1}`, `Piece ${index + 1}`))} />
+      <Says text={view.say} />
+      <Stage scene={view.scene} onTap={view.done ? undefined : act} />
       <div className="does">
         {view.done
-          ? <button className="main-button" type="button" onClick={onDone}>{say(t("ऐसा क्यों?", "Why does it work?"))}</button>
-          : view.actions?.map((action) => <button className="main-button" type="button" onClick={() => act(action.act)} key={action.act}><MathText>{say(action.label)}</MathText></button>)}
+          ? <button className="main-button" type="button" onClick={unhurried(onDone)}>{say(t("ऐसा क्यों?", "Why does it work?"))}</button>
+          : view.actions?.map((action) => <button className="main-button" type="button" onClick={unhurried(() => act(action.act))} key={action.act}><MathText>{say(action.label)}</MathText></button>)}
       </div>
     </section>
   );
@@ -46,16 +45,14 @@ function WhyPart({ id, onDone }: { id: IdeaId; onDone: () => void }) {
   const { say } = useLanguage();
   const { why } = IDEAS[id];
   const [step, setStep] = useState(0);
+  const unhurried = useUnhurried(step);
   return (
     <section className="moment">
-      <div className="says">
-        <h2 aria-live="polite"><MathText>{say(why[step].say)}</MathText></h2>
-        <Listen text={why[step].say} clip={`${id}/${step}`} key={say(why[step].say)} />
-      </div>
+      <Says text={why[step].say} clip={`${id}/${step}`} />
       <Stage scene={why[step].scene} />
       <div className="does does-pair">
-        {step > 0 && <button className="quiet-button" type="button" onClick={() => setStep(step - 1)}>{say(t("पीछे", "Back"))}</button>}
-        <button className="main-button" type="button" onClick={() => (step < why.length - 1 ? setStep(step + 1) : onDone())}>
+        {step > 0 && <button className="quiet-button" type="button" onClick={unhurried(() => setStep(step - 1))}>{say(t("पीछे", "Back"))}</button>}
+        <button className="main-button" type="button" onClick={unhurried(() => (step < why.length - 1 ? setStep(step + 1) : onDone()))}>
           {say(step < why.length - 1 ? t("आगे", "Next") : t("अब तुम करो", "Your turn"))}
         </button>
       </div>
@@ -114,12 +111,13 @@ function DonePart({ id }: { id: IdeaId }) {
   const asked = progress.question ? readQuestion(progress.question).problem : null;
   const goal = asked ? ideaFor(asked) : undefined;
   const next = nextIdea(progress, goal);
+  const heading = useArrival<HTMLHeadingElement>();
   return (
     <section className="moment done">
       <Bodh pose="celebrate" size={120} />
-      <h2>{say(t(`“${IDEAS[id].title.hi}” अब तुम्हारा है।`, `“${IDEAS[id].title.en}” is yours now.`))}</h2>
+      <h2 tabIndex={-1} ref={heading}>{say(t(`“${IDEAS[id].title.hi}” अब तुम्हारा है।`, `“${IDEAS[id].title.en}” is yours now.`))}</h2>
       <p className="gist"><MathText>{say(IDEAS[id].gist)}</MathText></p>
-      <p className="small">{say(t("Bodh कल इसे एक बार फिर पूछेगा, ताकि यह याद रहे।", "Bodh will ask about it again tomorrow, so it stays."))}</p>
+      {of(progress, id).gap === 0 && <p className="small">{say(t("Bodh कल इसे एक बार फिर पूछेगा, ताकि यह याद रहे।", "Bodh will ask about it again tomorrow, so it stays."))}</p>}
       <div className="does">
         {asked && !next && <Link className="main-button" href="/ask">{say(t("अब अपना सवाल हल करो", "Now solve your question"))}</Link>}
         {next && <Link className="main-button" href={`/learn/${next}`}>{say(t(`आगे: ${IDEAS[next].title.hi}`, `Next: ${IDEAS[next].title.en}`))}</Link>}
@@ -143,8 +141,8 @@ export function Lesson({ id }: { id: IdeaId }) {
         <ol className="parts">
           {PARTS.map(([name, label], index) => (
             <li className={index < at ? "part-past" : undefined} aria-current={name === part ? "step" : undefined} key={name}>
-              {/* Parts can be revisited, and an idea already learned can be opened anywhere. */}
-              <button type="button" disabled={index > at && !isLearned(progress, id)} onClick={() => setPart(name)}>{say(label)}</button>
+              {/* The first time through, the parts come in order. After that they are all open. */}
+              <button type="button" disabled={index > at && of(progress, id).asked === 0} onClick={() => setPart(name)}>{say(label)}</button>
             </li>
           ))}
         </ol>

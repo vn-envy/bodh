@@ -55,6 +55,7 @@ h1:focus, h2:focus, p:focus { outline: none; }
 
 /* fractions, the way they are written on paper */
 .fraction { display: inline-flex; align-items: center; gap: 0.16em; vertical-align: middle; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.fraction-line { white-space: nowrap; }
 .fraction-stack { display: inline-grid; justify-items: center; font-size: 0.78em; line-height: 1.12; }
 .fraction-stack > span { padding: 0 0.22em; }
 .fraction-stack > span + span { border-top: 0.09em solid currentColor; }
@@ -79,11 +80,12 @@ h1:focus, h2:focus, p:focus { outline: none; }
 .ask-home { display: grid; gap: 10px; }
 .own-question { font-family: "Baloo 2", sans-serif; font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 700; line-height: 1.5; color: var(--ink); text-decoration-color: var(--pink); }
 .ask-box { display: flex; flex-wrap: wrap; gap: 10px; }
-.ask-box input:not([type="file"]) { flex: 1 1 240px; min-width: 0; min-height: 56px; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 18px; background: var(--white); font-size: 1.25rem; }
-.ask-box input::placeholder { color: #8d7f86; }
+.ask-box input:not([type="file"]) { flex: 1 1 240px; width: 0; min-width: 0; min-height: 56px; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 18px; background: var(--white); font-size: 1.25rem; }
+.ask-box input::placeholder { color: var(--soft); opacity: 1; }
 .trouble { flex-basis: 100%; color: var(--pink-deep); font-weight: 600; }
 .photo { position: relative; flex-basis: 100%; min-height: 44px; display: inline-flex; align-items: center; color: var(--pink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .photo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.photo:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 .level { margin-top: 18px; }
 .level h3 { margin-bottom: 8px; color: var(--soft); }
 .level ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -120,8 +122,11 @@ h1:focus, h2:focus, p:focus { outline: none; }
 .stage canvas { opacity: 0; touch-action: pan-y; }
 .stage-live canvas { opacity: 1; }
 .stage-live .flat-stage { visibility: hidden; }
-.stage-tags { pointer-events: none; }
-.tag text { fill: var(--ink); font: 700 1px "Baloo 2", sans-serif; text-anchor: middle; }
+/* Until the 3D stage is running, the flat drawing takes the taps. */
+.stage-tags, .stage:not(.stage-live) canvas { pointer-events: none; }
+/* Room for the picture and the keys together on a small phone. */
+.moment:has(.pad) .stage { flex-basis: 120px; min-height: 120px; }
+.tag text { fill: var(--ink); font-family: "Baloo 2", sans-serif; font-weight: 700; text-anchor: middle; }
 .does { display: grid; justify-items: center; gap: 12px; padding-bottom: 8px; }
 .does > .main-button { min-width: min(100%, 300px); }
 .does-pair { grid-auto-flow: column; justify-content: center; }
@@ -176,6 +181,7 @@ thead th { font-weight: 700; }
 @media (max-width: 400px) { .top nav { gap: 12px; font-size: 1rem; } .does-pair .main-button, .does-pair .quiet-button { padding-inline: 18px; } }
 @media (prefers-reduced-motion: no-preference) {
   .stage canvas { transition: opacity 240ms; }
+  .stage-live .flat-stage { transition: visibility 0s 240ms; }
   .verdict { animation: rise 260ms ease-out; }
   @keyframes rise { from { transform: translateY(10px); opacity: 0; } }
 }

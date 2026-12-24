@@ -3,7 +3,7 @@ import { fraction } from "../fraction.ts";
 import { tasks, type Frame, type Idea, type Question } from "../lesson.ts";
 import { random } from "../random.ts";
 import { t } from "../text.ts";
-import { labelled, raised, scene } from "./kit.ts";
+import { cards, labelled, raised, scene } from "./kit.ts";
 
 const first = (count: number) => Array.from({ length: count }, (_, index) => index);
 const lift = (parts: readonly Block[], up: readonly number[]) => parts.map((part, index) => (up.includes(index) ? raised({ ...part, tone: "pick" }) : part));
@@ -14,14 +14,11 @@ const cut = (id: string, parts: number, options: Readonly<{ up?: readonly number
   return [tray("tray"), ...lift(bar({ id, parts, y: ON_TRAY, named, tap, from }), up)];
 };
 
-/** Counts on the table under the lifted quarters, in the order they were lifted. The empty label keeps them inside the picture. */
+/** Counts on the table under the lifted quarters, in the order they were lifted. */
 const counted = (up: readonly number[]): Label[] => [
   ...up.map((part, index) => ({ id: `count-${part}`, at: [-BAR / 2 + (BAR / 4) * (part + 0.5), 0, DEEP / 2 + 1.8] as const, text: `${index + 1}/4` })),
-  { id: "room", at: [BAR / 2, 0, DEEP / 2 + 2.4], text: "" },
 ];
 
-const cards = (names: readonly string[], z = 5): Block[] => names.map((name, index) => ({ id: `card-${name}`, at: [(index - (names.length - 1) / 2) * 4, 0.2, z], size: [3.2, 0.4, 3.6], tone: "pick", tag: name, tap: `card:${name}` }));
-const chosen = (picked: readonly string[]) => picked[0]?.split(":")[1];
 
 /* ------------------------------------------------------------- questions */
 
@@ -102,8 +99,8 @@ export const nameAPart: Idea = {
   build: tasks([
     {
       say: t("अब पट्टी का 3/4 बनाना है। इसे कितने बराबर हिस्सों में काटें?", "Now let's make 3/4 of a bar. How many equal parts should we cut it into?"),
-      scene: (picked) => (picked.length ? scene(cut("four", Number(chosen(picked)), { from: "four" })) : scene(tray("tray"), bar({ id: "four", y: ON_TRAY }), cards(["3", "4", "6"]))),
-      notice: (picked) => (chosen(picked) === "4" ? null : chosen(picked) === "3"
+      scene: (picked) => (picked.length ? scene(cut("four", Number(picked[0]), { from: "four" })) : scene(tray("tray"), bar({ id: "four", y: ON_TRAY }), cards(["3", "4", "6"]))),
+      notice: (picked) => (picked[0] === "4" ? null : picked[0] === "3"
         ? t("3 ऊपर की संख्या है। काटने के लिए नीचे की संख्या देखो।", "3 is the top number. To know how to cut, look at the bottom number.")
         : t("6 हिस्से हो गए। 3/4 में नीचे की संख्या देखो।", "That made 6 parts. Look at the bottom number in 3/4.")),
     },
@@ -123,7 +120,7 @@ export const nameAPart: Idea = {
     {
       say: t("यह नई पट्टी है। इसका कितना हिस्सा उठा हुआ है?", "Here is a new bar. How much of it is lifted?"),
       scene: () => scene(cut("six", 6, { up: [0, 1] }), cards(["1/6", "2/4", "2/6"])),
-      notice: (picked) => (chosen(picked) === "2/6" ? null : chosen(picked) === "1/6"
+      notice: (picked) => (picked[0] === "2/6" ? null : picked[0] === "1/6"
         ? t("1/6 एक हिस्से का नाम है। यहाँ कितने हिस्से उठे हैं?", "1/6 is the name of one part. How many parts are lifted here?")
         : t("4 तो बचे हुए हिस्से हैं। नीचे की संख्या में सारे हिस्से गिने जाते हैं।", "4 parts are left behind. But the bottom number counts all the parts.")),
     },

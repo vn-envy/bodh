@@ -1,16 +1,11 @@
 import { HIGH, ON_TRAY, bar, rowZ, tray, type Block, type Scene } from "../blocks.ts";
 import { explain } from "../explain.ts";
-import { divide as quotient, equals, formatAsIs as show, formatMixed, fraction, lcm, withDenominator, type Fraction } from "../fraction.ts";
-import { tasks, type Frame, type Idea, type Question, type Slip } from "../lesson.ts";
+import { divide as quotient, equals, formatAsIs as show, fraction, lcm, withDenominator, type Fraction } from "../fraction.ts";
+import { tasks, type Idea, type Question, type Slip } from "../lesson.ts";
 import { spelled } from "../problem.ts";
 import { random } from "../random.ts";
 import { t, type Text } from "../text.ts";
-import { raised, same, scene } from "./kit.ts";
-
-/** Numbers to choose from, lying in front of the blocks. */
-const tiles = (tags: readonly string[], z: number) => tags.map((tag, index): Block => ({
-  id: `tile-${tag}`, at: [(index - (tags.length - 1) / 2) * 3.6, 0.3, z], size: [2.8, 0.6, 3.4], tone: "pick", tag, tap: tag,
-}));
+import { cards, same, scene } from "./kit.ts";
 
 const [BACK, FRONT] = [rowZ(0, 2), rowZ(1, 2)];
 const amount = (id: string, { n, d }: Fraction, z: number, y = ON_TRAY) => bar({ id, parts: d, take: n, y, z, named: true });
@@ -60,36 +55,7 @@ const slipsFor = (a: Fraction, b: Fraction): Slip[] => {
   return slips.filter(({ value }) => !equals(value, quotient(a, b)));
 };
 
-/** Pieces too narrow to write on stay blank; the sentence names them. */
-const readable = ({ say, scene: { blocks } }: Frame): Frame => ({ say, scene: scene(blocks.map((block) => (block.size[0] < 1.2 ? { ...block, tag: undefined } : block))) });
-
-/** The shared working, but the last picture lifts every second group, pales what is left over and outlines each piece the last group still needs. */
-const worked = (a: Fraction, b: Fraction): Frame[] => {
-  const steps = explain({ kind: "divide", a, b });
-  const size = lcm(a.d, b.d);
-  const [have, need] = [withDenominator(a, size).n, withDenominator(b, size).n];
-  const [full, left] = [Math.floor(have / need), have % need];
-  const places = Math.ceil(have / need) * need;
-  const rows = Math.ceil(places / size);
-  const cells = Array.from({ length: rows }, (_, row) => bar({ id: `row${row}`, parts: size, y: ON_TRAY, z: rowZ(row, rows), named: true })).flat().slice(0, places);
-  const before = [
-    t(`${show(a)} में ${show(b)} कितनी बार आता है?`, `How many times does ${show(b)} fit in ${show(a)}?`),
-    t(`दोनों को 1/${size} के टुकड़ों में काटो: हमारे पास ${have}, और हरेक समूह में ${need}।`, `Cut both into pieces of 1/${size}: we have ${have}, and each group has ${need}.`),
-  ];
-  return [...steps.slice(0, -1).map((frame, index) => ({ ...frame, say: before[index] })), {
-    say: left === 0
-      ? t(`${have} टुकड़े, हरेक समूह में ${need}: ${full} समूह बने। जवाब: ${full}।`, `${have} pieces with ${need} in each group: that makes ${full} groups. The answer is ${full}.`)
-      : full > 0
-      ? t(`पूरे समूह: ${full}। बचे हुए टुकड़े: ${left}, जो एक समूह का ${left}/${need} है। जवाब: ${formatMixed(quotient(a, b))}।`, `Full groups: ${full}. Pieces left: ${left}, which is ${left}/${need} of a group. The answer is ${formatMixed(quotient(a, b))}.`)
-      : steps.at(-1)!.say,
-    scene: scene(Array.from({ length: rows }, (_, row) => tray(`t${row}`, rowZ(row, rows))), cells.map((block, index): Block => {
-      const piece = { ...block, id: `a${index}` };
-      if (index >= have) return { ...piece, look: "ghost", tag: undefined };
-      if (index >= full * need) return { ...piece, look: full > 0 ? "dim" : undefined };
-      return Math.floor(index / need) % 2 === 0 ? raised({ ...piece, tone: "pick" }, 0.7) : piece;
-    })),
-  }].map(readable);
-};
+const worked = (a: Fraction, b: Fraction) => explain({ kind: "divide", a, b });
 
 const SAME: readonly Pair[] = [[6, 8, 2, 8], [4, 5, 2, 5], [4, 6, 2, 6], [3, 4, 1, 4], [4, 8, 2, 8], [5, 6, 1, 6]];
 const count = (pair: Pair): Question => {
@@ -200,7 +166,7 @@ export const divide: Idea = {
     },
     {
       say: t("एक समूह में 2 टुकड़े हैं। 1 समूह पूरा हुआ, 1 टुकड़ा बचा। वह एक समूह का कितना है?", "A group is 2 pieces. 1 group is full and 1 piece is left. What part of a group is it?"),
-      scene: ([part]) => scene(oneAndAHalf(BACK), halfAsQuarters, part ? [] : tiles(["1/4", "1/3", "1/2"], 7.6)),
+      scene: ([part]) => scene(oneAndAHalf(BACK), halfAsQuarters, part ? [] : cards(["1/4", "1/3", "1/2"], 7.6)),
       notice: ([part]) => (part === "1/2" ? null : part === "1/4"
         ? t("वह पट्टी का 1/4 है। पर समूह में 2 टुकड़े चाहिए, और हमारे पास 1 है।", "It is 1/4 of a bar. But a group needs 2 pieces, and we have 1.")
         : t("1/3 तो तब होता जब समूह में 3 टुकड़े होते। समूह में 2 ही हैं।", "It would be 1/3 if a group had 3 pieces. A group has only 2.")),

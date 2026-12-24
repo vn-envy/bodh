@@ -13,9 +13,27 @@ import { AskBox } from "../ui/AskBox";
 import { Bodh } from "../ui/Bodh";
 import { Exercise } from "../ui/Exercise";
 import { MathText } from "../ui/MathText";
+import { useArrival } from "../ui/Says";
 import { Top } from "../ui/Top";
 import { useLanguage } from "../ui/language";
 import { update, useProgress, useReady } from "../ui/progress";
+
+function Solved() {
+  const { say } = useLanguage();
+  const heading = useArrival<HTMLHeadingElement>();
+  return (
+    <>
+      <Top />
+      <main className="page done" id="main">
+        <Bodh pose="celebrate" size={120} />
+        <h1 tabIndex={-1} ref={heading}>{say(t("तुमने अपना सवाल ख़ुद हल किया!", "You solved your own question!"))}</h1>
+        <div className="does">
+          <Link className="main-button" href="/">{say(t("घर चलो", "Go home"))}</Link>
+        </div>
+      </main>
+    </>
+  );
+}
 
 /** The child's own question: what it stands on, and then the question itself. */
 export function Ask() {
@@ -28,6 +46,8 @@ export function Ask() {
   const [turn, setTurn] = useState(0);
   const [right, setRight] = useState(false);
   const forget = () => update((before) => ({ ...before, question: null }));
+
+  if (stage === "solved") return <Solved />;
 
   if (!problem) {
     return (
@@ -56,24 +76,13 @@ export function Ask() {
             turn={turn}
             nextLabel={right ? t("पूरा हुआ", "Finish") : t("अब फिर से करो", "Now try it again")}
             onAnswered={setRight}
-            onNext={() => (right ? setStage("solved") : setTurn(turn + 1))}
+            onNext={() => {
+              if (!right) return setTurn(turn + 1);
+              setStage("solved");
+              forget();
+            }}
             key={turn}
           />
-        </main>
-      </>
-    );
-  }
-
-  if (stage === "solved") {
-    return (
-      <>
-        <Top />
-        <main className="page done" id="main">
-          <Bodh pose="celebrate" size={120} />
-          <h1>{say(t("तुमने अपना सवाल ख़ुद हल किया!", "You solved your own question!"))}</h1>
-          <div className="does">
-            <Link className="main-button" href="/" onClick={forget}>{say(t("घर चलो", "Go home"))}</Link>
-          </div>
         </main>
       </>
     );

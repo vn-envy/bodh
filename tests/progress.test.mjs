@@ -3,7 +3,9 @@ import test from "node:test";
 import { IDEA_IDS } from "../lib/path.ts";
 import { DAY, GAPS, NO_PROGRESS, REVIEW_LENGTH, RIGHT_TO_LEARN, answered, isDue, isLearned, nextIdea, of, parseProgress, reviewQueue, reviewed } from "../lib/progress.ts";
 
-const NOW = Date.UTC(2026, 11, 24);
+/** A child opens the app after school; "tomorrow" must be true from the next morning. */
+const NOW = new Date(2026, 11, 24, 17, 20).getTime();
+const dayAfter = (days) => new Date(2026, 11, 24 + days).getTime();
 const learn = (progress, id, now = NOW) => Array.from({ length: RIGHT_TO_LEARN }).reduce((next) => answered(next, id, true, now), progress);
 
 test("four right answers teach an idea, and a miss takes nothing away", () => {
@@ -29,14 +31,14 @@ test("the next idea is the simplest one not yet learned, on the way to the goal"
 
 test("a remembered idea comes back later each time, a forgotten one tomorrow", () => {
   let progress = learn(NO_PROGRESS, "half");
-  assert.equal(isDue(progress, "half", NOW + DAY - 1), false);
-  assert.equal(isDue(progress, "half", NOW + DAY), true);
+  assert.equal(isDue(progress, "half", dayAfter(1) - 1), false);
+  assert.equal(isDue(progress, "half", dayAfter(1)), true);
   for (const gap of [GAPS[1], GAPS[2], GAPS[3], GAPS[3]]) {
     progress = reviewed(progress, "half", true, NOW);
-    assert.equal(of(progress, "half").due, NOW + gap * DAY);
+    assert.equal(of(progress, "half").due, dayAfter(gap));
   }
   progress = reviewed(progress, "half", false, NOW);
-  assert.equal(of(progress, "half").due, NOW + DAY);
+  assert.equal(of(progress, "half").due, dayAfter(1));
   assert.equal(isLearned(progress, "half"), true, "forgetting does not unlearn");
   assert.equal(reviewed(NO_PROGRESS, "half", true, NOW), NO_PROGRESS);
 });

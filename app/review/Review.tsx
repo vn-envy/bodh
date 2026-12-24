@@ -5,12 +5,25 @@ import { useState } from "react";
 import { IDEAS } from "../../lib/ideas";
 import type { IdeaId } from "../../lib/path";
 import { of, reviewQueue, reviewed } from "../../lib/progress";
-import { t } from "../../lib/text";
+import { t, type Text } from "../../lib/text";
 import { Bodh } from "../ui/Bodh";
 import { Exercise } from "../ui/Exercise";
+import { useArrival } from "../ui/Says";
 import { LanguageSwitch } from "../ui/Top";
 import { useLanguage } from "../ui/language";
 import { update, useNow, useProgress, useReady } from "../ui/progress";
+
+function Ending({ pose, say: line, children }: { pose: "listen" | "celebrate"; say: Text; children: React.ReactNode }) {
+  const { say } = useLanguage();
+  const heading = useArrival<HTMLHeadingElement>();
+  return (
+    <section className="moment done">
+      <Bodh pose={pose} size={120} />
+      <h2 tabIndex={-1} ref={heading}>{say(line)}</h2>
+      <div className="does">{children}</div>
+    </section>
+  );
+}
 
 function Round({ now: started }: { now: number }) {
   const { say } = useLanguage();
@@ -22,23 +35,17 @@ function Round({ now: started }: { now: number }) {
   const now = queue[turn];
   if (queue.length === 0) {
     return (
-      <section className="moment done">
-        <Bodh pose="listen" size={120} />
-        <h2>{say(t("आज दोहराने को कुछ नहीं है।", "Nothing to review today."))}</h2>
-        <div className="does"><Link className="main-button" href="/">{say(t("घर चलो", "Go home"))}</Link></div>
-      </section>
+      <Ending pose="listen" say={t("आज दोहराने को कुछ नहीं है।", "Nothing to review today.")}>
+        <Link className="main-button" href="/">{say(t("घर चलो", "Go home"))}</Link>
+      </Ending>
     );
   }
   if (!now) {
     return (
-      <section className="moment done">
-        <Bodh pose="celebrate" size={120} />
-        <h2>{say(forgotten.length === 0 ? t("सब याद है!", "You remembered everything!") : t("दोहरा लिया। कुछ बातें कल फिर आएँगी।", "Done. A few will come back tomorrow."))}</h2>
-        <div className="does">
+      <Ending pose="celebrate" say={forgotten.length === 0 ? t("सब याद है!", "You remembered everything!") : t("दोहरा लिया। कुछ बातें कल फिर आएँगी।", "Done. A few will come back tomorrow.")}>
           {forgotten[0] && <Link className="main-button" href={`/learn/${forgotten[0]}`}>{say(t(`फिर से देखो: ${IDEAS[forgotten[0]].title.hi}`, `Look again: ${IDEAS[forgotten[0]].title.en}`))}</Link>}
           <Link className={forgotten[0] ? "quiet-button" : "main-button"} href="/">{say(t("घर चलो", "Go home"))}</Link>
-        </div>
-      </section>
+      </Ending>
     );
   }
   return (

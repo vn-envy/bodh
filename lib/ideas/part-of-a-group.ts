@@ -3,7 +3,7 @@ import { equals, fraction } from "../fraction.ts";
 import { tasks, type Frame, type Idea, type Question, type Task } from "../lesson.ts";
 import { random } from "../random.ts";
 import { t, type Text } from "../text.ts";
-import { labelled, raised, scene } from "./kit.ts";
+import { cards, labelled, raised, scene } from "./kit.ts";
 
 const laddoo = (index: number, x: number, y: number, z: number, wide = 1.14): Block => ({ id: `laddoo-${index}`, shape: "ball", at: [x, y + wide / 2, z], size: [wide, wide, wide], tone: "ball" });
 
@@ -26,16 +26,12 @@ function plate(id: string, counts: readonly number[], options: Readonly<{ up?: r
 /** Twelve laddoos waiting in front of the bar; the first `gone` have been handed out. */
 const waiting = (gone = 0) => Array.from({ length: 12 }, (_, index) => laddoo(index, ((index % 6) - 2.5) * 1.5, 0, 3.9 + Math.floor(index / 6) * 1.9)).slice(gone);
 
-const card = (value: number, x: number, z: number): Block => ({ id: `card-${value}`, at: [x, 0.2, z], size: [2.6, 0.4, 2.4], tone: "pick", tag: `${value}`, tap: `put:${value}` });
-const cards = (values: readonly number[], z: number) => values.map((value, index) => card(value, (index - 1) * 4, z));
-const chosen = (picked: readonly string[]) => Number(picked[0]?.split(":")[1]);
 const alike = (parts: number, each: number) => Array.from({ length: parts }, () => each);
 const first = (count: number) => Array.from({ length: count }, (_, index) => index);
 
-/** A name on the table in front of each part. The empty label below them keeps the last name inside the picture. */
+/** A name on the table in front of each part. */
 const names = (texts: readonly string[], parts = texts.length): Label[] => [
   ...texts.map((text, index) => ({ id: `name-${index}`, at: [-BAR / 2 + (BAR / parts) * (index + 0.5), 0, DEEP / 2 + 1.8] as const, text })),
-  { id: "room", at: [BAR / 2, 0, DEEP / 2 + 2.4], text: "" },
 ];
 const THIRDS = names(["1/3", "1/3", "1/3"]);
 const COUNTED = names(["3", "6", "9"], 4);
@@ -52,9 +48,9 @@ const liftSome = (say: Text, id: string, top: number, parts: number, offered: re
   const each = 12 / parts;
   return {
     say,
-    scene: (picked) => scene(plate(id, alike(parts, each), { up: first(picked.length ? chosen(picked) / each : before) }), picked.length ? [] : cards(offered, 4.6)),
+    scene: (picked) => scene(plate(id, alike(parts, each), { up: first(picked.length ? Number(picked[0]) / each : before) }), picked.length ? [] : cards(offered.map(String), 4.6)),
     notice: (picked) => {
-      const up = chosen(picked) / each;
+      const up = Number(picked[0]) / each;
       return up === top ? null : t(`${up === 1 ? `यह तो ${up} ही हिस्सा है` : `ये तो ${up} हिस्से हैं`}। ऊपर ${top} लिखा है, इसलिए ${top} हिस्से उठाओ।`, `That is ${up} part${up === 1 ? "" : "s"}. The top number is ${top}, so lift ${top} parts.`);
     },
   };
@@ -154,8 +150,8 @@ export const partOfAGroup: Idea = {
   build: tasks([
     {
       say: t("12 लड्डू इन 3 हिस्सों पर बराबर बाँटो। हरेक हिस्से पर कितने आएँगे?", "Share 12 laddoos equally onto these 3 parts. How many go on each part?"),
-      scene: (picked) => (picked.length ? dealt("third", 3, chosen(picked)) : scene(plate("third", alike(3, 0)), waiting(), cards([3, 4, 6], 8.4))),
-      notice: (picked) => (chosen(picked) === 4 ? null : chosen(picked) === 3
+      scene: (picked) => (picked.length ? dealt("third", 3, Number(picked[0])) : scene(plate("third", alike(3, 0)), waiting(), cards(["3", "4", "6"], 8.4))),
+      notice: (picked) => (Number(picked[0]) === 4 ? null : Number(picked[0]) === 3
         ? t("3 तो हिस्सों की गिनती है। देखो, अभी लड्डू बचे हुए हैं।", "3 is how many parts there are. Look, some laddoos are still left.")
         : NOT_ALL),
     },
@@ -171,8 +167,8 @@ export const partOfAGroup: Idea = {
     },
     {
       say: t("अब 4 हिस्से हैं। 12 लड्डू बराबर बाँटो, तो हरेक पर कितने आएँगे?", "Now there are 4 parts. Share 12 laddoos equally. How many go on each part?"),
-      scene: (picked) => (picked.length ? dealt("quarter", 4, chosen(picked)) : scene(plate("quarter", alike(4, 0)), waiting(), cards([3, 4, 6], 8.4))),
-      notice: (picked) => (chosen(picked) === 3 ? null : NOT_ALL),
+      scene: (picked) => (picked.length ? dealt("quarter", 4, Number(picked[0])) : scene(plate("quarter", alike(4, 0)), waiting(), cards(["3", "4", "6"], 8.4))),
+      notice: (picked) => (Number(picked[0]) === 3 ? null : NOT_ALL),
     },
     liftSome(t("अब 12 का 3/4 लेना है। कितने लड्डू उठाने हैं?", "Now we want 3/4 of 12. How many laddoos should we lift?"), "quarter", 3, 4, [3, 6, 9]),
   ], {

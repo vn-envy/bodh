@@ -28,6 +28,33 @@ const READS = [
   ["2/3 vs 3/5", { kind: "compare", a: f(2, 3), b: f(3, 5) }, "compare"],
   ["डेढ़ ÷ 1/4", { kind: "divide", a: f(3, 2), b: f(1, 4) }, "divide"],
   ["तीन बटा चार भाग एक बटा आठ", { kind: "divide", a: f(3, 4), b: f(1, 8) }, "divide"],
+  ["divide 6 by 1/2", { kind: "divide", a: f(6), b: f(1, 2) }, "how-many-fit"],
+  ["6 divided by 1 by 2", { kind: "divide", a: f(6), b: f(1, 2) }, "how-many-fit"],
+  ["multiply 2 by 3/4", { kind: "multiply", a: f(2), b: f(3, 4) }, "times"],
+  ["1/2 + 1/3 = ?/6", { kind: "add", a: f(1, 2), b: f(1, 3) }, "add-different"],
+  ["Q1. 3/4 = ?/8", { kind: "rename", a: f(3, 4), d: 8 }, "same-amount"],
+  ["?/8 = 3/4", { kind: "rename", a: f(3, 4), d: 8 }, "same-amount"],
+  ["What is the sum of 2/5 and 1/5?", { kind: "add", a: f(2, 5), b: f(1, 5) }, "add-same"],
+  ["1/2 of cake + 1/4 of cake", { kind: "add", a: f(1, 2), b: f(1, 4) }, "add-different"],
+  ["product of 1/2 and 1/3", { kind: "multiply", a: f(1, 2), b: f(1, 3) }, "part-of-a-part"],
+  ["3/4 of the 20 laddoos", { kind: "of", a: f(3, 4), n: 20 }, "part-of-a-group"],
+  ["difference between 1/4 and 3/4", { kind: "subtract", a: f(3, 4), b: f(1, 4) }, "add-same"],
+  ["subtract 1/4 from 3/4", { kind: "subtract", a: f(3, 4), b: f(1, 4) }, "add-same"],
+  ["1/4 को 3/4 में से घटाओ", { kind: "subtract", a: f(3, 4), b: f(1, 4) }, "add-same"],
+  ["3/4 भाग में से 1/4 भाग घटाओ", { kind: "subtract", a: f(3, 4), b: f(1, 4) }, "add-same"],
+  ["जोड़ो: 1/2 और 1/3", { kind: "add", a: f(1, 2), b: f(1, 3) }, "add-different"],
+  ["1/2 भाग और 1/3 भाग जोड़ो", { kind: "add", a: f(1, 2), b: f(1, 3) }, "add-different"],
+  ["Compare: 1/2, 1/3", { kind: "compare", a: f(1, 2), b: f(1, 3) }, "compare"],
+  ["1/2 और 1/3 में कौन छोटा है?", { kind: "compare", a: f(1, 2), b: f(1, 3), less: true }, "compare"],
+  ["3/4 में 1/8 का भाग दीजिए", { kind: "divide", a: f(3, 4), b: f(1, 8) }, "divide"],
+  ["3 quarters of 12", { kind: "of", a: f(3, 4), n: 12 }, "part-of-a-group"],
+  ["बारह का आधा", { kind: "of", a: f(1, 2), n: 12 }, "part-of-a-group"],
+  ["पौने दो + 1/4", { kind: "add", a: f(7, 4), b: f(1, 4) }, "add-same"],
+  ["सवा तीन", { kind: "name", a: f(13, 4) }, "more-than-one"],
+  ["one and a half + 1/4", { kind: "add", a: f(3, 2), b: f(1, 4) }, "add-different"],
+  ["Share 3 rotis equally among 4 children", { kind: "divide", a: f(3), b: f(4) }, "fair-share"],
+  ["3 रोटी 4 बच्चों में बराबर बाँटो", { kind: "divide", a: f(3), b: f(4) }, "fair-share"],
+  ["4 बच्चों में 3 रोटी बाँटो", { kind: "divide", a: f(3), b: f(4) }, "fair-share"],
 ];
 
 test("reads questions the way children write them, in Hindi, Hinglish and English", () => {
@@ -46,7 +73,9 @@ test("a question written out by Bodh reads back as the same question", () => {
 });
 
 test("says what is the matter instead of guessing", () => {
-  for (const typed of ["", "hello", "3/0 + 1/2", "1/2 ÷ 0", "1/4 - 3/4", "1/2 = ?/3", "12345/7 + 1", "Riya has 3/4 kg and buys 1/2 kg", "<script>alert(1)</script>"]) {
+  for (const typed of ["", "hello", "3/0 + 1/2", "1/2 ÷ 0", "1/4 - 3/4", "1/2 = ?/3", "12345/7 + 1", "Riya has 3/4 kg and buys 1/2 kg",
+    "0.5 + 1/2", "0/5 + 1/5", "2 1/3 = ?/3", "1/2 + ? = 3/4", "3/4 = 6/?", "1/2 + 1/3 = 5/6", "1/2 less 1/4", "1/2 से 1/4 ज़्यादा", "1/2 m + 1/4 km", "multiply 3 by 4 and 1/2",
+    "How many times does 1/8 fit into 3/4?", "divide 1/2 into 3 parts", "मैंने 1/4 खाया और 2/4 दिया, कुल कितना", "Share 3 rotis among 4", "<script>alert(1)</script>"]) {
     const read = readQuestion(typed);
     assert.equal(read.problem, null, typed);
     assert.ok(TROUBLE[read.trouble]?.hi && TROUBLE[read.trouble]?.en, `${typed}: ${read.trouble}`);
@@ -55,6 +84,25 @@ test("says what is the matter instead of guessing", () => {
 
 test("finds numbers however they are written", () => {
   assert.deepEqual([...numbersIn("३/४ kg and 12")].toSorted(), ["12", "3", "4"]);
+  assert.deepEqual([...numbersIn("Share three rotis among four children")].toSorted(), ["3", "4"]);
+  assert.deepEqual([...numbersIn("तीन रोटी चार बच्चों में")].toSorted(), ["3", "4"]);
+});
+
+test("the answer pad fits the answer", () => {
+  const eight = questionFrom({ kind: "rename", a: f(8, 4) });
+  assert.equal(mark(eight, f(2)).right, true);
+  assert.equal(eight.answer.boxes, "mixed");
+  assert.equal(questionFrom({ kind: "name", a: f(3, 4) }).answer.kind, "take");
+  assert.equal(questionFrom({ kind: "name", a: f(25, 100) }).answer.kind, "amount");
+  assert.equal(questionFrom({ kind: "compare", a: f(1, 2), b: f(1, 3), less: true }).answer.right, "b");
+});
+
+test("a picture that cannot hold every bar says so", () => {
+  for (const [typed, cut] of [["5 ÷ 6", false], ["5 × 2/3", false], ["12 ÷ 5", true], ["40 × 1/2", true], ["100/7 + 200/3", true]]) {
+    const frames = explain(readQuestion(typed).problem);
+    assert.equal(frames.some(({ say }) => /only the first/.test(say.en)), cut, typed);
+    for (const { scene } of frames) assert.ok(scene.blocks.filter(({ tone }) => tone === "tray").length <= 9 && scene.blocks.length <= 230, `${typed}: ${scene.blocks.length} blocks`);
+  }
 });
 
 test("every small question can be explained, asked and answered", () => {
@@ -67,7 +115,8 @@ test("every small question can be explained, asked and answered", () => {
     const frames = explain(problem);
     assert.ok(frames.length >= 1 && frames.length <= 4);
     for (const { say, scene } of frames) {
-      assert.doesNotMatch(say.hi + say.en, /undefined|NaN/, JSON.stringify(problem));
+      assert.doesNotMatch(say.hi + say.en, /undefined|NaN|हर |समा|\b1 parts|\b1 pieces|\b1 groups|(?<!\d)1 हिस्से/, JSON.stringify(problem));
+      assert.deepEqual((say.hi.match(/\d+/g) ?? []).toSorted(), (say.en.match(/\d+/g) ?? []).toSorted(), `${say.hi} | ${say.en}`);
       assert.equal(new Set(scene.blocks.map(({ id }) => id)).size, scene.blocks.length, `${JSON.stringify(problem)}: repeated block`);
       assert.ok(scene.blocks.every(({ at, size }) => [...at, ...size].every(Number.isFinite)));
     }

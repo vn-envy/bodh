@@ -2,6 +2,9 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { bounds, type Scene } from "../../lib/blocks";
+import { describe, placeOf } from "../../lib/describe";
+import { t } from "../../lib/text";
+import { useLanguage } from "../ui/language";
 import { FlatStage } from "./FlatStage";
 import { Tags } from "./Tags";
 import type { Box, Stage3D } from "./stage3d";
@@ -20,12 +23,13 @@ const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLa
  * Shows a scene. The flat drawing appears at once; the 3D stage fades in over it
  * when WebGL is there, and if it never is, nothing is lost.
  */
-export function Stage({ scene, onTap, tapNames }: {
+export function Stage({ scene, onTap, picked }: {
   scene: Scene;
   onTap?: (action: string) => void;
-  /** Spoken names for blocks that can be tapped, so they can be reached without sight or touch. */
-  tapNames?: (action: string, index: number) => string;
+  /** What has been chosen so far, for questions where tapping again takes it back. */
+  picked?: readonly string[];
 }) {
+  const { say } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tagsRef = useRef<SVGSVGElement>(null);
   const stageRef = useRef<Stage3D | null>(null);
@@ -61,6 +65,9 @@ export function Stage({ scene, onTap, tapNames }: {
       watcher = new ResizeObserver(() => stage.resize());
       watcher.observe(canvas);
       setLive(true);
+      // A phone short of memory may take the 3D stage away for a while; the flat drawing stands in.
+      canvas.addEventListener("webglcontextlost", () => { if (!gone) setLive(false); });
+      canvas.addEventListener("webglcontextrestored", () => { stage.resize(); setLive(true); });
     }).catch(() => {
       // No WebGL here: the flat drawing stays, and taps work on it too.
     });
@@ -72,24 +79,32 @@ export function Stage({ scene, onTap, tapNames }: {
     };
   }, []);
 
-  const taps = onTap ? scene.blocks.filter((block) => block.tap) : [];
+  // One button for each choice, however many blocks it is made of, for a child who cannot see or touch the blocks.
+  const taps = onTap ? scene.blocks.filter((block, index) => block.tap && scene.blocks.findIndex(({ tap }) => tap === block.tap) === index) : [];
+  const nameOf = (tap: string, index: number) => {
+    const tag = scene.blocks.find((block) => block.tap === tap && block.tag)?.tag;
+    const place = placeOf(taps[index]);
+    return `${tag ? `${tag}, ` : place ? `${say(place)}, ` : ""}${say(t(`टुकड़ा ${index + 1}`, `Piece ${index + 1}`))}`;
+  };
   const [left, top, width, height] = [box.left, box.top, box.width, box.height];
   return (
     <div className={`stage ${live ? "stage-live" : ""}`}>
       <FlatStage scene={scene} box={box} onTap={onTap} />
       <canvas ref={canvasRef} aria-hidden="true" />
       <svg className="stage-tags" ref={tagsRef} viewBox={`${left} ${-top} ${width} ${height}`} aria-hidden="true"><Tags scene={scene} /></svg>
+      <p className="unseen">{say(describe(scene))}</p>
       {taps.length > 0 && (
         <div className="unseen">
           {taps.map((block, index) => (
             <button
               type="button"
+              aria-pressed={picked?.includes(block.tap!)}
               onClick={() => onTap?.(block.tap!)}
               onFocus={() => stageRef.current?.highlight(block.id)}
               onBlur={() => stageRef.current?.highlight(null)}
               key={block.id}
             >
-              {tapNames?.(block.tap!, index) ?? `${block.tag ?? ""} ${index + 1}`}
+              {nameOf(block.tap!, index)}
             </button>
           ))}
         </div>

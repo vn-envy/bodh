@@ -21,6 +21,7 @@ function subscribe(onChange: () => void) {
 const useReader = () => useSyncExternalStore(subscribe, () => reader === true, () => false);
 
 const LONGEST_SIDE = 1600;
+const NO_PHOTOS = t("अभी फ़ोटो नहीं पढ़ी जा सकती। सवाल यहाँ लिख दो।", "Photos cannot be read right now. Type the question here.");
 
 /** Redraws the photo: smaller to send, and without the place and time a phone hides inside it. */
 async function redrawn(file: File) {
@@ -55,9 +56,10 @@ export function AskBox({ start = "" }: { start?: string }) {
       const response = await fetch("/api/read", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const { question } = response.ok ? await response.json() as { question?: string } : {};
       if (question && readQuestion(question).problem) return keep(question);
-      setTrouble(body.photo ? t("फ़ोटो साफ़ नहीं पढ़ी गई। सवाल यहाँ लिख दो।", "The photo is not clear enough. Type the question here.") : TROUBLE.words);
+      const unclear = response.ok || response.status === 422;
+      setTrouble(!body.photo ? TROUBLE.words : unclear ? t("फ़ोटो साफ़ नहीं पढ़ी गई। सवाल यहाँ लिख दो।", "The photo is not clear enough. Type the question here.") : NO_PHOTOS);
     } catch {
-      setTrouble(TROUBLE.words);
+      setTrouble(body.photo ? NO_PHOTOS : TROUBLE.words);
     } finally {
       setBusy(false);
     }
@@ -88,7 +90,7 @@ export function AskBox({ start = "" }: { start?: string }) {
           {say(t("या कॉपी की फ़ोटो लो", "or take a photo of it"))}
         </label>
       )}
-      {canRead && <p className="small">{say(t("फ़ोटो या शब्दों वाला सवाल पढ़ने के लिए OpenAI को भेजा जाता है। Bodh उसे नहीं रखता।", "A photo, or a question in words, is sent to OpenAI to be read. Bodh does not keep it."))}</p>}
+      {canRead && <p className="small">{say(t("पहले किसी बड़े से पूछो, और सिर्फ़ सवाल की फ़ोटो लो, नाम की नहीं। फ़ोटो या शब्दों वाला सवाल पढ़ने के लिए OpenAI को भेजा जाता है।", "Ask a grown-up first, and photograph only the question, not your name. A photo, or a question in words, is sent to OpenAI to be read."))}</p>}
       {trouble && <p className="trouble" id="question-trouble" role="alert">{say(trouble)}</p>}
     </form>
   );

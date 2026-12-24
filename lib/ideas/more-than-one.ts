@@ -3,7 +3,7 @@ import { fraction } from "../fraction.ts";
 import { tasks, type Idea, type Question } from "../lesson.ts";
 import { random, type Random } from "../random.ts";
 import { t, type Text } from "../text.ts";
-import { labelled, same, scene } from "./kit.ts";
+import { cards, labelled, same, scene } from "./kit.ts";
 
 /**
  * `count` parts of 1/`parts`, filling one bar after another, one in front of the other.
@@ -25,15 +25,12 @@ function rows(count: number, parts: number, options: Readonly<{ joined?: boolean
   }).flat();
 }
 
-/** Quarters counted on past the first bar. The empty label keeps the names inside the picture. */
+/** Quarters counted on past the first bar. */
 const counted = (count: number): Label[] => [
   { id: "count-4", at: [BAR / 2 + 1.4, 1, rowZ(0, 2)], text: "4/4" },
   ...Array.from({ length: count - 4 }, (_, index) => ({ id: `count-${index + 5}`, at: [-BAR / 2 + (BAR / 4) * (index + 0.5), 0, rowZ(1, 2) + DEEP / 2 + 1.8] as const, text: `${index + 5}/4` })),
-  { id: "room", at: [BAR / 2, 0, rowZ(1, 2) + DEEP / 2 + 2.4], text: "" },
 ];
 
-const cards = (names: readonly string[], z = 5): Block[] => names.map((name, index) => ({ id: `card-${name}`, at: [(index - (names.length - 1) / 2) * 4.4, 0.2, z], size: [3.4, 0.4, 3.6], tone: "pick", tag: name, tap: `card:${name}` }));
-const chosen = (picked: readonly string[]) => picked[0]?.split(":")[1];
 
 /** Quarters laid along one tray; any that run past its end stand out in yellow. */
 const along = (count: number) => [tray("tray-0"), ...bar({ id: "part", parts: 4, take: count, y: ON_TRAY, named: true }).map((part, index): Block => (index < 4 ? part : { ...part, tone: "pick" }))];
@@ -152,24 +149,24 @@ export const moreThanOne: Idea = {
   build: tasks([
     {
       say: t("यहाँ 3/4 है। एक पूरी पट्टी बनाने के लिए ऐसे कितने हिस्से और चाहिए?", "Here is 3/4. How many more of these parts do we need to make one whole bar?"),
-      scene: (picked) => scene(along(3 + Number(chosen(picked) ?? 0)), picked.length ? [] : cards(["1", "2", "4"])),
-      notice: (picked) => (chosen(picked) === "1" ? null : chosen(picked) === "2"
+      scene: (picked) => scene(along(3 + Number(picked[0] ?? 0)), picked.length ? [] : cards(["1", "2", "4"])),
+      notice: (picked) => (picked[0] === "1" ? null : picked[0] === "2"
         ? t("एक हिस्सा ट्रे से बाहर निकल गया। यह ज़्यादा हो गया।", "One part sticks out past the tray. That is too many.")
         : t("4 हिस्सों से तो पूरी पट्टी बन जाती है, और यहाँ 3 पहले से रखे हैं।", "4 parts make a whole bar by themselves, and we already have 3 here.")),
     },
     {
       say: t("4/4 यानी एक पूरी पट्टी। अब एक हिस्सा और रखा। कुल कितना हुआ?", "4/4 is one whole bar. Now there is one more part. How much is that in all?"),
       scene: () => scene(rows(5, 4), cards(["1/4", "5/4", "5/8"], 7.6)),
-      notice: (picked) => (chosen(picked) === "5/4" ? null : chosen(picked) === "5/8"
+      notice: (picked) => (picked[0] === "5/4" ? null : picked[0] === "5/8"
         ? t("एक पूरी पट्टी में 4 हिस्से हैं, 8 नहीं। हरेक हिस्सा अब भी 1/4 है।", "One whole bar has 4 parts, not 8. Each part is still 1/4.")
         : t("1/4 तो सिर्फ़ नया हिस्सा है। पहले वाले 4 भी गिनो।", "1/4 is only the new part. Count the first 4 parts too.")),
     },
     {
       say: t("5/4 एक पूरे से ज़्यादा है। 7/4 बनाने के लिए ऐसे कितने हिस्से और चाहिए?", "5/4 is more than one whole. How many more of these parts do we need to make 7/4?"),
       scene: (picked) => (picked.length
-        ? labelled(scene(rows(5 + Number(chosen(picked)), 4)), ...counted(5 + Number(chosen(picked))))
+        ? labelled(scene(rows(5 + Number(picked[0]), 4)), ...counted(5 + Number(picked[0])))
         : scene(rows(5, 4), cards(["1", "2", "3"], 7.6))),
-      notice: (picked) => (chosen(picked) === "2" ? null : chosen(picked) === "1"
+      notice: (picked) => (picked[0] === "2" ? null : picked[0] === "1"
         ? t("गिनो: 5/4, 6/4। अभी 7/4 नहीं हुआ।", "Count on: 5/4, 6/4. It is not 7/4 yet.")
         : t("गिनो: 5/4, 6/4, 7/4, 8/4। एक हिस्सा ज़्यादा हो गया।", "Count on: 5/4, 6/4, 7/4, 8/4. That is one part too many.")),
     },
@@ -185,8 +182,8 @@ export const moreThanOne: Idea = {
     },
     {
       say: t("यह 2 3/4 है। सब कुछ 1/4 के हिस्सों में काटें, तो कितने हिस्से होंगे?", "This is 2 3/4. If we cut it all into parts of 1/4, how many parts will there be?"),
-      scene: (picked) => scene(rows(11, 4, chosen(picked) === "8" ? { cut: true } : { joined: true }), picked.length ? [] : cards(["5", "8", "11"], 9.6)),
-      notice: (picked) => (chosen(picked) === "11" ? null : chosen(picked) === "5"
+      scene: (picked) => scene(rows(11, 4, picked[0] === "8" ? { cut: true } : { joined: true }), picked.length ? [] : cards(["5", "8", "11"], 9.6)),
+      notice: (picked) => (picked[0] === "11" ? null : picked[0] === "5"
         ? t("तुमने एक पूरे को 1 हिस्सा गिना। पर एक पूरे से 1/4 के 4 हिस्से बनते हैं।", "You counted a whole as 1 part. But one whole gives 4 parts of 1/4.")
         : t("दोनों पूरों से 8 हिस्से बने, ठीक है। अब बाक़ी 3 भी गिनो।", "The two wholes give 8 parts, that is right. Now count the other 3 too.")),
     },

@@ -65,9 +65,9 @@ const slice = {
     // Only the ideas directly underneath: anything already needed by one of them is left out.
     buildsOn: [...needs[index]].filter((other) => ![...needs[index]].some((third) => needs[third].has(other))).sort((a, b) => a - b).map((other) => ideas[other]),
     topics: PATH[idea].map((id) => {
-      const { name, description, ageRangeStart, ageRangeEnd, evidence, standards } = topics.get(id);
+      const { name, ageRangeStart, ageRangeEnd, standards } = topics.get(id);
       return {
-        id, name, description, ages: [ageRangeStart, ageRangeEnd], evidence,
+        id, name, ages: [ageRangeStart, ageRangeEnd],
         ncert: standards.filter((key) => key.startsWith("ncert-")).map((key) => key.slice(key.indexOf(":") + 1)),
       };
     }),

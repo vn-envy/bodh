@@ -166,11 +166,28 @@ export function corners({ at, size }: Pick<Block, "at" | "size">): Vec[] {
   ] as const)));
 }
 
-/** The screen rectangle that holds the whole scene. */
+/** A name as it is written: "3/4" is 3 over 4, and "1 3/4" has a whole in front. Sizes are in scene units. */
+export function lettering(text: string, room: number) {
+  const [, whole, top, bottom] = /^(?:(\d+) )?([^/]+)\/([^/]+)$/.exec(text) ?? [];
+  if (!bottom) {
+    const size = Math.min(1, room / (0.62 * Math.max(1, text.length)));
+    return { whole: text, size, wide: 0.62 * size * text.length, tall: size };
+  }
+  const digits = Math.max(top.length, bottom.length);
+  const front = whole ? whole.length + 0.3 : 0;
+  const size = Math.min(0.78, room / (0.7 * digits + 0.8 * front));
+  return { whole, top, bottom, size, wide: size * (0.68 * digits + 0.8 * front), tall: size * 2.1 };
+}
+export const LABEL_ROOM = 4;
+
+/** The screen rectangle that holds the whole scene, names included. */
 export function bounds(scene: Scene, view: View = VIEW) {
   const points = [
     ...scene.blocks.flatMap(corners).map((point) => project(point, view)),
-    ...(scene.labels ?? []).map((label) => project(label.at, view)),
+    ...(scene.labels ?? []).flatMap((label) => {
+      const [{ x, y }, { wide, tall }] = [project(label.at, view), lettering(label.text, LABEL_ROOM)];
+      return [{ x: x - wide / 2, y: y - tall / 2 }, { x: x + wide / 2, y: y + tall / 2 }];
+    }),
   ];
   if (points.length === 0) return { left: -1, right: 1, bottom: -1, top: 1 };
   return {

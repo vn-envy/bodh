@@ -4,8 +4,7 @@ import { tasks, type Frame, type Idea, type Question } from "../lesson.ts";
 import { spelled } from "../problem.ts";
 import { random } from "../random.ts";
 import { t, type Text } from "../text.ts";
-import { cards, ids, piece, track } from "./add-same.ts";
-import { scene } from "./kit.ts";
+import { cards, ids, piece, scene, track } from "./kit.ts";
 
 /** Every other copy is yellow, so a copy of several parts can still be seen as one. Sixths are nearly yellow already, so questions copy only single sixths. */
 const turns = (blocks: readonly Block[], each: number) => {

@@ -3,12 +3,7 @@ import { fraction } from "../fraction.ts";
 import { tasks, type Frame, type Idea, type Question } from "../lesson.ts";
 import { random } from "../random.ts";
 import { t, type Text } from "../text.ts";
-import { labelled, scene } from "./kit.ts";
-
-/** Numbers to choose from, lying in front of the blocks. */
-const tiles = (tags: readonly string[], z: number) => tags.map((tag, index): Block => ({
-  id: `tile-${tag}`, at: [(index - (tags.length - 1) / 2) * 3.6, 0.3, z], size: [2.8, 0.6, 3.4], tone: "pick", tag, tap: tag,
-}));
+import { cards, labelled, scene } from "./kit.ts";
 
 const count = (text: string, z: number): Label => ({ id: `count-${z}`, at: [-BAR / 2 - 1.4, HIGH, z], text });
 
@@ -141,7 +136,7 @@ export const howManyFit: Idea = {
     },
     {
       say: t("1 पट्टी पर 4 आए। 3 पट्टियों पर कितने आएँगे?", "4 fit on 1 bar. How many fit on 3 bars?"),
-      scene: ([number]) => (number ? counted(3, 4) : scene(covered(3, 4, 1, "q"), tiles(["4", "7", "12"], 10))),
+      scene: ([number]) => (number ? counted(3, 4) : scene(covered(3, 4, 1, "q"), cards(["4", "7", "12"], 10))),
       notice: ([number]) => (number === "12" ? null : number === "4"
         ? t("4 तो सिर्फ़ 1 पट्टी पर आए। तीनों पट्टियों पर गिनो।", "4 fit on just 1 bar. Count on all three bars.")
         : t("हरेक पट्टी पर 4 आते हैं। गिनो: 4, 8, फिर?", "Every bar holds 4. Count on: 4, 8, then?")),
@@ -153,7 +148,7 @@ export const howManyFit: Idea = {
     },
     {
       say: t("अब टुकड़ा 1/2 का है। 3 पट्टियों पर ऐसे कितने आएँगे?", "Now the piece is 1/2. How many of these fit on 3 bars?"),
-      scene: ([number]) => (number ? counted(3, 2) : scene(started(3, 2), tiles(["6", "12", "24"], 10))),
+      scene: ([number]) => (number ? counted(3, 2) : scene(started(3, 2), cards(["6", "12", "24"], 10))),
       notice: ([number]) => (number === "6" ? null : number === "12"
         ? t("12 तो 1/4 के टुकड़े थे। 1/2 का टुकड़ा उससे बड़ा है।", "12 was for pieces of 1/4. A piece of 1/2 is bigger.")
         : t("टुकड़ा बड़ा हो, तो कम टुकड़े आते हैं, ज़्यादा नहीं।", "When the piece is bigger, fewer fit, not more.")),

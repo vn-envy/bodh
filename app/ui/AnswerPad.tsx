@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { fraction, type Fraction } from "../../lib/fraction";
 import { t } from "../../lib/text";
 import { useLanguage } from "./language";
+import { useUnhurried } from "./unhurried";
 
 type Box = "whole" | "top" | "bottom";
 const NAMES = { whole: t("पूरे", "Wholes"), top: t("ऊपर की संख्या", "Top number"), bottom: t("नीचे की संख्या", "Bottom number") };
@@ -23,6 +24,7 @@ export function AnswerPad({ shape, onAnswer }: { shape: "whole" | "fraction" | "
   const [active, setActive] = useState<Box>(shape === "mixed" ? "top" : boxes[0]);
   const inputs = useRef<Partial<Record<Box, HTMLInputElement | null>>>({});
   const answer = read(values, boxes);
+  const unhurried = useUnhurried(null);
 
   useEffect(() => {
     // A keyboard is useful at once on a computer; on a phone the keys below are enough.
@@ -31,7 +33,7 @@ export function AnswerPad({ shape, onAnswer }: { shape: "whole" | "fraction" | "
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const put = (box: Box, value: string) => setValues((before) => ({ ...before, [box]: value.replace(/\D/g, "").slice(0, 3) }));
+  const put = (box: Box, value: string) => setValues((before) => ({ ...before, [box]: value.replace(/\D/g, "").slice(0, 5) }));
   const press = (digit: string) => put(active, values[active] + digit);
   const send = () => { if (answer) onAnswer(answer); };
 
@@ -56,7 +58,7 @@ export function AnswerPad({ shape, onAnswer }: { shape: "whole" | "fraction" | "
         {boxes.includes("top") && <span className="pad-fraction">{box("top")}<i aria-hidden="true" />{box("bottom")}</span>}
       </div>
       <div className="keys">
-        {["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].map((digit) => <button type="button" onClick={() => press(digit)} key={digit}>{digit}</button>)}
+        {["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].map((digit) => <button type="button" onClick={unhurried(() => press(digit))} key={digit}>{digit}</button>)}
         <button className="key-back" type="button" onClick={() => put(active, values[active].slice(0, -1))} aria-label={say(t("मिटाओ", "Delete"))}>⌫</button>
       </div>
       <button className="main-button" type="submit" disabled={!answer}>{say(t("जाँचो", "Check"))}</button>

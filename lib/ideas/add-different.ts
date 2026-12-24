@@ -1,12 +1,10 @@
-import { BAR, HIGH, ON_TRAY, bar, rowZ, tray, type Block } from "../blocks.ts";
+import { HIGH, ON_TRAY, bar, rowZ, tray, type Block } from "../blocks.ts";
 import { explain } from "../explain.ts";
 import { add, fraction, gcd, lcm, subtract, type Fraction } from "../fraction.ts";
-import { tasks, type Frame, type Idea, type Question, type Slip } from "../lesson.ts";
-import { spelled } from "../problem.ts";
+import { tasks, type Idea, type Question, type Slip } from "../lesson.ts";
 import { random } from "../random.ts";
 import { t } from "../text.ts";
-import { cards, ids, inTurn, piece } from "./add-same.ts";
-import { scene, tagged } from "./kit.ts";
+import { cards, ids, inTurn, piece, scene, tagged } from "./kit.ts";
 
 const TOP = ON_TRAY + HIGH;
 const BACK = rowZ(0, 2);
@@ -41,20 +39,7 @@ const small = ({ c, many }: Pair) => fraction(c, many);
 const recut = ({ a, b, many }: Pair) => (a * many) / b;
 const total = (pair: Pair) => recut(pair) + pair.c;
 
-/** Of parts too narrow for a name each, only the first in a row keeps it. */
-const readable = ({ say, scene: { blocks, ...rest } }: Frame): Frame => ({ say, scene: { ...rest, blocks: blocks.map((block) => (block.size[0] < 1.2 && block.at[0] > 1 - BAR / 2 ? { ...block, tag: undefined } : block)) } });
-
-/** Only the bigger parts have to be cut here, so the cutting frame says just that. */
-const worked = (kind: "add" | "subtract", pair: Pair): Frame[] => {
-  const { b, c, many } = pair;
-  const left = recut(pair) - c;
-  const [apart, cutting, last] = explain({ kind, a: big(pair), b: small(pair) });
-  return [
-    apart,
-    { ...cutting, say: t(`हरेक 1/${b} को ${many / b} में काटो। अब ${recut(pair)}/${many} और ${c}/${many} हैं।`, `Cut each 1/${b} into ${many / b}. Now we have ${recut(pair)}/${many} and ${c}/${many}.`) },
-    kind === "add" ? last : { ...last, say: t(`${c} ${c === 1 ? "हिस्सा" : "हिस्से"} निकालो। ${left} ${left === 1 ? "बचा" : "बचे"}: ${spelled(fraction(left, many))}।`, `Take ${c} away. ${left} ${left === 1 ? "is" : "are"} left: ${spelled(fraction(left, many))}.`) },
-  ].map(readable);
-};
+const worked = (kind: "add" | "subtract", pair: Pair) => explain({ kind, a: big(pair), b: small(pair) });
 
 const onlyBottom = (pair: Pair, top: number): Slip => {
   const { a, b, many } = pair;
@@ -171,7 +156,7 @@ const cutBoth = (seed: number): Question => {
       { value: fraction(a.n + b.n, a.d + b.d), say: BOTH_ADDED },
       { value: fraction(a.n + b.n, size), say: t(`1/${size} की नाप ठीक है। पर काटने पर गिनती बढ़ती है, इसलिए ऊपर की संख्याएँ भी बदलेंगी।`, `Parts of 1/${size} are right. But cutting makes more parts, so the top numbers change too.`) },
     ],
-    show: explain(problem).map(readable),
+    show: explain(problem),
   };
 };
 

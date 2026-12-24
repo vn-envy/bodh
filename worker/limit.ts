@@ -35,9 +35,14 @@ async function count(db: D1Database, client: string, hour: number) {
   return Number(row?.request_count);
 }
 
-/** Whether a paid call may go ahead. When it cannot tell, the answer is no. */
-export async function mayCall(request: Request, env: LimitEnv): Promise<boolean> {
-  if (["localhost", "127.0.0.1", "[::1]"].includes(new URL(request.url).hostname)) return true;
+const isLocal = (request: Request) => ["localhost", "127.0.0.1", "[::1]"].includes(new URL(request.url).hostname);
+
+/** Whether calls can be counted here at all; without that, no paid call is ever made. */
+export const canCount = (request: Request, env: LimitEnv) => isLocal(request) || Boolean(env.DB && env.BODH_RATE_LIMIT_SALT?.trim());
+
+/** Whether a paid call may go ahead; reading and voice are counted apart. When it cannot tell, the answer is no. */
+export async function mayCall(request: Request, env: LimitEnv, what: "read" | "voice"): Promise<boolean> {
+  if (isLocal(request)) return true;
   const address = addressOf(request);
   const secret = env.BODH_RATE_LIMIT_SALT?.trim();
   if (!address || !secret || !env.DB) return false;
@@ -45,10 +50,10 @@ export async function mayCall(request: Request, env: LimitEnv): Promise<boolean>
   const limit = Number.isInteger(wanted) && wanted >= 1 && wanted <= 1_000 ? wanted : PER_HOUR;
   const hour = Math.floor(Date.now() / HOUR) * HOUR;
   try {
-    const mine = await count(env.DB, await hash(`bodh:read:v1:${address}`, secret), hour);
+    const mine = await count(env.DB, await hash(`bodh:${what}:v1:${address}`, secret), hour);
     if (!(mine <= limit)) return false;
     if (mine === 1) await env.DB.prepare("DELETE FROM diagnosis_rate_limits WHERE window_start < ?").bind(hour - 24 * HOUR).run().catch(() => undefined);
-    return (await count(env.DB, "everyone", hour)) <= EVERYONE_PER_HOUR;
+    return (await count(env.DB, what === "read" ? "everyone" : "everyone:voice", hour)) <= EVERYONE_PER_HOUR;
   } catch {
     return false;
   }

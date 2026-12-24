@@ -5,8 +5,7 @@ import { tasks, type Frame, type Idea, type Question, type Slip } from "../lesso
 import { spelled } from "../problem.ts";
 import { random } from "../random.ts";
 import { t, type Text } from "../text.ts";
-import { cards, ids, piece, track } from "./add-same.ts";
-import { raised, same, scene } from "./kit.ts";
+import { cards, ids, piece, raised, same, scene, track } from "./kit.ts";
 
 /** Space between the first parts, wide enough to still see them after each one is cut again. */
 const SPACE = 0.4;

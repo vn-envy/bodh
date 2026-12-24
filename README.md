@@ -40,7 +40,7 @@ npm run typecheck
 npm run lint
 ```
 
-Nothing else is needed: lessons, practice, reviews and typed questions all run on the device. [`.env.example`](./.env.example) lists two optional extras that use OpenAI, reading a photo or a word problem, and a recorded voice for the Why sentences.
+Nothing else is needed: lessons, practice, reviews and typed questions all run on the device. [`.env.example`](./.env.example) lists two optional extras that use OpenAI, reading a photo or a word problem, and an AI voice for the Why sentences.
 
 ## How it is made
 
@@ -58,6 +58,13 @@ Nothing else is needed: lessons, practice, reviews and typed questions all run o
 **The model reads, the code teaches.** When OpenAI is switched on it may only copy a question out of a photo or a story. What it returns has to pass the same rules as a typed question, and no answer or explanation ever comes from it.
 
 **What is stored.** Progress stays in the browser. The server keeps no questions and no photos. When the optional reader is on, it keeps a keyed hash of the network address, to limit how often it can be called, and old entries are deleted as new ones arrive.
+
+## Putting it online
+
+It is a standard Cloudflare Worker with static files, so any host that runs one will do. Two rules matter because Bodh is for children under 13:
+
+- **ChatGPT Sites** asks that a site made for children under 13 [stays private and non-commercial](https://learn.chatgpt.com/docs/sites.md). A public Bodh needs another host. Change `metadataBase` in `app/layout.tsx` to the new address.
+- **OpenAI** asks for [zero data retention](https://platform.openai.com/docs/guides/safety-checks/under-18-api-guidance) before its API handles personal data of children under 13. Leave `OPENAI_API_KEY` empty until that is in place. Bodh teaches everything without it.
 
 ## Earlier version
 

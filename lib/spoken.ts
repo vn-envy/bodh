@@ -13,6 +13,7 @@ const SIGNS: Record<Language, Record<string, string>> = {
 export function spoken(text: string, language: Language) {
   return text
     .replace(/(\d+) (\d+)\/(\d+)/g, (_, whole: string, n: string, d: string) => `${whole} ${language === "hi" ? "सही" : "and"} ${n}/${d}`)
+    .replace(/\?\/(\d+)/g, (_, d: string) => (language === "hi" ? `कितने बटा ${d}` : `how many ${ENGLISH[Number(d)]?.[1] ?? `over ${d}`}`))
     .replace(/(\d+)\/(\d+)/g, (_, n: string, d: string) => {
       if (language === "hi") return `${n} बटा ${d}`;
       const names = ENGLISH[Number(d)];

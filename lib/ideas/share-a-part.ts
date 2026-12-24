@@ -3,12 +3,7 @@ import { equals, fraction } from "../fraction.ts";
 import { tasks, type Frame, type Idea, type Question, type Slip } from "../lesson.ts";
 import { random } from "../random.ts";
 import { t, type Text } from "../text.ts";
-import { labelled, raised, scene } from "./kit.ts";
-
-/** Numbers to choose from, lying in front of the blocks. */
-const tiles = (tags: readonly string[], z: number) => tags.map((tag, index): Block => ({
-  id: `tile-${tag}`, at: [(index - (tags.length - 1) / 2) * 3.6, 0.3, z], size: [2.8, 0.6, 3.4], tone: "pick", tag, tap: tag,
-}));
+import { cards, labelled, raised, scene } from "./kit.ts";
 
 /** One bar in `n` parts, where the parts listed in `cut` are cut again into `m`. */
 const recut = (n: number, m: number, cut: readonly number[], z = 0): Block[] => bar({ id: "part", parts: n, y: ON_TRAY, z, named: true }).flatMap((part, index) => (cut.includes(index)
@@ -132,7 +127,7 @@ export const shareAPart: Idea = {
   build: tasks([
     {
       say: t("यह 1/3 पट्टी 4 बच्चों में बराबर बाँटनी है। कितने टुकड़े करने हैं?", "Share this 1/3 of a bar equally among 4 children. How many pieces should we cut it into?"),
-      scene: ([pieces]) => scene(tray("t"), dimmed(recut(3, Number(pieces ?? 1), pieces ? [0] : []), pieces ? "small" : "part-0"), pieces ? [] : tiles(["2", "3", "4"], 5)),
+      scene: ([pieces]) => scene(tray("t"), dimmed(recut(3, Number(pieces ?? 1), pieces ? [0] : []), pieces ? "small" : "part-0"), pieces ? [] : cards(["2", "3", "4"], 5)),
       notice: ([pieces]) => (pieces === "4" ? null : t(`${pieces} टुकड़े बने, पर बच्चे 4 हैं।`, `That makes ${pieces} pieces, but there are 4 children.`)),
     },
     {
@@ -144,7 +139,7 @@ export const shareAPart: Idea = {
       say: t("एक बच्चे का टुकड़ा पूरी पट्टी का कितना हिस्सा है?", "What part of the whole bar is one child's piece?"),
       scene: ([name]) => (name
         ? labelled(scene(tray("t"), lifted(3, 4)), ...[4, 8, 12].map((sum): Label => ({ id: `sum-${sum}`, at: [-BAR / 2 + sum - 2, ON_TRAY + HIGH + 2, 0], text: `${sum}` })))
-        : scene(tray("t"), lifted(3, 4), tiles(["1/4", "1/7", "1/12"], 5))),
+        : scene(tray("t"), lifted(3, 4), cards(["1/4", "1/7", "1/12"], 5))),
       notice: ([name]) => (name === "1/12" ? null : name === "1/4"
         ? t("यह 1/3 का 1/4 है। पूरी पट्टी के सारे टुकड़े गिनो।", "It is 1/4 of the 1/3. Count all the pieces in the whole bar.")
         : t("3 और 4 जोड़ने नहीं हैं। तीनों हिस्से कटे हैं, सारे टुकड़े गिनो।", "Do not add 3 and 4. All three parts are cut, so count every piece.")),

@@ -3,7 +3,7 @@ import { formatAsIs as show, fraction, withDenominator, type Fraction } from "..
 import { tasks, type Frame, type Idea, type Question, type Slip } from "../lesson.ts";
 import { random } from "../random.ts";
 import { t } from "../text.ts";
-import { labelled, same, scene } from "./kit.ts";
+import { cards, labelled, same, scene } from "./kit.ts";
 import { numberLineOf, onLine } from "./number-line.ts";
 
 /** An amount as equal parts of one bar; the parts that are not there are empty places. */
@@ -27,12 +27,11 @@ const blade = (third: number): Block => ({ id: `blade${third}`, at: [-BAR / 2 + 
 const uncut = amount(twoThirds, { y: 0, z: -3 });
 const cut = amount(fourSixths, { y: 0, z: -3 }).map((block, index): Block => ({ ...block, from: `a3-${Math.floor(index / 2)}`, tag: index === 3 ? undefined : block.tag }));
 
-/** Three answers to choose from, in front of the bar; once one is chosen, only that one. */
-const cards = (names: readonly string[], chosen: string | undefined) => names
-  .map((name, index): Block => ({ id: name, at: [(index - 1) * 4, 0.2, 5.4], size: [2.4, 0.4, 2.9], tone: "pick", tag: name, tap: `name:${name}` }))
-  .filter(({ tap }) => !chosen || tap === chosen);
-
 const counted = (action: string) => Number(action.split(":")[1]);
+
+/** Three answers to choose from; once one is chosen, only that one. */
+const answers = (names: readonly string[], chosen: string | undefined) => cards(names, 5.4).filter(({ tap }) => !chosen || tap === chosen);
+
 const twoTrays = [tray("t", rowZ(0, 2)), tray("u", rowZ(1, 2))];
 
 /** The parts of 8/12 joined in twos or threes: threes leave two small parts over. */
@@ -176,8 +175,8 @@ export const sameAmount: Idea = {
     },
     {
       say: t("कुछ जोड़ा या हटाया नहीं। अब इसी जगह का दूसरा नाम क्या है?", "Nothing was added or taken away. What is another name for this place?"),
-      scene: ([name]) => onLine(line, line.flag(twoThirds), cut, cards(["2/6", "4/3", "4/6"], name)),
-      notice: ([name]) => (name === "name:4/6" ? null : name === "name:2/6"
+      scene: ([name]) => onLine(line, line.flag(twoThirds), cut, answers(["2/6", "4/3", "4/6"], name)),
+      notice: ([name]) => (name === "4/6" ? null : name === "2/6"
         ? t("जो 2 टुकड़े थे, वे भी कट गए। उन्हें फिर से गिनो।", "The 2 pieces we had were cut as well. Count them again.")
         : t("पूरी पट्टी भी कट गई है। अब उसमें 6 हिस्से हैं।", "The whole bar was cut as well. Now it has 6 parts.")),
     },
@@ -198,8 +197,8 @@ export const sameAmount: Idea = {
     },
     {
       say: t("2/3 = 6/9 भी है। अब यहाँ 8/12 है। एक तिहाई बनाने के लिए कितने हिस्से जोड़ने हैं?", "2/3 = 6/9 as well. Now here is 8/12. How many parts join to make one third?"),
-      scene: ([by]) => scene(tray("t"), by ? joined(counted(by)) : amount(eightTwelfths), cards(["2", "3", "4"], by)),
-      notice: ([by]) => (by === "name:4" ? null : by === "name:2"
+      scene: ([by]) => scene(tray("t"), by ? joined(Number(by)) : amount(eightTwelfths), answers(["2", "3", "4"], by)),
+      notice: ([by]) => (by === "4" ? null : by === "2"
         ? t("2 जोड़ने से 1/6 बना। एक तिहाई इससे बड़ी है।", "Joining 2 makes 1/6. One third is bigger than that.")
         : t("3 जोड़ने से 1/4 बना, और 2 टुकड़े बच गए।", "Joining 3 makes 1/4, and 2 small parts are left over.")),
     },

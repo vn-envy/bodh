@@ -14,15 +14,9 @@
         {
           "id": "mt_-hTTat0mBR",
           "name": "What Is a Half?",
-          "description": "Recognise, find, and name a half as one of two equal parts of an object, shape, or quantity",
           "ages": [
             5,
             8
-          ],
-          "evidence": [
-            "Fold a shape into two equal parts and identify each as 'a half'",
-            "Find half of 8 objects by sharing into 2 equal groups",
-            "Identify whether a shape has been divided into halves or not (equal vs unequal parts)"
           ],
           "ncert": []
         }
@@ -37,15 +31,9 @@
         {
           "id": "mt_Xp-rj46S2w",
           "name": "Partitioning shapes into equal shares",
-          "description": "Partition circles and rectangles into two, three, or four equal shares; describe shares as halves, thirds, and fourths; recognise that equal shares of identical wholes need not have the same shape",
           "ages": [
             6,
             8
-          ],
-          "evidence": [
-            "Partition a circle into 3 equal parts and label each 'a third'",
-            "Partition a rectangle into 4 equal shares in more than one way",
-            "Explain that two different-looking shares can still be equal in size"
           ],
           "ncert": []
         }
@@ -60,16 +48,9 @@
         {
           "id": "mt_cFltwUQi-d",
           "name": "Fractions of amounts",
-          "description": "Recognise, find, name, and write unit and non-unit fractions with small denominators (including 1/3, 1/4, 2/4, and 3/4) of a length, shape, discrete set of objects, or quantity, and recognise the equivalence of 2/4 and 1/2",
           "ages": [
             6,
             9
-          ],
-          "evidence": [
-            "Find 1/3 of 12 objects by sharing into 3 equal groups",
-            "Find 3/4 of 12 objects and write the fraction of a set that is shaded or selected",
-            "Shade 3/4 of a rectangle that has been divided into 4 equal parts and explain that 2/4 is the same as 1/2",
-            "Identify 1/4 of a length on a number line or ruler"
           ],
           "ncert": [
             "IN-NCERT-LO-2017-MATH-G4-LO02"
@@ -87,16 +68,9 @@
         {
           "id": "mt_ndGqFPWyen",
           "name": "Fractions of a whole",
-          "description": "Understand a fraction 1/b as the quantity formed by 1 part when a whole is partitioned into b equal parts; understand a/b as a parts of size 1/b",
           "ages": [
             7,
             9
-          ],
-          "evidence": [
-            "Given a shape divided into 5 equal parts, identify one shaded part as 1/5",
-            "Explain that 3/4 means 3 parts each of size 1/4",
-            "Draw a model showing 2/6 as 2 pieces of a whole cut into 6",
-            "Partition a rectangle into 6 equal-area parts and label each 1/6, or show two different ways to partition a square into 4 equal-area parts"
           ],
           "ncert": [
             "IN-NCERT-NCFSE-2023-ED2024-PREP-MATH-COMP-C-1.2",
@@ -114,30 +88,18 @@
         {
           "id": "mt_09sySPqM9Z",
           "name": "Fractions as sums of unit fractions",
-          "description": "Understand a fraction a/b with a > 1 as a sum of fractions 1/b (e.g. 3/5 = 1/5 + 1/5 + 1/5)",
           "ages": [
             8,
             10
-          ],
-          "evidence": [
-            "Express 5/8 as a sum of five copies of 1/8",
-            "Show on a number line how 4/3 is built by iterating 1/3 four times",
-            "Explain why 7/4 = 1/4 + 1/4 + 1/4 + 1/4 + 1/4 + 1/4 + 1/4"
           ],
           "ncert": []
         },
         {
           "id": "mt_o_p-3tCxiM",
           "name": "Mixed numbers and improper fractions",
-          "description": "Recognise mixed numbers and improper fractions; convert from one form to the other (e.g. 2/5 + 4/5 = 6/5 = 1 1/5)",
           "ages": [
             9,
             11
-          ],
-          "evidence": [
-            "Convert 11/4 to 2 3/4",
-            "Convert 3 2/5 to 17/5",
-            "Write 6/5 + 4/5 = 10/5 = 2 as both improper fraction and whole number"
           ],
           "ncert": []
         }
@@ -152,15 +114,9 @@
         {
           "id": "mt_Kr3IyA6m-O",
           "name": "Fractions on a number line",
-          "description": "Recognise and use fractions as numbers: place unit fractions and non-unit fractions with small denominators on a number line",
           "ages": [
             7,
             10
-          ],
-          "evidence": [
-            "Place 1/2, 1/4, 3/4 on a number line from 0 to 1",
-            "Identify that 1/3 lies between 0 and 1/2 on the number line",
-            "Understand that a fraction is a single number, not just 'part of a shape'"
           ],
           "ncert": [
             "IN-NCERT-NCFSE-2023-ED2024-PREP-MATH-COMP-C-1.2"
@@ -177,16 +133,9 @@
         {
           "id": "mt_Ep7TDFuYUa",
           "name": "Equivalent fractions on a number line",
-          "description": "Understand two fractions as equivalent if they are the same size or the same point on a number line; recognise, show, and generate simple equivalent fractions with small denominators using diagrams, fraction walls, and visual fraction models",
           "ages": [
             7,
             10
-          ],
-          "evidence": [
-            "Use fraction strips or a fraction wall to show 1/2 = 2/4 = 3/6",
-            "Verify on a number line that 2/3 and 4/6 land on the same point",
-            "Given 1/3, generate 2/6 as equivalent and explain why using an area model",
-            "Complete simple equivalence chains (e.g. 1/4 = ?/8 = ?/12) using diagrams"
           ],
           "ncert": [
             "IN-NCERT-LO-2017-MATH-G4-LO02",
@@ -196,15 +145,9 @@
         {
           "id": "mt_ebPelt-qAl",
           "name": "Equivalent fractions (age 9+)",
-          "description": "Explain why a fraction a/b is equivalent to (n×a)/(n×b) using visual models; use this principle to recognise and generate equivalent fractions, including tenths and hundredths",
           "ages": [
             9,
             11
-          ],
-          "evidence": [
-            "Use a fraction strip to show 2/3 = 4/6 = 6/9",
-            "Explain that multiplying numerator and denominator by the same number gives an equivalent fraction because the size of the whole is unchanged",
-            "Generate three fractions equivalent to 3/5 and verify with diagrams"
           ],
           "ncert": []
         }
@@ -219,16 +162,9 @@
         {
           "id": "mt_SXbZ3bC9z7",
           "name": "Comparing fractions (age 9+)",
-          "description": "Compare and order fractions with different numerators and denominators, including fractions greater than 1 (improper fractions and mixed numbers), by creating common denominators/numerators or comparing to a benchmark such as 1/2; justify conclusions with visual models",
           "ages": [
             9,
             12
-          ],
-          "evidence": [
-            "Compare 3/8 and 5/12 by finding a common denominator of 24",
-            "Order 2/3, 3/5, and 7/10 from smallest to largest",
-            "Use the benchmark 1/2 to decide that 5/8 > 3/7",
-            "Compare improper fractions and mixed numbers (e.g. 7/5 and 4/3) using common denominators or a number line"
           ],
           "ncert": [
             "IN-NCERT-NCFSE-2023-ED2024-PREP-MATH-COMP-C-1.2"
@@ -237,15 +173,9 @@
         {
           "id": "mt_HnKbuCliNS",
           "name": "Comparing fractions (age 8+)",
-          "description": "Compare two fractions with the same numerator or the same denominator by reasoning about size; record comparisons with >, =, or < symbols",
           "ages": [
             8,
             10
-          ],
-          "evidence": [
-            "Compare 3/8 and 3/4: same numerator, larger denominator means smaller pieces so 3/8 < 3/4",
-            "Compare 5/6 and 2/6: same denominator so 5/6 > 2/6",
-            "Justify a comparison using a visual model and explain why both fractions must refer to the same whole"
           ],
           "ncert": []
         }
@@ -260,15 +190,9 @@
         {
           "id": "mt_CBHwluE6Lp",
           "name": "Adding Fractions (Same Denominator)",
-          "description": "Add and subtract fractions with the same denominator, including results greater than one whole (e.g. 5/8 + 6/8 = 11/8)",
           "ages": [
             8,
             10
-          ],
-          "evidence": [
-            "Calculate 3/5 + 4/5 = 7/5 and explain it equals 1 2/5",
-            "Subtract 2/6 from 5/6",
-            "Solve addition problems where the sum exceeds the whole: 7/8 + 3/8"
           ],
           "ncert": []
         }
@@ -285,15 +209,9 @@
         {
           "id": "mt_-V7EnqU7gG",
           "name": "Adding fractions (different denominators)",
-          "description": "Add and subtract fractions with denominators that are multiples of the same number by finding a common denominator",
           "ages": [
             9,
             11
-          ],
-          "evidence": [
-            "Calculate 1/3 + 1/6 by converting to sixths: 2/6 + 1/6 = 3/6 = 1/2",
-            "Calculate 3/4 − 1/8 by converting to eighths",
-            "Add 2/5 + 3/10 and simplify the answer"
           ],
           "ncert": []
         }
@@ -308,15 +226,9 @@
         {
           "id": "mt_TgHxujL81r",
           "name": "Multiplying fractions",
-          "description": "Understand a/b as a multiple of 1/b; multiply proper fractions and mixed numbers by whole numbers, supported by visual models (e.g. 3 × 2/5 = 6/5 = 1 1/5)",
           "ages": [
             9,
             12
-          ],
-          "evidence": [
-            "Calculate 4 × 3/8 using repeated addition or the rule n × a/b = (n×a)/b",
-            "Multiply 2 1/3 × 3 and express as a mixed number",
-            "Use a visual model to show why 5 × 1/4 = 5/4"
           ],
           "ncert": []
         }
@@ -332,15 +244,9 @@
         {
           "id": "mt_AabJisinfi",
           "name": "Multiplying fractions (age 10+)",
-          "description": "Multiply a fraction or whole number by a fraction, including proper fractions by proper fractions; interpret (a/b) × q as a parts of q partitioned into b equal parts; write answers in simplest form",
           "ages": [
             10,
             13
-          ],
-          "evidence": [
-            "Compute (2/3) × (4/5) = 8/15 and show with an area model",
-            "Use a visual model to demonstrate (2/3) × 4 = 8/3 = 2 2/3",
-            "Simplify the product 3/4 × 2/3 = 6/12 = 1/2"
           ],
           "ncert": []
         }
@@ -355,15 +261,9 @@
         {
           "id": "mt_4Km38F4L-6",
           "name": "Fractions of a whole (age 10+)",
-          "description": "Interpret a fraction as division of the numerator by the denominator (a/b = a ÷ b); solve word problems involving division of whole numbers leading to fractional or mixed-number answers",
           "ages": [
             10,
             12
-          ],
-          "evidence": [
-            "Explain that 3/4 means 3 ÷ 4 and verify by showing 3/4 × 4 = 3",
-            "Solve: '9 people share a 50-pound sack equally — how many pounds each?' and express the answer as 5 5/9",
-            "Use a visual model to show that sharing 3 wholes among 4 people gives each person 3/4"
           ],
           "ncert": [
             "IN-NCERT-NCFSE-2023-ED2024-PREP-MATH-COMP-C-1.2"
@@ -380,15 +280,9 @@
         {
           "id": "mt_1PAWhRhpdg",
           "name": "Dividing by Fractions",
-          "description": "Interpret and compute division of a whole number by a unit fraction (e.g. 4 ÷ 1/5 = 20); use visual models and the relationship between multiplication and division to explain why the quotient is larger than the dividend",
           "ages": [
             10,
             12
-          ],
-          "evidence": [
-            "Compute 4 ÷ (1/5) = 20 and explain: 'How many fifths fit in 4 wholes?'",
-            "Create a story context for 6 ÷ (1/4) and solve it",
-            "Verify 4 ÷ (1/5) = 20 by showing 20 × (1/5) = 4"
           ],
           "ncert": []
         }
@@ -404,15 +298,9 @@
         {
           "id": "mt_ifPDOYvUqm",
           "name": "Dividing fractions (unit fractions)",
-          "description": "Interpret and compute division of a unit fraction by a non-zero whole number (e.g. 1/3 ÷ 4 = 1/12); use visual models and the relationship between multiplication and division to explain the result",
           "ages": [
             10,
             13
-          ],
-          "evidence": [
-            "Compute (1/3) ÷ 4 = 1/12 and explain using a visual model of splitting 1/3 into 4 equal parts",
-            "Create a story context for (1/6) ÷ 3 and solve it",
-            "Verify (1/3) ÷ 4 = 1/12 by showing (1/12) × 4 = 1/3"
           ],
           "ncert": []
         }
@@ -427,15 +315,9 @@
         {
           "id": "mt_9Y96vxG_LH",
           "name": "Dividing fractions",
-          "description": "Divide a fraction by a fraction using the 'keep-change-flip' method and visual models; interpret and solve word problems involving division of fractions by fractions",
           "ages": [
             11,
             13
-          ],
-          "evidence": [
-            "Divide a fraction by a fraction using the reciprocal method",
-            "Use visual fraction models to represent and explain fraction division",
-            "Create story contexts for fraction division problems and solve them"
           ],
           "ncert": []
         }

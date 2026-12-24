@@ -38,6 +38,12 @@ export const isDue = (progress: Progress, id: IdeaId, now: number) => {
   return due !== null && due <= now;
 };
 
+/** Midnight at the start of the day `gap` days on, so "tomorrow" is true at any hour. */
+const dueAfter = (gap: number, now: number) => {
+  const day = new Date(now);
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate() + GAPS[gap]).getTime();
+};
+
 const put = (progress: Progress, id: IdeaId, next: IdeaProgress): Progress => ({ ...progress, ideas: { ...progress.ideas, [id]: next } });
 
 /** One answer while learning an idea. A miss never takes anything away. */
@@ -45,7 +51,7 @@ export function answered(progress: Progress, id: IdeaId, right: boolean, now: nu
   const before = of(progress, id);
   const next = { ...before, asked: before.asked + 1, right: right ? Math.min(RIGHT_TO_LEARN, before.right + 1) : before.right };
   const learnedNow = before.gap === null && next.right >= RIGHT_TO_LEARN;
-  return put(progress, id, learnedNow ? { ...next, gap: 0, due: now + GAPS[0] * DAY } : next);
+  return put(progress, id, learnedNow ? { ...next, gap: 0, due: dueAfter(0, now) } : next);
 }
 
 /** One answer in a review. Remembering stretches the gap; forgetting brings the idea back tomorrow. */
@@ -53,7 +59,7 @@ export function reviewed(progress: Progress, id: IdeaId, right: boolean, now: nu
   const before = of(progress, id);
   if (before.gap === null) return progress;
   const gap = right ? Math.min(GAPS.length - 1, before.gap + 1) : 0;
-  return put(progress, id, { ...before, asked: before.asked + 1, gap, due: now + GAPS[gap] * DAY });
+  return put(progress, id, { ...before, asked: before.asked + 1, gap, due: dueAfter(gap, now) });
 }
 
 /** The simplest idea not yet learned; when a goal is given, only among what it stands on. */

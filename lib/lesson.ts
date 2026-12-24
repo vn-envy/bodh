@@ -65,8 +65,8 @@ export function tasks(list: readonly Task[], end: Frame): Build {
 
 const withoutTaps = (scene: Scene): Scene => ({ ...scene, blocks: scene.blocks.map((block) => ({ ...block, tap: undefined })) });
 
-/** A known wrong answer and what to say about it. */
-export type Slip = Readonly<{ value: Fraction | string; say: Text }>;
+/** A known wrong answer and what to say about it; a number is how many blocks were taken. */
+export type Slip = Readonly<{ value: Fraction | string | number; say: Text }>;
 
 export type Question = Readonly<{
   /** Lets a test recompute the answer independently of the author. */
@@ -121,6 +121,7 @@ export function mark(question: Question, reply: Reply): Mark {
     }
     case "choice": return reply === answer.right ? { right: true, say: null } : missed;
     case "spot": return reply === answer.right ? { right: true, say: null } : missed;
-    case "take": return reply === answer.count ? { right: true, say: null } : missed;
+    case "take": return reply === answer.count ? { right: true, say: null }
+      : { right: false, say: slip?.say ?? t(`तुमने ${reply} ${reply === 1 ? "उठाया" : "उठाए"}। चलो पट्टी से देखें।`, `You took ${reply}. Let's look with blocks.`) };
   }
 }

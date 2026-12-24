@@ -5,7 +5,8 @@ import type { IdeaId } from "./path.ts";
 /** Everything Bodh can answer, as data. Exercises and children's own questions share it. */
 export type Problem =
   | Readonly<{ kind: "add" | "subtract" | "multiply" | "divide"; a: Fraction; b: Fraction }>
-  | Readonly<{ kind: "compare"; a: Fraction; b: Fraction }>
+  /** Which is more, or with `less`, which is less. */
+  | Readonly<{ kind: "compare"; a: Fraction; b: Fraction; less?: boolean }>
   /** a of n things, e.g. 3/4 of 12 laddoos. */
   | Readonly<{ kind: "of"; a: Fraction; n: number }>
   /** a written with `d` equal parts; without `d`, with the fewest parts. */
@@ -15,7 +16,7 @@ export type Problem =
 
 export type Verdict = "a" | "b" | "same";
 
-/** The exact answer: an amount, or for `compare` which side is more. */
+/** The exact answer: an amount, or for `compare` the side that was asked for. */
 export function solve(problem: Problem): Fraction | Verdict {
   switch (problem.kind) {
     case "add": return add(problem.a, problem.b);
@@ -24,7 +25,7 @@ export function solve(problem: Problem): Fraction | Verdict {
     case "divide": return divide(problem.a, problem.b);
     case "of": return multiply(problem.a, fraction(problem.n));
     case "compare": {
-      const order = compare(problem.a, problem.b);
+      const order = compare(problem.a, problem.b) * (problem.less ? -1 : 1);
       return order === 0 ? "same" : order > 0 ? "a" : "b";
     }
     case "rename": return problem.d ? fraction(problem.a.n * (problem.d / problem.a.d), problem.d) : simplify(problem.a);
@@ -66,7 +67,7 @@ export function notation(problem: Problem): string {
 export function written(problem: Problem): string {
   switch (problem.kind) {
     case "of": return `${formatAsIs(problem.a)} of ${problem.n}`;
-    case "compare": return `${formatAsIs(problem.a)} vs ${formatAsIs(problem.b)}`;
+    case "compare": return `${problem.less ? "less: " : ""}${formatAsIs(problem.a)} vs ${formatAsIs(problem.b)}`;
     case "rename": return problem.d ? notation(problem) : `simplify ${formatAsIs(problem.a)}`;
     default: return notation(problem);
   }
@@ -75,7 +76,7 @@ export function written(problem: Problem): string {
 /** The problem as a question. */
 export function asked(problem: Problem): Text {
   switch (problem.kind) {
-    case "compare": return t(`${formatAsIs(problem.a)} और ${formatAsIs(problem.b)} में कौन ज़्यादा है?`, `Which is more, ${formatAsIs(problem.a)} or ${formatAsIs(problem.b)}?`);
+    case "compare": return t(`${formatAsIs(problem.a)} और ${formatAsIs(problem.b)} में कौन ${problem.less ? "कम" : "ज़्यादा"} है?`, `Which is ${problem.less ? "less" : "more"}, ${formatAsIs(problem.a)} or ${formatAsIs(problem.b)}?`);
     case "of": return t(`${problem.n} का ${formatAsIs(problem.a)} कितना है?`, `How much is ${formatAsIs(problem.a)} of ${problem.n}?`);
     case "rename": return problem.d
       ? t(`${formatAsIs(problem.a)} = ?/${problem.d}`, `${formatAsIs(problem.a)} = ?/${problem.d}`)
@@ -95,6 +96,7 @@ export function spelled(value: Fraction): string {
 
 export function sameProblem(left: Problem, right: Problem) {
   if (left.kind !== right.kind || !equals(left.a, right.a) || left.a.d !== right.a.d) return false;
+  if (left.kind === "compare" && right.kind === "compare" && Boolean(left.less) !== Boolean(right.less)) return false;
   if ("b" in left && "b" in right) return equals(left.b, right.b) && left.b.d === right.b.d;
   if (left.kind === "of" && right.kind === "of") return left.n === right.n;
   return !(left.kind === "rename" && right.kind === "rename") || left.d === right.d;

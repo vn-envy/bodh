@@ -22,8 +22,8 @@ export function slipsFor(problem: Problem): Slip[] {
   }
   if (problem.kind === "divide") {
     const { a, b } = problem;
-    slips.push({ value: { n: a.n * b.n, d: a.d * b.d }, say: t("यह गुणा है। भाग पूछता है: इसमें वह कितनी बार समाता है?", "That multiplies them. Dividing asks how many times one fits into the other.") });
-    slips.push({ value: { n: a.d * b.n, d: a.n * b.d }, say: t("यह उल्टा है: कौन किसमें समाता है, फिर से देखो।", "That is the wrong way round. Look again at which one fits into which.") });
+    slips.push({ value: { n: a.n * b.n, d: a.d * b.d }, say: t("यह गुणा है। भाग पूछता है: इसमें वह कितनी बार आता है?", "That multiplies them. Dividing asks how many times one fits in the other.") });
+    slips.push({ value: { n: a.d * b.n, d: a.n * b.d }, say: t("यह उल्टा है। किसमें कौन आता है, फिर से देखो।", "That is the other way round. Look again at which one fits in which.") });
   }
   const answer = solve(problem);
   return slips.filter(({ value }) => typeof value === "object" && value.d !== 0 && (typeof answer !== "object" || value.n * answer.d !== answer.n * value.d));
@@ -38,6 +38,12 @@ export function questionFrom(problem: Problem, ask = asked(problem)): Question {
     const name = formatAsIs(a);
     const other = formatAsIs(problem.b);
     return { problem, ask, show, answer: { kind: "choice", right: answer as string, options: [{ id: "a", label: t(name, name) }, { id: "b", label: t(other, other) }, { id: "same", label: t("दोनों बराबर", "The same") }] } };
+  }
+  if (problem.kind === "name" && a.n <= a.d && a.d > 12) {
+    return {
+      ask: t(`एक पूरे को ${a.d} बराबर हिस्सों में काटा। ${formatAsIs(a)} में ऐसे कितने हिस्से हैं?`, `A whole is cut into ${a.d} equal parts. How many of them are in ${formatAsIs(a)}?`),
+      show, answer: { kind: "amount", value: fraction(a.n), boxes: "whole" },
+    };
   }
   if (problem.kind === "name" && a.n <= a.d) {
     return {
@@ -55,6 +61,6 @@ export function questionFrom(problem: Problem, ask = asked(problem)): Question {
   }
   return {
     problem, ask, show, slips: slipsFor(problem),
-    answer: { kind: "amount", value, boxes: problem.kind === "of" ? "whole" : problem.kind === "rename" ? "fraction" : "mixed", simplest: problem.kind === "rename" },
+    answer: { kind: "amount", value, boxes: problem.kind === "of" ? "whole" : problem.kind === "rename" && value.d > 1 ? "fraction" : "mixed", simplest: problem.kind === "rename" },
   };
 }

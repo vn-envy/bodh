@@ -1,33 +1,10 @@
-import { BAR, ON_TRAY, bar, rowZ, tray, type Block } from "../blocks.ts";
+import { ON_TRAY, bar, rowZ, tray } from "../blocks.ts";
 import { explain } from "../explain.ts";
 import { fraction, gcd } from "../fraction.ts";
 import { tasks, type Idea, type Question, type Slip } from "../lesson.ts";
 import { random } from "../random.ts";
 import { t } from "../text.ts";
-import { raised, same, scene } from "./kit.ts";
-
-/** Pieces of 1/`parts` laid end to end, filling one tray after another. The first tray is row `first` of `rows`. */
-export const track = (ids: readonly string[], parts: number, first = 0, rows = Math.max(1, Math.ceil(ids.length / parts))): Block[] => [
-  ...Array.from({ length: Math.max(1, Math.ceil(ids.length / parts)) }, (_, index) => tray(`t${first + index}`, rowZ(first + index, rows))),
-  ...ids.map((id, index) => piece(id, parts, index % parts, rowZ(first + Math.floor(index / parts), rows))),
-];
-
-/** One piece of 1/`parts`, `slot` places from the left end of a bar. */
-export const piece = (id: string, parts: number, slot: number, z = 0, y = ON_TRAY): Block =>
-  ({ ...bar({ id, parts, take: 1, left: -BAR / 2 + (BAR / parts) * slot, y, z, named: parts < 10 })[0], id });
-
-/** Name cards to choose from, side by side in front of the bars. */
-export const cards = (names: readonly string[], z: number): Block[] =>
-  names.map((name, index) => ({ id: `card-${name}`, at: [(index - (names.length - 1) / 2) * 4, 0.25, z], size: [3.2, 0.5, 2.8], tone: "pick", tag: name, tap: name }));
-
-export const ids = (name: string, count: number) => Array.from({ length: count }, (_, index) => `${name}${index}`);
-
-/** Picks numbers for a question, taking the sizes of part in turn so that a run of questions is not all eighths. */
-export function inTurn<T>(seed: number, items: readonly T[], sizeOf: (item: T) => number): T {
-  const sizes = [...new Set(items.map(sizeOf))];
-  const size = sizes[((seed % 5) + Math.floor(seed / 5)) % sizes.length];
-  return random(seed).pick(items.filter((item) => sizeOf(item) === size));
-}
+import { cards, ids, inTurn, piece, raised, same, scene, track } from "./kit.ts";
 
 const START = ids("a", 3);
 const MORE = ids("b", 4);

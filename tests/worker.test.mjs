@@ -45,7 +45,9 @@ function database() {
 const post = (body, { site = "http://localhost", headers = {} } = {}) => new Request(`${site}/api/read`, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: typeof body === "string" ? body : JSON.stringify(body) });
 
 test("read: says whether it is on, and never without a key", async () => {
-  assert.deepEqual(await (await handleRead(new Request(`${SITE}/api/read`), ENV)).json(), { on: true });
+  assert.deepEqual(await (await handleRead(new Request(`${SITE}/api/read`), { ...ENV, DB: database(), BODH_RATE_LIMIT_SALT: "salt" })).json(), { on: true });
+  assert.deepEqual(await (await handleRead(new Request(`${SITE}/api/read`), ENV)).json(), { on: false }, "a public site that cannot count calls never offers it");
+  assert.deepEqual(await (await handleRead(new Request("http://localhost/api/read"), ENV)).json(), { on: true });
   assert.deepEqual(await (await handleRead(new Request(`${SITE}/api/read`), {})).json(), { on: false });
   const calls = model("1/2 + 1/4");
   assert.equal((await handleRead(post({ text: "half and a quarter" }), {})).status, 503);
@@ -63,6 +65,13 @@ test("read: turns a story into digits, and asks the model to store nothing", asy
   assert.equal(calls[0].body.store, false);
   assert.equal(calls[0].body.text.format.strict, true);
   assert.ok(calls[0].body.max_output_tokens <= 2000);
+});
+
+test("read: a story may write its numbers as words", async () => {
+  model("3 ÷ 4");
+  for (const text of ["Three rotis are shared by four friends at a picnic", "तीन रोटी चार दोस्तों में बाँटी गईं, हरेक को कितनी मिली"]) {
+    assert.deepEqual(await (await handleRead(post({ text }), ENV)).json(), { question: "3 ÷ 4" });
+  }
 });
 
 test("read: a photo goes along as an image", async () => {
@@ -123,11 +132,12 @@ test("voice: says only lines from the lessons, and only when switched on", async
   const calls = [];
   globalThis.fetch = async (url, init) => { calls.push(JSON.parse(init.body)); return new Response(new Uint8Array([1, 2, 3]), { headers: { "content-type": "audio/mpeg" } }); };
   const on = { ...ENV, BODH_TTS_RUNTIME_ENABLED: "true" };
-  const say = (env, language, idea, frame, method = "GET") => handleVoice(new Request(`${SITE}/api/voice/${language}/${idea}/${frame}.mp3`, { method }), env, language, idea, frame);
+  const say = (env, language, idea, frame, method = "GET", site = "http://localhost") => handleVoice(new Request(`${site}/api/voice/${language}/${idea}/${frame}.mp3`, { method }), env, language, idea, frame);
   assert.equal((await say({}, "hi", "half", 0)).status, 503);
   assert.equal((await say(ENV, "hi", "half", 0)).status, 503);
   for (const [language, idea, frame] of [["fr", "half", 0], ["hi", "nope", 0], ["hi", "half", 9], ["hi", "constructor", 0]]) assert.equal((await say(on, language, idea, frame)).status, 404);
   assert.equal((await say(on, "hi", "half", 0, "POST")).status, 405);
+  assert.equal((await say(on, "hi", "half", 0, "GET", SITE)).status, 503, "a public site that cannot count calls makes none");
   assert.equal(calls.length, 0);
   const [one, two] = await Promise.all([say(on, "hi", "half", 0), say(on, "hi", "half", 0)]);
   assert.equal(one.status, 200);

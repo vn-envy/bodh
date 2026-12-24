@@ -14,7 +14,7 @@ const BASE: Partial<Record<Tone, string>> = {
   d3: "#9aac57",
   d4: "#f0995c",
   d5: "#57aea3",
-  d6: "#e3bd45",
+  d6: "#6fc0dc",
   d8: "#a48bcb",
   d10: "#6d9bd8",
   d12: "#cf8a5b",

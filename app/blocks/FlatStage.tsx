@@ -47,6 +47,8 @@ function Solid({ block, onTap }: { block: Block; onTap?: (action: string) => voi
   }
   return (
     <g {...tap}>
+      {/* A thin block gets a wider place to touch. */}
+      {block.tap && x1 - x0 < 1 && <polygon points={path([at(x0, y1, z0), at(x1, y1, z0), at(x1, y0, z1), at(x0, y0, z1)])} fill="none" stroke="transparent" strokeWidth={1.4} pointerEvents="all" />}
       <polygon points={path([at(x0, y1, z0), at(x1, y1, z0), at(x1, y1, z1), at(x0, y1, z1)])} fill={top} {...line} />
       <polygon points={path([at(x0, y0, z1), at(x1, y0, z1), at(x1, y1, z1), at(x0, y1, z1)])} fill={front} {...line} />
       <polygon points={path([at(x1, y0, z0), at(x1, y0, z1), at(x1, y1, z1), at(x1, y1, z0)])} fill={side} {...line} />

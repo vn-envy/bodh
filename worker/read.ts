@@ -1,6 +1,6 @@
 import { numbersIn, readQuestion } from "../lib/ask.ts";
 import { written } from "../lib/problem.ts";
-import { mayCall, type LimitEnv } from "./limit.ts";
+import { canCount, mayCall, type LimitEnv } from "./limit.ts";
 
 export type ReadEnv = LimitEnv & Readonly<{ OPENAI_API_KEY?: string; BODH_MODEL?: string }>;
 
@@ -67,14 +67,14 @@ async function copyQuestion(env: ReadEnv, content: readonly object[]) {
  * may not contain a number the child did not write.
  */
 export async function handleRead(request: Request, env: ReadEnv): Promise<Response> {
-  if (request.method === "GET") return Response.json({ on: Boolean(env.OPENAI_API_KEY) }, { headers });
+  if (request.method === "GET") return Response.json({ on: Boolean(env.OPENAI_API_KEY) && canCount(request, env) }, { headers });
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { ...headers, allow: "GET, POST" } });
   if (!env.OPENAI_API_KEY) return reply(503);
   const body = await bodyOf(request);
   const text = typeof body?.text === "string" ? body.text.trim() : "";
   const photo = typeof body?.photo === "string" ? body.photo : "";
   if (photo ? !PHOTO.test(photo) : !text || text.length > TEXT_LIMIT) return reply(400);
-  if (!await mayCall(request, env)) return reply(429);
+  if (!await mayCall(request, env, "read")) return reply(429);
   try {
     const copied = await copyQuestion(env, photo ? [{ type: "input_text", text: "Copy the question from this photo." }, { type: "input_image", image_url: photo }] : [{ type: "input_text", text: JSON.stringify({ child_typed: text }) }]);
     const { problem } = readQuestion(copied);

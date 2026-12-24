@@ -3,7 +3,7 @@ import { fraction } from "../fraction.ts";
 import { tasks, type Idea, type Question, type Slip } from "../lesson.ts";
 import { random } from "../random.ts";
 import { t, type Text } from "../text.ts";
-import { blade, raised, scene, tagged } from "./kit.ts";
+import { blade, cards, raised, scene, tagged } from "./kit.ts";
 
 /** One bar cut into pieces of these lengths; the bar is 12 long. */
 function cut(id: string, sizes: readonly number[], tone: Tone, options: Readonly<{ z?: number; from?: string }> = {}): Block[] {
@@ -28,7 +28,6 @@ const RIGHT = [7.5, 9, 10.5];
 const THIRDS = [2, 4, 6, 8, 10];
 const quarters = tagged(cut("half", [3, 3, 3, 3], "d4", { from: "half-" }), "1/4");
 const thirds = tagged(cut("new", [4, 4, 4], "d3"), "1/3");
-const card = (name: string, x: number): Block => ({ id: `card-${name}`, at: [x, 0.2, 5], size: [3.2, 0.4, 3.6], tone: "pick", tag: name, tap: `name:${name}` });
 
 /* ------------------------------------------------------------- questions */
 
@@ -178,8 +177,8 @@ export const equalParts: Idea = {
     },
     {
       say: t("तीनों बराबर! तो इनमें से एक हिस्से का नाम क्या होगा?", "All three match! So what is the name of one part?"),
-      scene: () => scene(tray("tray"), piled(cut("new", [4, 4, 4], "d3", { from: "new-" })), card("1/2", -4), card("1/3", 0), card("1/4", 4)),
-      notice: ([picked]) => (picked === "name:1/3" ? null : picked === "name:1/2"
+      scene: () => scene(tray("tray"), piled(cut("new", [4, 4, 4], "d3", { from: "new-" })), cards(["1/2", "1/3", "1/4"])),
+      notice: ([picked]) => (picked === "1/3" ? null : picked === "1/2"
         ? t("1/2 तब होता है जब 2 बराबर हिस्से हों। यहाँ हिस्से गिनो।", "It is 1/2 when there are 2 equal parts. Count the parts here.")
         : t("1/4 तब होता है जब 4 बराबर हिस्से हों। यहाँ हिस्से गिनो।", "It is 1/4 when there are 4 equal parts. Count the parts here.")),
     },

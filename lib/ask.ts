@@ -24,8 +24,13 @@ export const TROUBLE: Record<Trouble, Text> = {
 };
 
 const VULGAR: Record<string, string> = { "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅕": "1/5", "⅖": "2/5", "⅗": "3/5", "⅘": "4/5", "⅙": "1/6", "⅚": "5/6", "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8", "⅐": "1/7", "⅑": "1/9", "⅒": "1/10" };
-const COUNT = "(one|two|three|four|five|six|seven|ek|do|teen|tin|char|chaar|paanch|panch|एक|दो|तीन|चार|पाँच|पांच|छह|सात)";
-const COUNTS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, ek: 1, do: 2, teen: 3, tin: 3, char: 4, chaar: 4, paanch: 5, panch: 5, "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पाँच": 5, "पांच": 5, "छह": 6, "सात": 7 };
+const COUNTS: Record<string, number> = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
+  ek: 1, do: 2, teen: 3, tin: 3, char: 4, chaar: 4, paanch: 5, panch: 5, chhah: 6, chhe: 6, saat: 7, aath: 8, nau: 9, das: 10, gyarah: 11, barah: 12,
+  "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पाँच": 5, "पांच": 5, "छह": 6, "छः": 6, "सात": 7, "आठ": 8, "नौ": 9, "दस": 10, "ग्यारह": 11, "बारह": 12,
+};
+const COUNT = `(${Object.keys(COUNTS).join("|")})`;
+const OVER = "(?:बटा|बटे|bata|bate|batta|upon|by|over)";
 const NAMED: readonly (readonly [string, number])[] = [
   ["hal(?:f|ves)|aadha|adha|aadhe|आधा|आधे|आधी", 2],
   ["thirds?|tihai|तिहाई", 3],
@@ -49,9 +54,10 @@ function tidy(input: string) {
       .replace(new RegExp(`(?<![\\p{L}\\p{M}])${COUNT}[\\s-]+(?:${words})(?![\\p{L}\\p{M}])`, "gu"), (_, count: string) => ` ${COUNTS[count]}/${d} `)
       .replace(new RegExp(`(?<![\\p{L}\\p{M}])(?:an?\\s+)?(?:${words})(?![\\p{L}\\p{M}])`, "gu"), ` 1/${d} `);
   }
+  const number = (word: string) => COUNTS[word] ?? word;
   return text
-    // "3 बटा 4", "3 by 4", "3 upon 4" are all how 3/4 is said aloud.
-    .replace(/(\d+)\s*(?:बटा|बटे|bata|bate|upon|by|over)\s*(\d+)/g, "$1/$2")
+    // "3 बटा 4", "तीन बटा चार", "3 by 4" and "three upon four" are all how 3/4 is said aloud.
+    .replace(new RegExp(`(?<![\\p{L}\\p{M}])(${COUNT}|\\d+)\\s*${OVER}\\s*(${COUNT}|\\d+)(?![\\p{L}\\p{M}])`, "gu"), (_, top: string, _word: string, bottom: string) => ` ${number(top)}/${number(bottom)} `)
     .replace(/(\d+)\s*\/\s*(\d+)/g, "$1/$2")
     .replace(/(\d+)\s*(?:सही|sahi|and)\s*(\d+\/\d+)/g, "$1 $2")
     .replace(/\s+/g, " ");

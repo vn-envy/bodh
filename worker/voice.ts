@@ -1,7 +1,7 @@
-import { IDEAS } from "../lib/ideas";
-import { isIdeaId } from "../lib/path";
-import { spoken } from "../lib/spoken";
-import { SPEECH_LOCALE, isLanguage, type Language } from "../lib/text";
+import { IDEAS } from "../lib/ideas/index.ts";
+import { isIdeaId } from "../lib/path.ts";
+import { spoken } from "../lib/spoken.ts";
+import { SPEECH_LOCALE, isLanguage, type Language } from "../lib/text.ts";
 
 export type VoiceEnv = Readonly<{ OPENAI_API_KEY?: string; BODH_TTS_MODEL?: string; BODH_TTS_VOICE?: string; BODH_TTS_RUNTIME_ENABLED?: string }>;
 

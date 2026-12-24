@@ -1,3 +1,5 @@
+> Archived. This describes the July 2026 build-week version of Bodh. Links to code and pages below no longer work here; the code is in the history at `de8b9e3`.
+
 <p align="center">
   <img src="./public/art/bodh/bodh-welcome-512.webp" alt="Bodh, a friendly blue-grey elephant mentor" width="150" />
 </p>

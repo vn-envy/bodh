@@ -3,12 +3,20 @@
 import Link from "next/link";
 import { useState } from "react";
 import { IDEAS } from "../../lib/ideas";
-import { MARBLE, PATH } from "../../lib/path";
+import { IDEA_IDS, MARBLE, PATH, type IdeaId } from "../../lib/path";
 import { GAPS, NO_PROGRESS, RIGHT_TO_LEARN, isLearned, of } from "../../lib/progress";
 import { t } from "../../lib/text";
 import { Top } from "../ui/Top";
 import { useLanguage } from "../ui/language";
 import { clearProgress, useProgress, useReady } from "../ui/progress";
+
+/** The classes whose NCERT books (2026-27 reprints) cover each idea. */
+const NCERT_CLASS: Readonly<Record<IdeaId, string>> = {
+  half: "3", "equal-parts": "3, 4", "part-of-a-group": "3, 4", "name-a-part": "4",
+  "more-than-one": "5, 6", "number-line": "5, 6", "same-amount": "4, 5, 6", compare: "4, 5, 6",
+  "add-same": "6", "add-different": "6", times: "7", "part-of-a-part": "7",
+  "fair-share": "6", "how-many-fit": "7", "share-a-part": "7", divide: "7",
+};
 
 export function Parents() {
   const { language, say } = useLanguage();
@@ -50,27 +58,32 @@ export function Parents() {
             </ul>
           )}
 
-        <h2>{say(t("पढ़ाई का क्रम और NCERT", "The order, and NCERT"))}</h2>
+        <h2>{say(t("स्कूल में यह कब आता है", "When school teaches this"))}</h2>
         <p>{say(t(
-          "क्रम Marble Skill Taxonomy से आता है। यह खुला नक्शा बताता है कि कौन-सी बात किस बात पर टिकी है, और NCERT के सीखने के प्रतिफल से जुड़ा है। नीचे के कोड वही NCERT संदर्भ हैं।",
-          "The order comes from the Marble Skill Taxonomy, an open map of which idea rests on which, linked to NCERT learning outcomes. The codes below are those NCERT references.",
+          "नीचे NCERT की वह कक्षा है जिसकी किताब में यह बात आती है। आखिरी बातें कक्षा 6 और 7 की हैं, इसलिए छोटे बच्चों के साथ जल्दी न करें।",
+          "Below is the class whose NCERT book covers each idea. The last ideas belong to Classes 6 and 7, so there is no hurry with a younger child.",
         ))}</p>
-        <div className="wide">
-          <table>
-            <thead><tr><th scope="col">{say(t("बात", "Idea"))}</th><th scope="col">{say(t("इससे बनी", "Built from"))}</th><th scope="col">{say(t("उम्र", "Age"))}</th><th scope="col">NCERT</th></tr></thead>
-            <tbody>
-              {PATH.map(({ id, buildsOn, topics }, index) => (
-                <tr key={id}>
-                  <th scope="row">{index + 1}. <Link href={`/learn/${id}`}>{say(IDEAS[id].title)}</Link></th>
-                  <td>{buildsOn.map((base) => say(IDEAS[base].title)).join(", ") || "—"}</td>
-                  <td>{Math.min(...topics.map(({ ages }) => ages[0]))}–{Math.max(...topics.map(({ ages }) => ages[1]))}</td>
-                  <td>{[...new Set(topics.flatMap(({ ncert }) => ncert))].map((code) => <code key={code}>{code.replace("IN-NCERT-", "")}</code>)}{topics.every(({ ncert }) => ncert.length === 0) && "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="small">Marble Skill Taxonomy <a href={`${MARBLE.repository}/tree/${MARBLE.commit}`}>{MARBLE.commit.slice(0, 7)}</a> · {MARBLE.databaseLicense} · {MARBLE.contentLicense}</p>
+        <table>
+          <thead><tr><th scope="col">{say(t("बात", "Idea"))}</th><th scope="col">{say(t("NCERT कक्षा", "NCERT class"))}</th></tr></thead>
+          <tbody>
+            {IDEA_IDS.map((id, index) => (
+              <tr key={id}>
+                <th scope="row">{index + 1}. <Link href={`/learn/${id}`}>{say(IDEAS[id].title)}</Link></th>
+                <td>{NCERT_CLASS[id]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>{say(t(
+          "बातों का क्रम Marble Skill Taxonomy से आता है। यह खुला नक्शा बताता है कि कौन-सी बात किस बात पर टिकी है।",
+          "The order of the ideas comes from the Marble Skill Taxonomy, an open map of which idea rests on which.",
+        ))}</p>
+        <p className="small">
+          <a href={`${MARBLE.repository}/tree/${MARBLE.commit}`}>Marble Skill Taxonomy</a>{" · "}
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/">{MARBLE.databaseLicense}</a>{" · "}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">{MARBLE.contentLicense}</a>{" · "}
+          {say(t("Bodh ने अपने शब्दों और चित्रों में ढाला", "adapted by Bodh into its own words and pictures"))}
+        </p>
 
         <h2>{say(t("आपके बच्चे की जानकारी", "Your child's information"))}</h2>
         <p>{say(t(

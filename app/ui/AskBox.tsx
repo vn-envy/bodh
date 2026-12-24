@@ -14,7 +14,7 @@ function subscribe(onChange: () => void) {
   watching.add(onChange);
   if (reader === null) {
     reader = false;
-    fetch("/api/read").then((response) => { reader = response.status === 204; watching.forEach((tell) => tell()); }).catch(() => {});
+    fetch("/api/read").then((response) => response.json() as Promise<{ on?: boolean }>).then((answer) => { reader = answer.on === true; watching.forEach((tell) => tell()); }).catch(() => {});
   }
   return () => { watching.delete(onChange); };
 }

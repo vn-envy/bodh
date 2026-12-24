@@ -1,6 +1,6 @@
-import { numbersIn, readQuestion } from "../lib/ask";
-import { written } from "../lib/problem";
-import { mayCall, type LimitEnv } from "./limit";
+import { numbersIn, readQuestion } from "../lib/ask.ts";
+import { written } from "../lib/problem.ts";
+import { mayCall, type LimitEnv } from "./limit.ts";
 
 export type ReadEnv = LimitEnv & Readonly<{ OPENAI_API_KEY?: string; BODH_MODEL?: string }>;
 
@@ -67,7 +67,7 @@ async function copyQuestion(env: ReadEnv, content: readonly object[]) {
  * may not contain a number the child did not write.
  */
 export async function handleRead(request: Request, env: ReadEnv): Promise<Response> {
-  if (request.method === "GET") return new Response(null, { status: env.OPENAI_API_KEY ? 204 : 404, headers });
+  if (request.method === "GET") return Response.json({ on: Boolean(env.OPENAI_API_KEY) }, { headers });
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { ...headers, allow: "GET, POST" } });
   if (!env.OPENAI_API_KEY) return reply(503);
   const body = await bodyOf(request);
@@ -78,7 +78,8 @@ export async function handleRead(request: Request, env: ReadEnv): Promise<Respon
   try {
     const copied = await copyQuestion(env, photo ? [{ type: "input_text", text: "Copy the question from this photo." }, { type: "input_image", image_url: photo }] : [{ type: "input_text", text: JSON.stringify({ child_typed: text }) }]);
     const { problem } = readQuestion(copied);
-    if (!problem) return reply(422);
+    // One fraction on its own is not a question.
+    if (!problem || problem.kind === "name") return reply(422);
     const theirs = numbersIn(text);
     if (!photo && ![...numbersIn(copied)].every((number) => theirs.has(number))) return reply(422);
     // Bodh's own spelling of the question, so no other word the model wrote can reach a child.

@@ -191,7 +191,7 @@ function explainFit(a: Fraction, b: Fraction): Frame[] {
   const full = Math.floor(fineA.n / fineB.n);
   const left = fineA.n % fineB.n;
   const count = left === 0
-    ? t(`${fineA.n} हिस्सों में ${fineB.n}-${fineB.n} के ${full} समूह बनते हैं। जवाब: ${full}।`, `${fineA.n} parts make ${full} group${full === 1 ? "" : "s"} of ${fineB.n}. The answer is ${full}.`)
+    ? t(`${fineA.n} हिस्से, हर समूह में ${fineB.n}: ${full} समूह बने। जवाब: ${full}।`, `${fineA.n} parts, ${fineB.n} in each group: that makes ${full} group${full === 1 ? "" : "s"}. The answer is ${full}.`)
     : full === 0
       ? t(`एक समूह को ${fineB.n} हिस्से चाहिए, हमारे पास ${left} हैं: ${spelled(answer)} समूह।`, `One group needs ${fineB.n} parts and we have ${left}: ${spelled(answer)} of a group.`)
       : t(`${full} पूरे समूह, और ${left} हिस्से बचे, जो एक समूह का ${show(fraction(left, fineB.n))} हैं: ${formatMixed(answer)}।`, `${full} full group${full === 1 ? "" : "s"}, and ${left} left, which is ${show(fraction(left, fineB.n))} of a group: ${formatMixed(answer)}.`);

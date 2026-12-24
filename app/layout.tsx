@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bodh-learning.neekhil007.chatgpt.site"),
   title: { default: title, template: "%s · Bodh" },
   description,
-  openGraph: { title, description, type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: "A bar cut into two equal halves, one stacked on the other, beside Bodh the elephant" }] },
+  openGraph: { title, description, type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Bodh the elephant above a bar with six of its eight parts filled" }] },
   twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };
 

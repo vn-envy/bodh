@@ -1,8 +1,4 @@
-/**
- * Exact rational arithmetic for Bodh's generated checks. Every generated
- * answer is recomputed here instead of being authored by hand, so a check can
- * never ship a wrong key.
- */
+/** Exact fraction arithmetic. Every answer in Bodh is computed here, never typed in by hand. */
 export type Fraction = Readonly<{ n: number; d: number }>;
 
 export function gcd(a: number, b: number): number {
@@ -10,6 +6,10 @@ export function gcd(a: number, b: number): number {
   let y = Math.abs(b);
   while (y !== 0) [x, y] = [y, x % y];
   return x || 1;
+}
+
+export function lcm(a: number, b: number) {
+  return Math.abs(a * b) / gcd(a, b);
 }
 
 export function fraction(n: number, d = 1): Fraction {
@@ -27,6 +27,10 @@ export function simplify(value: Fraction): Fraction {
 
 export function add(left: Fraction, right: Fraction) {
   return simplify(fraction(left.n * right.d + right.n * left.d, left.d * right.d));
+}
+
+export function subtract(left: Fraction, right: Fraction) {
+  return simplify(fraction(left.n * right.d - right.n * left.d, left.d * right.d));
 }
 
 export function multiply(left: Fraction, right: Fraction) {
@@ -56,32 +60,22 @@ export function formatFraction(value: Fraction) {
   return simple.d === 1 ? String(simple.n) : `${simple.n}/${simple.d}`;
 }
 
-/** Keeps the authored denominator, e.g. `6/8` stays `6/8`. */
-export function formatUnsimplified(value: Fraction) {
+/** Keeps the denominator it was given: `6/8` stays `6/8`. */
+export function formatAsIs(value: Fraction) {
   return value.d === 1 ? String(value.n) : `${value.n}/${value.d}`;
 }
 
-/** Mixed-number notation used in Marble evidence, e.g. `2 1/2`. */
+/** The same amount written with another denominator, which must be a multiple. */
+export function withDenominator(value: Fraction, d: number): Fraction {
+  if (d % value.d !== 0) throw new RangeError(`${value.n}/${value.d} has no whole-number name over ${d}`);
+  return fraction(value.n * (d / value.d), d);
+}
+
+/** Mixed-number notation, e.g. `2 1/2`. */
 export function formatMixed(value: Fraction) {
   const simple = simplify(value);
   if (simple.d === 1 || Math.abs(simple.n) < simple.d) return formatFraction(simple);
   const whole = Math.trunc(simple.n / simple.d);
   const remainder = Math.abs(simple.n % simple.d);
   return `${whole} ${remainder}/${simple.d}`;
-}
-
-/** Parses the notation this module emits: `a/b`, `n`, or `w a/b`. */
-export function parseFraction(text: string): Fraction | null {
-  const trimmed = text.trim();
-  const mixed = /^(\d+) (\d+)\/(\d+)$/.exec(trimmed);
-  if (mixed) {
-    const [whole, n, d] = mixed.slice(1).map(Number);
-    return d === 0 ? null : simplify(fraction(whole * d + n, d));
-  }
-  const simple = /^(\d+)\/(\d+)$/.exec(trimmed);
-  if (simple) {
-    const [n, d] = simple.slice(1).map(Number);
-    return d === 0 ? null : simplify(fraction(n, d));
-  }
-  return /^\d+$/.test(trimmed) ? fraction(Number(trimmed)) : null;
 }

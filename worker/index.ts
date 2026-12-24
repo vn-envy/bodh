@@ -1,19 +1,11 @@
-/** Cloudflare Worker entry point for the vinext-starter template. */
-import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
+/** Cloudflare Worker entry point: two small API routes in front of the app. */
+import { DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES, handleImageOptimization } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
-import { handleDiagnosis, handleTrace } from "./diagnose";
-import { handleNarration } from "./narration";
+import { handleRead, type ReadEnv } from "./read";
+import { handleVoice, type VoiceEnv } from "./voice";
 
-interface Env {
+type Env = ReadEnv & VoiceEnv & Readonly<{
   ASSETS: Fetcher;
-  DB?: D1Database;
-  OPENAI_API_KEY?: string;
-  BODH_MODEL?: string;
-  BODH_RATE_LIMIT_SALT?: string;
-  BODH_RATE_LIMIT_PER_HOUR?: string;
-  BODH_TTS_MODEL?: string;
-  BODH_TTS_VOICE?: string;
-  BODH_TTS_RUNTIME_ENABLED?: string;
   IMAGES: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {
@@ -21,55 +13,42 @@ interface Env {
       };
     };
   };
-}
+}>;
 
-interface ExecutionContext {
-  waitUntil(promise: Promise<unknown>): void;
-  passThroughOnException(): void;
-}
-
-// Image security config. SVG sources with .svg extension auto-skip the
-// optimization endpoint on the client side (served directly, no proxy).
-// To route SVGs through the optimizer (with security headers), set
-// dangerouslyAllowSVG: true in next.config.js and uncomment below:
-// const imageConfig: ImageConfig = { dangerouslyAllowSVG: true };
+/** Links people may have kept from Bodh's first version. */
+const MOVED: Readonly<Record<string, string>> = {
+  "/diagnose": "/ask",
+  "/how-it-works": "/parents",
+  "/learn": "/",
+  "/demo": "/learn/divide",
+  "/climb": "/",
+  "/judge-tour": "/",
+  "/judge-tour/seed-01": "/",
+  "/science/evaporation": "/",
+};
 
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    // A plain local server starts without any bindings.
+    const settings = env ?? {};
 
-    if (url.pathname === "/api/diagnose") {
-      return handleDiagnosis(request, env);
-    }
+    if (url.pathname === "/api/read") return handleRead(request, settings);
 
-    const traceMatch = url.pathname.match(/^\/api\/trace\/([0-9a-f-]{36})$/i);
-    if (traceMatch) {
-      return handleTrace(request, env, traceMatch[1]);
-    }
+    const voice = /^\/api\/voice\/(hi|en)\/([a-z-]+)\/(\d)\.mp3$/.exec(url.pathname);
+    if (voice) return handleVoice(request, settings, voice[1], voice[2], Number(voice[3]));
 
-    const narrationMatch = url.pathname.match(
-      /^\/api\/narration\/(fractions-v2|evaporation-v2)\/(hi|en)\/([a-z0-9-]+)\/([a-z0-9-]+)\.mp3$/i,
-    );
-    if (narrationMatch) {
-      return handleNarration(
-        request,
-        env,
-        narrationMatch[1].toLowerCase(),
-        narrationMatch[2].toLowerCase(),
-        narrationMatch[3],
-        narrationMatch[4],
-      );
-    }
+    const moved = MOVED[url.pathname];
+    if (moved) return Response.redirect(new URL(moved, url).href, 308);
 
     if (url.pathname === "/_vinext/image") {
-      const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       return handleImageOptimization(request, {
         fetchAsset: (path) => env.ASSETS.fetch(new Request(new URL(path, request.url))),
         transformImage: async (body, { width, format, quality }) => {
           const result = await env.IMAGES.input(body).transform(width > 0 ? { width } : {}).output({ format, quality });
           return result.response();
         },
-      }, allowedWidths);
+      }, [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES]);
     }
 
     return handler.fetch(request, env, ctx);

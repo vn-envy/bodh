@@ -33,11 +33,14 @@ export function Listen({ text, clip }: { text: Text; clip?: string }) {
     setPlaying(true);
     if (!clip || !hostedVoice) return withDevice();
     const audio = new Audio(`/api/voice/${language}/${clip}.mp3`);
-    stopRef.current = () => { audio.pause(); setPlaying(false); };
+    let stopped = false;
+    stopRef.current = () => { stopped = true; audio.pause(); setPlaying(false); };
     audio.onended = () => setPlaying(false);
     try {
       await audio.play();
     } catch {
+      // Stopping before the sound has loaded lands here too, and then nothing should speak.
+      if (stopped) return;
       hostedVoice = false;
       withDevice();
     }

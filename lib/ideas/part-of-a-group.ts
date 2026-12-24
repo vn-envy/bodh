@@ -128,7 +128,7 @@ const lifted = (n: number, d: number, each: number): Question => ({
     ...(n > 1 ? [{ value: fraction(1, d), say: t(`1/${d} तो एक हिस्सा है। गिनो, कितने हिस्से उठे हैं।`, `1/${d} is one part. Count how many parts are lifted.`) }] : []),
     { value: fraction(n, d - n), say: t("तुमने उठे हुए और बचे हुए हिस्से गिने। नीचे सारे हिस्सों की गिनती आती है।", "You counted the lifted parts and the ones left. The bottom number counts all the parts.") },
   ],
-  show: [{ say: t(`कुल ${d} बराबर हिस्से, उठे हुए ${n}। यानी ${n}/${d}।`, `${d} equal parts in all, ${n} lifted. That is ${n}/${d}.`), scene: labelled(scene(plate("p", alike(d, each), { up: first(n) })), ...names(alike(d, 1).map(() => `1/${d}`))) }],
+  show: [{ say: t(`कुल बराबर हिस्से: ${d}। उठे हुए हिस्से: ${n}। यानी ${n}/${d}।`, `${d} equal parts in all, ${n} lifted. That is ${n}/${d}.`), scene: labelled(scene(plate("p", alike(d, each), { up: first(n) })), ...names(alike(d, 1).map(() => `1/${d}`))) }],
 });
 
 const wholeBox = (d: number, each: number): Question => ({

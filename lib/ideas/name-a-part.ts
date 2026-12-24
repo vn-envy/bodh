@@ -35,7 +35,7 @@ const nameIt = (d: number, up: readonly number[]): Question => {
     scene: scene(cut("p", d, { up })),
     answer: { kind: "amount", value: fraction(n, d), boxes: "fraction" },
     slips: [
-      { value: fraction(n, d - n), say: t(`नीचे की संख्या में सारे हिस्से गिने जाते हैं, सिर्फ़ बचे हुए ${d - n} नहीं।`, `The bottom number counts all the parts, not only the ${d - n} left behind.`) },
+      { value: fraction(n, d - n), say: t("नीचे की संख्या में सारे हिस्से गिने जाते हैं, सिर्फ़ बचे हुए हिस्से नहीं।", "The bottom number counts all the parts, not only the ones left behind.") },
       { value: fraction(d, n), say: t(`${d} सारे हिस्सों की गिनती है, इसे नीचे लिखो। ${n} उठे हुए की गिनती है, इसे ऊपर लिखो।`, `${d} counts all the parts, so write it below. ${n} counts the lifted ones, so write it on top.`) },
       ...(n > 1 ? [{ value: fraction(1, d), say: t(`1/${d} एक हिस्से का नाम है। गिनो, कितने हिस्से उठे हैं।`, `1/${d} is the name of one part. Count how many parts are lifted.`) }] : []),
     ],
@@ -80,8 +80,8 @@ const chikki = (d: number, eaten: number, askLeft: boolean): Question => {
     ],
     show: [{
       say: askLeft
-        ? t(`हरेक टुकड़ा 1/${d} है। बचे हुए टुकड़े ${rest}, यानी ${rest}/${d}।`, `Each piece is 1/${d}. Pieces left: ${rest}. That is ${rest}/${d}.`)
-        : t(`हरेक टुकड़ा 1/${d} है। खाए हुए टुकड़े ${eaten}, यानी ${eaten}/${d}।`, `Each piece is 1/${d}. Pieces eaten: ${eaten}. That is ${eaten}/${d}.`),
+        ? t(`हरेक टुकड़ा 1/${d} है। बचे हुए टुकड़े: ${rest}, यानी ${rest}/${d}।`, `Each piece is 1/${d}. Pieces left: ${rest}. That is ${rest}/${d}.`)
+        : t(`हरेक टुकड़ा 1/${d} है। खाए हुए टुकड़े: ${eaten}, यानी ${eaten}/${d}।`, `Each piece is 1/${d}. Pieces eaten: ${eaten}. That is ${eaten}/${d}.`),
       scene: askLeft
         ? scene(tray("tray"), bar({ id: "p", parts: d, y: ON_TRAY, tag: (index) => (index < rest ? `1/${d}` : undefined) }).map((piece, index) => (index < rest ? piece : { ...piece, look: "ghost" as const })))
         : scene(cut("p", d, { named: true, up: first(eaten) })),

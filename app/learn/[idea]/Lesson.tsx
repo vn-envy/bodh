@@ -6,7 +6,7 @@ import { readQuestion } from "../../../lib/ask";
 import { IDEAS } from "../../../lib/ideas";
 import { IDEA_IDS, stepOf, type IdeaId } from "../../../lib/path";
 import { ideaFor } from "../../../lib/problem";
-import { RIGHT_TO_LEARN, answered, isLearned, nextIdea, of } from "../../../lib/progress";
+import { RIGHT_TO_LEARN, answered, isDue, isLearned, nextIdea, of } from "../../../lib/progress";
 import { t } from "../../../lib/text";
 import { Stage } from "../../blocks/Stage";
 import { Bodh } from "../../ui/Bodh";
@@ -15,7 +15,7 @@ import { MathText } from "../../ui/MathText";
 import { Says, useArrival } from "../../ui/Says";
 import { LanguageSwitch } from "../../ui/Top";
 import { useLanguage } from "../../ui/language";
-import { update, useProgress } from "../../ui/progress";
+import { update, useNow, useProgress } from "../../ui/progress";
 import { useUnhurried } from "../../ui/unhurried";
 
 type Part = "build" | "why" | "practise" | "done";
@@ -111,13 +111,14 @@ function DonePart({ id }: { id: IdeaId }) {
   const asked = progress.question ? readQuestion(progress.question).problem : null;
   const goal = asked ? ideaFor(asked) : undefined;
   const next = nextIdea(progress, goal);
+  const now = useNow();
   const heading = useArrival<HTMLHeadingElement>();
   return (
     <section className="moment done">
       <Bodh pose="celebrate" size={120} />
       <h2 tabIndex={-1} ref={heading}>{say(t(`“${IDEAS[id].title.hi}” अब तुम्हारा है।`, `“${IDEAS[id].title.en}” is yours now.`))}</h2>
       <p className="gist"><MathText>{say(IDEAS[id].gist)}</MathText></p>
-      {of(progress, id).gap === 0 && <p className="small">{say(t("Bodh कल इसे एक बार फिर पूछेगा, ताकि यह याद रहे।", "Bodh will ask about it again tomorrow, so it stays."))}</p>}
+      {of(progress, id).gap === 0 && !isDue(progress, id, now) && <p className="small">{say(t("Bodh कल इसे एक बार फिर पूछेगा, ताकि यह याद रहे।", "Bodh will ask about it again tomorrow, so it stays."))}</p>}
       <div className="does">
         {asked && !next && <Link className="main-button" href="/ask">{say(t("अब अपना सवाल हल करो", "Now solve your question"))}</Link>}
         {next && <Link className="main-button" href={`/learn/${next}`}>{say(t(`आगे: ${IDEAS[next].title.hi}`, `Next: ${IDEAS[next].title.en}`))}</Link>}

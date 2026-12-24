@@ -1,10 +1,15 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { TROUBLE, numbersIn, readQuestion } from "../lib/ask.ts";
+import { ON_TRAY, bar, tray } from "../lib/blocks.ts";
+import { describe } from "../lib/describe.ts";
 import { explain } from "../lib/explain.ts";
+import { numberLineOf, onLine } from "../lib/ideas/number-line.ts";
 import { mark } from "../lib/lesson.ts";
 import { questionFrom } from "../lib/own-question.ts";
 import { ideaFor, solve, written } from "../lib/problem.ts";
+import { spoken } from "../lib/spoken.ts";
 
 const f = (n, d = 1) => ({ n, d });
 const READS = [
@@ -55,6 +60,23 @@ const READS = [
   ["Share 3 rotis equally among 4 children", { kind: "divide", a: f(3), b: f(4) }, "fair-share"],
   ["3 रोटी 4 बच्चों में बराबर बाँटो", { kind: "divide", a: f(3), b: f(4) }, "fair-share"],
   ["4 बच्चों में 3 रोटी बाँटो", { kind: "divide", a: f(3), b: f(4) }, "fair-share"],
+  ["How many times does 1/8 fit into 3/4?", { kind: "divide", a: f(3, 4), b: f(1, 8) }, "divide"],
+  ["divide 1/2 into 3 parts", { kind: "divide", a: f(1, 2), b: f(3) }, "share-a-part"],
+  ["1/2 के 3 बराबर हिस्से करो", { kind: "divide", a: f(1, 2), b: f(3) }, "share-a-part"],
+  ["Share 3 rotis among 4", { kind: "divide", a: f(3), b: f(4) }, "fair-share"],
+  ["4 friends share 3 rotis", { kind: "divide", a: f(3), b: f(4) }, "fair-share"],
+  ["divide 6 by 1 by 2", { kind: "divide", a: f(6), b: f(1, 2) }, "how-many-fit"],
+  ["1/8 का भाग 3/4 में दीजिए", { kind: "divide", a: f(3, 4), b: f(1, 8) }, "divide"],
+  ["6/8 को सरलतम रूप में लिखिए", { kind: "rename", a: f(6, 8) }, "same-amount"],
+  ["write 6/8 in its simplest form", { kind: "rename", a: f(6, 8) }, "same-amount"],
+  ["1/4 घटाओ 3/4 में से", { kind: "subtract", a: f(3, 4), b: f(1, 4) }, "add-same"],
+  ["2/3 में 5 से गुणा करो", { kind: "multiply", a: f(2, 3), b: f(5) }, "times"],
+  ["3/4, 1/2 से कितना ज़्यादा है?", { kind: "subtract", a: f(3, 4), b: f(1, 2) }, "add-different"],
+  ["(1) 1/2 + 1/3", { kind: "add", a: f(1, 2), b: f(1, 3) }, "add-different"],
+  ["Which is the bigger one, 2/3 or 3/4?", { kind: "compare", a: f(2, 3), b: f(3, 4) }, "compare"],
+  ["1/2 + 1/3 = ___", { kind: "add", a: f(1, 2), b: f(1, 3) }, "add-different"],
+  ["20 का 3/4 कितना होता है", { kind: "of", a: f(3, 4), n: 20 }, "part-of-a-group"],
+  ["1/2 aur 1/3 jod do", { kind: "add", a: f(1, 2), b: f(1, 3) }, "add-different"],
 ];
 
 test("reads questions the way children write them, in Hindi, Hinglish and English", () => {
@@ -75,11 +97,41 @@ test("a question written out by Bodh reads back as the same question", () => {
 test("says what is the matter instead of guessing", () => {
   for (const typed of ["", "hello", "3/0 + 1/2", "1/2 ÷ 0", "1/4 - 3/4", "1/2 = ?/3", "12345/7 + 1", "Riya has 3/4 kg and buys 1/2 kg",
     "0.5 + 1/2", "0/5 + 1/5", "2 1/3 = ?/3", "1/2 + ? = 3/4", "3/4 = 6/?", "1/2 + 1/3 = 5/6", "1/2 less 1/4", "1/2 से 1/4 ज़्यादा", "1/2 m + 1/4 km", "multiply 3 by 4 and 1/2",
-    "How many times does 1/8 fit into 3/4?", "divide 1/2 into 3 parts", "मैंने 1/4 खाया और 2/4 दिया, कुल कितना", "Share 3 rotis among 4", "<script>alert(1)</script>"]) {
+    "3/4 of a number is 12", "1/2 plus what is 3/4", "1/2 में कितना जोड़ें कि 1 हो जाए", "1 1/2 को भिन्न में लिखो", "2 kg 1/2", "1/2 : 1/3 : 1/4", "एक बटा दो जोड़ दो", "मैंने 1/4 खाया और 2/4 दिया, कुल कितना", "<script>alert(1)</script>"]) {
     const read = readQuestion(typed);
     assert.equal(read.problem, null, typed);
     assert.ok(TROUBLE[read.trouble]?.hi && TROUBLE[read.trouble]?.en, `${typed}: ${read.trouble}`);
   }
+});
+
+test("a question is never read as a different question", () => {
+  const amount = (text) => { const [n, d = 1] = text.split("/").map(Number); return n / d; };
+  const value = (problem) => (problem.kind === "of" ? { n: problem.a.n * problem.n, d: problem.a.d } : solve(problem));
+  const lines = readFileSync(new URL("./questions.txt", import.meta.url), "utf8").split("\n").filter((line) => line && !line.startsWith("#"));
+  let read = 0;
+  for (const line of lines) {
+    const cut = line.indexOf(" | ");
+    const [meaning, x, y] = line.slice(0, cut).split(" ");
+    const { problem } = readQuestion(line.slice(cut + 3));
+    if (!problem) continue;
+    read += 1;
+    const { kind, a, b, d } = problem;
+    assert.notEqual(meaning, "-", line);
+    if (meaning === "cmp" || meaning === "less") {
+      assert.equal(kind, "compare", line);
+      assert.equal(problem.less === true, meaning === "less", line);
+      assert.deepEqual([a, b].map(({ n, d: under }) => n / under).toSorted(), [x, y].map(amount).toSorted(), line);
+    } else if (meaning === "ren" || meaning === "name") {
+      assert.equal(kind, meaning === "ren" ? "rename" : "name", line);
+      assert.equal(a.n / a.d, amount(x), line);
+      if (y) assert.equal(d, Number(y), line);
+    } else {
+      const right = { add: amount(x) + amount(y), sub: amount(x) - amount(y), mul: amount(x) * amount(y), of: amount(x) * amount(y), div: amount(x) / amount(y) }[meaning];
+      assert.ok(!["compare", "rename", "name"].includes(kind), line);
+      assert.ok(Math.abs(value(problem).n / value(problem).d - right) < 1e-9, `${line} => ${JSON.stringify(problem)}`);
+    }
+  }
+  assert.ok(read >= 600, `only ${read} of ${lines.length} are read`);
 });
 
 test("finds numbers however they are written", () => {
@@ -105,6 +157,31 @@ test("a picture that cannot hold every bar says so", () => {
   }
 });
 
+test("the last picture always shows what the sentence says", () => {
+  const frames = (typed) => explain(readQuestion(typed).problem);
+  const left = frames("12 - 8 3/4").at(-1).scene.blocks.filter(({ tone }) => tone !== "tray");
+  assert.ok(left.length === 13 && left.every(({ look }) => look !== "ghost"));
+  assert.match(frames("10 ÷ 2 1/2")[1].say.en, /^1 whole has 2 pieces of 1\/2, and one group needs 5\./);
+  assert.match(frames("4/6 = ?/6").at(-1).say.en, /top number stays the same/);
+  for (const typed of ["1/12 of 36", "1/10 of 40", "1/20 of 40", "1/40 of 40"]) for (const { scene } of frames(typed)) {
+    const xs = scene.blocks.map(({ at }) => at[0]);
+    assert.ok(Math.max(...xs) - Math.min(...xs) <= 34, `${typed}: too wide to count on a phone`);
+  }
+});
+
+test("a picture in words says what is lifted, and where the flag stands", () => {
+  const cut = { blocks: [tray("t"), ...bar({ id: "p", parts: 5, y: ON_TRAY }).map((block, index) => (index < 2 ? { ...block, at: [block.at[0], block.at[1] + 1.1, block.at[2]] } : block))] };
+  assert.deepEqual(describe(cut), { hi: "5 बराबर टुकड़े, 2 उठे हुए", en: "5 equal pieces, 2 lifted" });
+  const line = numberLineOf(1);
+  assert.equal(describe(onLine(line, line.marks(7), line.flag(f(5, 7), "?"))).en, "a line from 0 to 1, 6 marks between 0 and 1, a flag on mark 5 after 0");
+});
+
+test("the voice says every sign in words", () => {
+  assert.equal(spoken("5/8 > 3/8।", "hi"), "5 बटा 8, 3 बटा 8 से ज़्यादा है।");
+  assert.equal(spoken("So 2/5 < 1/2.", "en"), "So 2 fifths is less than 1 half.");
+  assert.equal(spoken("1/5 + 1/5 = ? × 1/5", "en"), "1 fifth plus 1 fifth equals blank times 1 fifth");
+});
+
 test("every small question can be explained, asked and answered", () => {
   const amounts = [];
   for (let d = 1; d <= 6; d += 1) for (let n = 1; n <= 7; n += 1) amounts.push(f(n, d));
@@ -115,7 +192,7 @@ test("every small question can be explained, asked and answered", () => {
     const frames = explain(problem);
     assert.ok(frames.length >= 1 && frames.length <= 4);
     for (const { say, scene } of frames) {
-      assert.doesNotMatch(say.hi + say.en, /undefined|NaN|हर |समा|\b1 parts|\b1 pieces|\b1 groups|(?<!\d)1 हिस्से/, JSON.stringify(problem));
+      assert.doesNotMatch(say.hi + say.en, /undefined|NaN|हर |समा|\b1 parts|\b1 pieces|\b1 groups|(?<!\d)1 (हिस्से|टुकड़े)|ऐसे 1 /, JSON.stringify(problem));
       assert.deepEqual((say.hi.match(/\d+/g) ?? []).toSorted(), (say.en.match(/\d+/g) ?? []).toSorted(), `${say.hi} | ${say.en}`);
       assert.equal(new Set(scene.blocks.map(({ id }) => id)).size, scene.blocks.length, `${JSON.stringify(problem)}: repeated block`);
       assert.ok(scene.blocks.every(({ at, size }) => [...at, ...size].every(Number.isFinite)));

@@ -150,7 +150,7 @@ export const shareAPart: Idea = {
   }),
   why: [
     { say: t("1/3 को 4 बराबर टुकड़ों में काटा। पर पूरी पट्टी अभी एक नाप के टुकड़ों में नहीं है।", "The 1/3 is cut into 4 equal pieces. But the whole bar is not in same-size pieces yet."), scene: scene(tray("t"), recut(3, 4, [0])) },
-    { say: t("तीनों हिस्से ऐसे ही काटो: 3 × 4 = 12 बराबर टुकड़े। इसलिए एक टुकड़ा 1/12 है।", "Cut all three parts the same way: 3 × 4 = 12 equal pieces. So one piece is 1/12."), scene: oneSmall(3, 4) },
+    { say: t("तीनों हिस्से ऐसे ही काटो: 3 × 4 = 12 टुकड़े, सब एक नाप के। इसलिए एक टुकड़ा 1/12 है।", "Cut all three parts the same way: 3 × 4 = 12 equal pieces. So one piece is 1/12."), scene: oneSmall(3, 4) },
     { say: t("4 में बाँटना यानी 1/4 लेना। 1/3 का 1/4 है 1/12।", "Sharing into 4 means taking 1/4, and 1/4 of 1/3 is 1/12."), scene: labelled(scene(tray("t"), bar({ id: "third", parts: 3, take: 1, y: ON_TRAY, named: true }), SMALL), beside(SMALL, "1/12")) },
     { say: t("ध्यान दो: 4 ÷ 1/3 अलग सवाल है। वह गिनता है कि 4 पूरों में 1/3 कितनी बार आता है: 12।", "Careful: 4 ÷ 1/3 is a different question. It counts how many times 1/3 fits in 4 wholes: 12."), scene: scene(trays("w", 3, 12, { named: true })) },
   ],

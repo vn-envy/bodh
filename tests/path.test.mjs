@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import { IDEA_IDS, MARBLE, PATH, routeTo, stepOf } from "../lib/path.ts";
 
@@ -20,4 +21,15 @@ test("a route starts with half, ends with the goal and holds everything between"
     for (const step of route) for (const base of stepOf(step).buildsOn) assert.ok(route.indexOf(base) < route.indexOf(step));
   }
   assert.deepEqual(routeTo("compare"), ["half", "equal-parts", "part-of-a-group", "name-a-part", "compare"]);
+});
+
+test("no code needs a browser newer than the phones children are given", async () => {
+  // Safari before 16 and Chrome before 110 have none of these, and a lesson that uses one is a blank page there.
+  const tooNew = /\(\?<[=!]|\.(toSorted|toReversed|toSpliced|findLast|findLastIndex)\(|\b(structuredClone|Object\.groupBy|Array\.fromAsync|Promise\.withResolvers)\b/;
+  for (const folder of ["../lib/", "../app/"]) {
+    for (const name of await readdir(new URL(folder, import.meta.url), { recursive: true })) {
+      if (!/\.tsx?$/.test(name)) continue;
+      assert.doesNotMatch(await readFile(new URL(name, new URL(folder, import.meta.url)), "utf8"), tooNew, name);
+    }
+  }
 });

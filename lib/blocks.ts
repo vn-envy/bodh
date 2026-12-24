@@ -121,11 +121,15 @@ export function trays(id: string, parts: number, count: number, options: Readonl
 /** Balls set out in equal groups along x, for parts of a group. */
 export function balls(id: string, groups: number, each: number, options: Readonly<{
   taken?: number; z?: number; tap?: (group: number) => string | undefined; spread?: number;
+  /** Groups in one line; the rest stand in lines behind. */
+  across?: number;
 }> = {}): Block[] {
-  const { taken = 0, z = 0, tap, spread = 1.5 } = options;
+  const { taken = 0, z = 0, tap, spread = 1.5, across = groups } = options;
   const columns = Math.ceil(Math.sqrt(each));
   const pitch = 1.5;
   const wide = columns * pitch + spread;
+  const deep = Math.ceil(each / columns) * pitch + spread * 2;
+  const lines = Math.ceil(groups / across);
   return Array.from({ length: groups * each }, (_, index) => {
     const group = Math.floor(index / each);
     const inside = index % each;
@@ -133,9 +137,9 @@ export function balls(id: string, groups: number, each: number, options: Readonl
       id: `${id}-${index}`,
       shape: "ball" as const,
       at: [
-        (group - (groups - 1) / 2) * wide + ((inside % columns) - (columns - 1) / 2) * pitch,
+        ((group % across) - (across - 1) / 2) * wide + ((inside % columns) - (columns - 1) / 2) * pitch,
         0.65,
-        z + (Math.floor(inside / columns) - (Math.ceil(each / columns) - 1) / 2) * pitch,
+        z + (Math.floor(group / across) - (lines - 1) / 2) * deep + (Math.floor(inside / columns) - (Math.ceil(each / columns) - 1) / 2) * pitch,
       ] as const,
       size: [1.3, 1.3, 1.3] as const,
       tone: group < taken ? "pick" as const : "ball" as const,

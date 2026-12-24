@@ -10,7 +10,7 @@ Bodh teaches fractions as one path of 16 small ideas. It starts with half and en
 2. **Why** it works, in two to four pictures.
 3. **Practise** on real questions with new numbers every time.
 
-Four right answers and an idea is learned. It comes back after 1, 3, 7 and 21 days, because remembering is the real test. There are no scores, no locks and no accounts.
+Four right answers and an idea is learned. It comes back after 1, 3, 7 and 21 days, because remembering is the real test. Every idea is open from the start; the first time through one, its three parts come in order. There are no scores and no accounts.
 
 A child who is stuck on homework can type the question, `5/6 + 1/4` or `तीन बटा चार भाग एक बटा आठ`. Bodh finds the idea it is about, shows the simpler ideas underneath, and works it through in blocks with the child's own numbers.
 

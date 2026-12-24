@@ -16,11 +16,11 @@ function cut(id: string, sizes: readonly number[], tone: Tone, options: Readonly
 }
 
 /** Pieces in one pile, longest at the bottom, left ends together, so any difference sticks out. */
-const piled = (pieces: readonly Block[]) => pieces
-  .toSorted((one, other) => other.size[0] - one.size[0])
+const piled = (pieces: readonly Block[]) => [...pieces]
+  .sort((one, other) => other.size[0] - one.size[0])
   .map((piece, level): Block => ({ ...piece, at: [-BAR / 2 + piece.size[0] / 2, ON_TRAY + HIGH * (level + 0.5), 0] }));
 
-const cutsOf = (picked: readonly string[]) => picked.map((action) => Number(action.split(":")[1])).toSorted((one, other) => one - other);
+const cutsOf = (picked: readonly string[]) => picked.map((action) => Number(action.split(":")[1])).sort((one, other) => one - other);
 const between = (cuts: readonly number[]) => [...cuts, BAR].map((end, index) => end - (cuts[index - 1] ?? 0));
 
 const LEFT = [1.5, 3, 4.5];
@@ -149,7 +149,7 @@ export const equalParts: Idea = {
         const cuts = cutsOf(picked);
         if (cuts.length === 2) return scene(tray("tray"), piled(cut("half", between([cuts[0], 6, cuts[1]]), "d4", { from: "half-" })));
         const open = [LEFT, RIGHT].filter((side) => !side.some((at) => cuts.includes(at))).flat();
-        return scene(tray("tray"), cut("half", between([...cuts, 6].toSorted((one, other) => one - other)), "d2", { from: cuts.length ? "half-" : undefined }), open.map((at) => blade(at, `cut:${at}`)));
+        return scene(tray("tray"), cut("half", between([...cuts, 6].sort((one, other) => one - other)), "d2", { from: cuts.length ? "half-" : undefined }), open.map((at) => blade(at, `cut:${at}`)));
       },
       need: 2,
       notice: (picked) => (cutsOf(picked).join() === "3,9" ? null : t("एक के ऊपर एक रखा, तो सब बराबर नहीं निकले। किसी को ज़्यादा मिला।", "Put one on the other, and they do not all match. Someone got more.")),
@@ -190,7 +190,7 @@ export const equalParts: Idea = {
     { say: t("यहाँ तीन टुकड़े हैं, पर एक बड़ा है। इनमें से कोई 1/3 नहीं है।", "Here are three pieces, but one is bigger. None of them is 1/3."), scene: scene(tray("tray"), cut("p", [6, 3, 3], "d3")) },
     { say: t("अब तीनों बराबर हैं, इसलिए हरेक 1/3 है।", "Now all three are equal, so each one is 1/3."), scene: scene(tray("tray"), tagged(cut("p", [4, 4, 4], "d3"), "1/3")) },
     {
-      say: t("1/2, 1/3 और 1/4 भिन्न हैं। नीचे की संख्या बताती है कि पूरी पट्टी में कितने बराबर हिस्से हैं।", "1/2, 1/3 and 1/4 are fractions. The bottom number tells how many equal parts the whole bar has."),
+      say: t("1/2, 1/3 और 1/4 जैसी संख्याओं को भिन्न कहते हैं। नीचे की संख्या बताती है कि पूरी पट्टी में कितने बराबर हिस्से हैं।", "1/2, 1/3 and 1/4 are fractions. The bottom number tells how many equal parts the whole bar has."),
       scene: scene([2, 3, 4].map((parts, row) => [tray(`tray-${row}`, rowZ(row, 3)), ...bar({ id: `p${parts}`, parts, y: ON_TRAY, z: rowZ(row, 3), named: true })]).flat()),
     },
   ],

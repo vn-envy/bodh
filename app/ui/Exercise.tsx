@@ -16,8 +16,8 @@ const PRAISE = [t("हाँ, बिल्कुल!", "Yes, exactly!"), t("स�
 const lifted = (block: Block): Block => ({ ...block, tone: "pick", at: [block.at[0], block.at[1] + 0.8, block.at[2]] });
 
 /**
- * One question, start to finish: answer, see whether it is right, and after a
- * miss watch the same numbers worked through with blocks.
+ * One question, start to finish: answer, see whether it is right, and watch the
+ * same numbers in blocks, step by step after a miss.
  */
 export function Exercise({ question, turn, nextLabel, onAnswered, onNext }: {
   question: Question;
@@ -36,6 +36,8 @@ export function Exercise({ question, turn, nextLabel, onAnswered, onNext }: {
   const { answer, show } = question;
   const settled = result !== null && !result.almost;
   const missed = settled && !result.right;
+  // A miss is worked through from the start. A right answer to a question in words still ends on the blocks.
+  const shown = missed ? show[step] : settled && !question.scene ? show[show.length - 1] : null;
   const tapping = answer.kind === "take" || answer.kind === "spot";
 
   useEffect(() => {
@@ -50,14 +52,14 @@ export function Exercise({ question, turn, nextLabel, onAnswered, onNext }: {
   const tap = (action: string) => setTaken((before) => answer.kind === "spot" ? [action] : before.includes(action) ? before.filter((one) => one !== action) : [...before, action]);
 
   const scene = useMemo<Scene | undefined>(() => {
-    if (missed) return show[step].scene;
+    if (shown) return shown.scene;
     if (!question.scene || taken.length === 0) return question.scene;
     return { ...question.scene, blocks: question.scene.blocks.map((block) => block.tap && taken.includes(block.tap) ? lifted(block) : block) };
-  }, [missed, show, step, question.scene, taken]);
+  }, [shown, question.scene, taken]);
 
   return (
     <section className="moment">
-      <Says text={missed ? show[step].say : question.ask} />
+      <Says text={shown?.say ?? question.ask} />
       {scene ? <Stage scene={scene} onTap={tapping && !settled ? tap : undefined} picked={tapping && !settled ? taken : undefined} /> : <div className="stage-gap" />}
       <div className="does">
         {result && (

@@ -40,7 +40,9 @@ function goodScene(scene, where) {
     assert.ok(reach(block, 1)[0] >= -0.01, `${where}: ${block.id} is under the table`);
     assert.ok((block.tag ?? "").length <= 7, `${where}: tag too long: ${block.tag}`);
   }
-  goodText(describe(scene), `${where}, described`);
+  const described = describe(scene);
+  goodText(described, `${where}, described`);
+  assert.doesNotMatch(described.hi, /(?<!\d)1 (चुने हुए|उठे हुए|अलग रंग के)/, `${where}: ${described.hi}`);
   const wide = [0, 2].map((axis) => Math.max(...blocks.map((block) => reach(block, axis)[1])) - Math.min(...blocks.map((block) => reach(block, axis)[0])));
   assert.ok(wide[0] <= 44 && wide[1] <= 32, `${where}: ${wide.map(Math.round)} is too big for a phone`);
   const bodies = blocks.filter(({ look, tone }) => look !== "ghost" && tone !== "mark");

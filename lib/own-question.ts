@@ -47,7 +47,7 @@ export function questionFrom(problem: Problem, ask = asked(problem)): Question {
   }
   if (problem.kind === "name" && a.n <= a.d) {
     return {
-      ask: t(`इस पट्टी के ${formatAsIs(a)} हिस्से उठाओ।`, `Take ${formatAsIs(a)} of this bar.`), show,
+      ask: a.d === 1 ? t("यह पूरी पट्टी उठाओ।", "Take this whole bar.") : t(`इस पट्टी का ${formatAsIs(a)} उठाओ।`, `Take ${formatAsIs(a)} of this bar.`), show,
       scene: { blocks: [tray("t"), ...bar({ id: "p", parts: a.d, y: ON_TRAY, tap: (index) => `take:${index}` })] },
       answer: { kind: "take", count: a.n },
     };

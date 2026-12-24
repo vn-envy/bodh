@@ -194,7 +194,7 @@ const fits = (seed: number, [an, ad, bn, bd, onlyA, onlyB]: (typeof FITS)[number
 const THREES = [[1, 2, 2, 3, 5, 6], [3, 8, 1, 2, 3, 4], [3, 10, 2, 5, 1, 2], [7, 12, 3, 4, 5, 6], [5, 8, 2, 3, 3, 4], [1, 3, 5, 12, 1, 4]] as const;
 const most = (seed: number, [an, ad, bn, bd, cn, cd]: (typeof THREES)[number]): Question => {
   const three = random(seed).shuffle([fraction(an, ad), fraction(bn, bd), fraction(cn, cd)]);
-  const big = three.toSorted(order)[2];
+  const big = [...three].sort(order)[2];
   const fine = matched(three);
   const counts = fine.map(({ n }) => n);
   return {

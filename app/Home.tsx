@@ -29,7 +29,7 @@ function IdeaCard({ id, state }: { id: IdeaId; state: "learned" | "next" | "ahea
       <Link href={`/learn/${id}`}>
         <FlatStage scene={IDEAS[id].cover} named />
         <strong><span>{IDEA_IDS.indexOf(id) + 1}</span> {say(IDEAS[id].title)}</strong>
-        {base.length > 0 && <small>{say(t("इससे बना: ", "Built from: "))}{base.map((other) => say(IDEAS[other].title)).join(", ")}</small>}
+        {base.length > 0 && <small>{say(base.length > 1 ? t("इनसे बना: ", "Built from: ") : t("इससे बना: ", "Built from: "))}{base.map((other) => say(IDEAS[other].title)).join(" · ")}</small>}
         {state === "learned" && <em>{say(t("सीख लिया", "Learned"))}</em>}
       </Link>
     </li>

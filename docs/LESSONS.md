@@ -22,6 +22,12 @@ Every idea has the same three parts, and nothing else:
 
 **Practise is real.** At least three kinds of question, mixed from the first four seeds, with at least one in an everyday setting. Easy kinds come first in the cycle. The numbers must be ones a person would really meet. `show` works the same numbers through with blocks; `explain(problem)` in `lib/explain.ts` usually does this well.
 
+## Shared pieces
+
+Look in `lib/ideas/kit.ts` before writing a helper: `cards` to choose an answer from, `piece` and `track` for loose parts, `raised`, `labelled` and `same`, and `inTurn` to vary the numbers. `lib/ideas/number-line.ts` has the line and `lib/ideas/same-amount.ts` the stacks with names beside them.
+
+A label or tag shrinks to fit its block and always gets room in the picture. Every picture is also put into words for a child who cannot see it, from the blocks themselves (`lib/describe.ts`), so keep the ids, tones and sizes honest.
+
 ## Words
 
 - Hindi first, then English. Both say the same thing with the same numbers. Hindi is spoken school Hindi, not a translation of the English.
@@ -30,7 +36,7 @@ Every idea has the same three parts, and nothing else:
 - पट्टी is the bar, पूरा is the whole, हिस्सा is a part. Avoid अंश, हर, तुल्य, व्युत्क्रम; say ऊपर की संख्या, नीचे की संख्या.
 - A fraction is never "3 out of 4" (4 में से 3). It is 3 parts of 1/4 (1/4 के 3 हिस्से).
 - Word order flips in Hindi: 12 का 3/4.
-- Write fractions as `3/4` and mixed numbers as `2 1/4`. The screen draws them, and the voice says तीन-चौथाई.
+- Write fractions as `3/4` and mixed numbers as `2 1/4`. The screen draws them, and the voice says 3 बटा 4 and 2 सही 1 बटा 4.
 - Settings that suit a bar: चिक्की, रिबन, रास्ता, दूध, आटा, खेत, टंकी. Laddoos are for groups. Not a round roti next to a long bar, never part of a person or a cricket over, thirds only of things people cut in thirds.
 - `1 1/2`, `3/2` and `6/4` are the same amount and all count as right, unless the question asks for the simplest form.
 

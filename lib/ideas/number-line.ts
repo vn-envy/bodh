@@ -146,7 +146,7 @@ const longer = ([n, d, wholes]: (typeof LONGER)[number]): Question => {
   return {
     problem: { kind: "name", a: goal },
     ask: t(`इस लंबी रेखा पर ${show(goal)} कहाँ है? वहाँ झंडा लगाओ।`, `Where is ${show(goal)} on this longer line? Plant the flag there.`),
-    scene: onLine(line, pins(line, [goal, stretched, between].toSorted(compare))),
+    scene: onLine(line, pins(line, [goal, stretched, between].sort(compare))),
     answer: { kind: "spot", right: `plant:${show(goal)}` },
     slips: [
       { value: `plant:${show(stretched)}`, say: t(`एक पूरा 1 पर ख़त्म होता है, रेखा के आख़िर में नहीं। ${show(goal)} उससे कम है।`, `One whole ends at 1, not at the end of the line. ${show(goal)} is less than that.`) },
@@ -178,7 +178,7 @@ const road = (value: Fraction): Question => {
 export const numberLine: Idea = {
   id: "number-line",
   title: t("संख्या रेखा पर", "On the number line"),
-  gist: t("भिन्न रेखा पर एक जगह है: 0 से बराबर हिस्से गिनो।", "A fraction is a place on the line: count equal parts from 0."),
+  gist: t("रेखा पर हरेक भिन्न की एक जगह होती है: 0 से बराबर हिस्से गिनो।", "A fraction is a place on the line: count equal parts from 0."),
   cover: onLine(short, short.marks(4), short.parts(4, 3), short.flag(quarters(3))),
   build: tasks([
     {

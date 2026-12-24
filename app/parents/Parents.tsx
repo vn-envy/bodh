@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { IDEAS } from "../../lib/ideas";
 import { IDEA_IDS, MARBLE, PATH, type IdeaId } from "../../lib/path";
-import { GAPS, NO_PROGRESS, RIGHT_TO_LEARN, isLearned, of } from "../../lib/progress";
+import { GAPS, NO_PROGRESS, RIGHT_TO_LEARN, isDue, isLearned, of } from "../../lib/progress";
 import { t } from "../../lib/text";
 import { Top } from "../ui/Top";
 import { useLanguage } from "../ui/language";
-import { clearProgress, useProgress, useReady } from "../ui/progress";
+import { clearProgress, useNow, useProgress, useReady } from "../ui/progress";
 
 /** The classes whose NCERT books (2026-27 reprints) cover each idea. */
 const NCERT_CLASS: Readonly<Record<IdeaId, string>> = {
@@ -23,6 +23,7 @@ export function Parents() {
   const ready = useReady();
   const saved = useProgress();
   const progress = ready ? saved : NO_PROGRESS;
+  const now = useNow();
   const [asking, setAsking] = useState(false);
   const learned = PATH.filter(({ id }) => isLearned(progress, id));
   const started = PATH.some(({ id }) => of(progress, id).asked > 0) || progress.question !== null;
@@ -42,7 +43,7 @@ export function Parents() {
         <ol className="plain">
           <li><strong>{say(t("बनाओ।", "Build."))}</strong> {say(t("बच्चा 3D पट्टी को काटता, रखता और नापता है।", "The child cuts, moves and measures 3D blocks."))}</li>
           <li><strong>{say(t("समझो।", "Why."))}</strong> {say(t("वही पट्टी दिखाती है कि बात क्यों सही है।", "The same blocks show why it is true."))}</li>
-          <li><strong>{say(t("करो।", "Practise."))}</strong> {say(t(`नए-नए सवाल। ${RIGHT_TO_LEARN} सही होने पर बात सीख ली मानी जाती है।`, `Fresh questions every time. ${RIGHT_TO_LEARN} right answers and the idea is learned.`))}</li>
+          <li><strong>{say(t("करो।", "Practise."))}</strong> {say(t(`नए-नए सवाल। ${RIGHT_TO_LEARN} जवाब सही होने पर बात सीखी हुई मानी जाती है।`, `Fresh questions every time. ${RIGHT_TO_LEARN} right answers and the idea is learned.`))}</li>
         </ol>
         <p>{say(t(
           `सीखी हुई बात ${GAPS.join(", ")} दिन बाद फिर पूछी जाती है। याद रहना ही असली सीखना है।`,
@@ -54,7 +55,7 @@ export function Parents() {
           ? <p>{say(t("इस फ़ोन या कंप्यूटर पर अभी कोई बात पूरी नहीं हुई है।", "No idea has been finished on this device yet."))}</p>
           : (
             <ul className="plain">
-              {learned.map(({ id }) => <li key={id}><strong>{say(IDEAS[id].gist)}</strong> <small>{say(t(`अगली बार: ${day(of(progress, id).due!)}`, `Comes back: ${day(of(progress, id).due!)}`))}</small></li>)}
+              {learned.map(({ id }) => <li key={id}><strong>{say(IDEAS[id].gist)}</strong> <small>{say(isDue(progress, id, now) ? t("अब दोहराने का समय है", "Ready to review now") : t(`अगली बार: ${day(of(progress, id).due!)}`, `Comes back: ${day(of(progress, id).due!)}`))}</small></li>)}
             </ul>
           )}
 
@@ -92,8 +93,8 @@ export function Parents() {
           "There is no account, no advertising and no tracking. What your child has learned stays on this device only.",
         ))}</p>
         <p>{say(t(
-          "कुछ साइटों पर Bodh सवाल की फ़ोटो भी पढ़ सकता है। तब पूरी फ़ोटो, या शब्दों में लिखा सवाल, पढ़ने के लिए OpenAI को भेजा जाता है, और OpenAI उसे 30 दिन तक रख सकता है। Bodh उसे सहेजता नहीं। बार-बार भेजने पर रोक के लिए Bodh आपके इंटरनेट पते का सिर्फ़ बदला हुआ, न पहचाना जा सकने वाला रूप गिनता है।",
-          "On some sites Bodh can also read a photo of a question. Then the whole photo, or a question typed in words, is sent to OpenAI to be read, and OpenAI may keep it for up to 30 days. Bodh does not store it. To limit how often this is used, Bodh counts only a scrambled form of your network address.",
+          "कुछ साइटों पर Bodh सवाल की फ़ोटो भी पढ़ सकता है। तब पूरी फ़ोटो, या शब्दों में लिखा सवाल, पढ़ने के लिए OpenAI को भेजा जाता है, और OpenAI उसे 30 दिन तक रख सकता है। Bodh उसे सहेजता नहीं। कोई इसका बहुत ज़्यादा इस्तेमाल न करे, इसलिए Bodh गिनता है कि इसे कितनी बार इस्तेमाल किया गया। इस गिनती के लिए वह आपका इंटरनेट पता नहीं रखता, सिर्फ़ उससे बना एक कोड रखता है, जिससे पता पहचाना नहीं जा सकता।",
+          "On some sites Bodh can also read a photo of a question. Then the whole photo, or a question typed in words, is sent to OpenAI to be read, and OpenAI may keep it for up to 30 days. Bodh does not store it. To stop anyone using it far too much, Bodh counts how often it is used. For that count it does not keep your network address, only a code made from it that cannot be turned back.",
         ))}</p>
         <p>{say(t(
           "Bodh जब पढ़कर सुनाता है, तो वह आवाज़ कंप्यूटर या AI की होती है, किसी इंसान की नहीं।",
@@ -101,10 +102,10 @@ export function Parents() {
         ))}</p>
         {started && (asking ? (
           <div className="does does-pair">
-            <button className="quiet-button" type="button" onClick={() => setAsking(false)}>{say(t("रहने दो", "Keep it"))}</button>
-            <button className="main-button" type="button" onClick={() => { clearProgress(); setAsking(false); }}>{say(t("हाँ, सब मिटाओ", "Yes, erase everything"))}</button>
+            <button className="quiet-button" type="button" onClick={() => setAsking(false)}>{say(t("रहने दें", "Keep it"))}</button>
+            <button className="main-button" type="button" onClick={() => { clearProgress(); setAsking(false); }}>{say(t("हाँ, सब मिटाएँ", "Yes, erase everything"))}</button>
           </div>
-        ) : <button className="quiet-button" type="button" onClick={() => setAsking(true)}>{say(t("इस डिवाइस से प्रगति मिटाओ", "Erase progress on this device"))}</button>)}
+        ) : <button className="quiet-button" type="button" onClick={() => setAsking(true)}>{say(t("इस डिवाइस से प्रगति मिटाएँ", "Erase progress on this device"))}</button>)}
       </main>
     </>
   );

@@ -96,7 +96,9 @@ export function Ask() {
         <h1 className="own-question"><MathText>{say(asked(problem))}</MathText></h1>
         {left.length > 0 ? (
           <>
-            <p>{say(t(`यह सवाल “${IDEAS[goal].title.hi}” का है। इस तक पहुँचने के ${left.length} कदम बचे हैं। सबसे आसान से शुरू करो।`, `This question is about “${IDEAS[goal].title.en}”. It is ${left.length} step${left.length === 1 ? "" : "s"} away. Start with the simplest.`))}</p>
+            <p>{say(left.length === 1
+              ? t(`यह सवाल “${IDEAS[goal].title.hi}” का है। इस तक पहुँचने में 1 कदम बचा है।`, `This question is about “${IDEAS[goal].title.en}”. It is 1 step away.`)
+              : t(`यह सवाल “${IDEAS[goal].title.hi}” का है। इस तक पहुँचने में ${left.length} कदम बचे हैं। सबसे आसान से शुरू करो।`, `This question is about “${IDEAS[goal].title.en}”. It is ${left.length} steps away. Start with the simplest.`))}</p>
             <ol className="route">
               {route.map((id) => (
                 <li className={isLearned(progress, id) ? "route-done" : id === left[0] ? "route-next" : undefined} key={id}>

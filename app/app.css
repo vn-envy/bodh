@@ -101,6 +101,8 @@ h1:focus, h2:focus, p:focus { outline: none; }
 
 /* lesson: one thing at a time, no scrolling on a phone */
 .lesson { display: flex; flex-direction: column; max-width: 860px; min-height: 100svh; margin: 0 auto; padding: 8px 16px max(16px, env(safe-area-inset-bottom)); }
+/* the header above it takes 68px */
+.top + .lesson { min-height: calc(100svh - 68px); }
 .lesson-top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 10px; }
 .lesson-top h1 { font-size: 1.2rem; }
 .lesson-top h1 span { color: var(--soft); }
@@ -177,6 +179,33 @@ thead th { font-weight: 700; }
   .hero-picture .flat-stage { height: 170px; width: 100%; }
   .level ol { grid-template-columns: repeat(2, 1fr); }
   .idea small { display: none; }
+}
+/* A short phone: everything a little tighter, and Check beside the answer, so nothing needs scrolling. */
+@media (max-width: 500px) and (max-height: 720px) {
+  .lesson { padding-bottom: 8px; }
+  .lesson-top { row-gap: 0; }
+  .dots { padding-top: 8px; }
+  .dot { width: 14px; height: 14px; }
+  .moment { gap: 8px; padding-top: 8px; }
+  .says { min-height: 0; }
+  .says h2 { font-size: 1.22rem; line-height: 1.32; }
+  .stage { flex-basis: 170px; min-height: 170px; }
+  .moment:has(.pad) .stage { flex-basis: 90px; min-height: 90px; }
+  .stage-gap { flex-basis: 12px; }
+  .does { gap: 8px; }
+  .verdict { padding: 6px 12px; }
+  .verdict img { width: 40px; height: 40px; }
+  .pad { grid-template-columns: 1fr 1fr; align-items: center; gap: 8px; }
+  .pad-answer { justify-content: center; }
+  .keys { grid-area: 2 / 1 / auto / -1; }
+  .pad .main-button { grid-area: 1 / 2; }
+  .pad:has(.pad-answer > .box + .pad-fraction) { grid-template-columns: 3fr 2fr; }
+  .box { height: 46px; font-size: 1.5rem; }
+  .choices button { min-width: 84px; min-height: 54px; padding: 6px 16px; }
+}
+@media (max-width: 500px) and (max-height: 600px) {
+  .stage { flex-basis: 120px; min-height: 120px; }
+  .main-button, .quiet-button { min-height: 48px; padding-block: 6px; }
 }
 @media (max-width: 400px) { .top nav { gap: 12px; font-size: 1rem; } .does-pair .main-button, .does-pair .quiet-button { padding-inline: 18px; } }
 @media (prefers-reduced-motion: no-preference) {

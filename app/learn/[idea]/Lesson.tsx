@@ -5,6 +5,7 @@ import { useState } from "react";
 import { readQuestion } from "../../../lib/ask";
 import { IDEAS } from "../../../lib/ideas";
 import { IDEA_IDS, stepOf, type IdeaId } from "../../../lib/path";
+import { practice } from "../../../lib/practice";
 import { ideaFor } from "../../../lib/problem";
 import { RIGHT_TO_LEARN, answered, isDue, isLearned, nextIdea, of } from "../../../lib/progress";
 import { t } from "../../../lib/text";
@@ -26,16 +27,17 @@ function BuildPart({ id, onDone }: { id: IdeaId; onDone: () => void }) {
   const { build } = IDEAS[id];
   const [state, setState] = useState<unknown>(build.start);
   const view = build.view(state);
-  const unhurried = useUnhurried(state);
-  const act = (action: string) => setState((before: unknown) => build.act(before, action));
+  // Within one step a child may tap several blocks quickly; a new sentence is a new step.
+  const unhurried = useUnhurried(view.say.en);
+  const act = (action: string) => unhurried(() => setState((before: unknown) => build.act(before, action)));
   return (
     <section className="moment">
       <Says text={view.say} />
-      <Stage scene={view.scene} onTap={view.done ? undefined : act} />
+      <Stage scene={view.scene} onTap={view.done ? undefined : (action) => act(action)()} />
       <div className="does">
         {view.done
           ? <button className="main-button" type="button" onClick={unhurried(onDone)}>{say(t("ऐसा क्यों?", "Why does it work?"))}</button>
-          : view.actions?.map((action) => <button className="main-button" type="button" onClick={unhurried(() => act(action.act))} key={action.act}><MathText>{say(action.label)}</MathText></button>)}
+          : view.actions?.map((action) => <button className="main-button" type="button" onClick={act(action.act)} key={action.act}><MathText>{say(action.label)}</MathText></button>)}
       </div>
     </section>
   );
@@ -67,14 +69,14 @@ function PractisePart({ id, onDone, onRebuild }: { id: IdeaId; onDone: () => voi
   // A child who left half way carries on from the dots they had; practising again starts afresh.
   const [here, setHere] = useState(() => (isLearned(progress, id) ? 0 : of(progress, id).right));
   const [misses, setMisses] = useState(0);
-  const [question, setQuestion] = useState(() => IDEAS[id].question(seed));
+  const [question, setQuestion] = useState(() => practice(id, seed));
   const base = stepOf(id).buildsOn.at(-1);
   const stuck = misses >= 2;
 
   const next = () => {
     if (here >= RIGHT_TO_LEARN) return onDone();
     setSeed(seed + 1);
-    setQuestion(IDEAS[id].question(seed + 1));
+    setQuestion(practice(id, seed + 1));
   };
 
   return (

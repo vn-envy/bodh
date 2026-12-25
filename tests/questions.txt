@@ -2497,3 +2497,1666 @@ sub 1/2 1/4 | 1/2 kg - 1/4 kg
 - | 2 rotis + 3 friends + 1/2
 - | 6 children times 1/2 kg
 mul 6 1/2 | 1/2 kg x 6 children
+
+# Hindi and Hinglish, third list
+add 2/5 1/5 | 2/5 और 1/5 का योग ज्ञात करें
+add 3/8 1/4 | 3/8 तथा 1/4 का योगफल निकालिए
+add 5/6 1/3 | 5/6 में 1/3 जोड़ने पर कितना होगा
+add 1/2 3/5 | आधा और तीन बटा पाँच मिलाकर कितना हुआ
+add 3/2 3/4 | डेढ़ किलो चावल और पौन किलो चावल कुल कितने किलो
+add 1/4 1/2 | पाव लीटर दूध में आधा लीटर दूध मिलाओ
+add 1/2 1/2 | आधे में एक और आधा जोड़ो
+add 1/2 1/2 | आधी रोटी में एक और आधी रोटी जोड़ो
+add 1/2 1/4 | 1/2 में एक और चौथाई जोड़ो
+add 1/4 1/4 | 1/4 में एक और चौथाई जोड़ दो
+add 1/2 1/4 | आधे में एक और पाव मिलाओ
+add 1/4 2/4 | 1/4 में दो और चौथाई जोड़ो
+add 3/4 1/2 | 3/4 + एक और आधा
+add 1/3 1/3 | एक तिहाई में एक और तिहाई जोड़ो
+add 1/2 1/4 | 1/2 में 1/4 और जोड़ो
+add 1/2 1/4 | 1/2 में और 1/4 जोड़ो
+add 1/2 1/2 | aadhe me ek aur aadha jodo
+add 1/2 1/4 | 1/2 me ek aur chauthai jod do
+add 3/4 1/4 | paun me ek aur paav milao
+add 1/2 1/4 | एक बता दो + एक चौथाई
+add 1/2 1/3 | एक बता दो + 1/3
+add 3/2 1/4 | तीन बता दो + एक चौथाई
+add 1/2 3/4 | एक बता दो में पौन जोड़ो
+add 1/2 1/2 | एक बता दो और आधा जोड़ो
+add 1/2 1/3 | 1 bata do + 1/3
+add 3/2 1/4 | 3 bata do + 1/4
+add 1/2 1/4 | 1 bata do aur 1/4 jodo
+sub 3/4 1/2 | 3/4 में से एक बता दो घटाओ
+sub 3/2 1/2 | डेढ़ में से एक बता दो घटाओ
+sub 5/2 3/2 | ढाई में से तीन बता दो घटाओ
+mul 1/2 1/3 | एक बता दो का एक तिहाई
+mul 1/2 1/4 | एक बता दो का 1/4
+of 1/2 12 | 12 का एक बता दो
+div 1/2 1/4 | एक बता दो ÷ 1/4
+mul 1/2 1/4 | एक बता दो × एक चौथाई
+cmp 1/2 1/3 | एक बता दो और एक तिहाई में कौन बड़ा है
+cmp 3/2 3/4 | तीन बता दो बड़ा है या पौन
+sub 3/4 1/2 | 1/2 में जोड़ कर 3/4
+sub 3/4 1/2 | 1/2 जोड़ कर 3/4 होगा
+sub 3/4 1/2 | 1/2 जोड़ कर 3/4 कितना
+add 3/4 1/2 | 3/4 घटा कर 1/2 बचा
+add 3/4 1/2 | 3/4 घटा कर 1/2 कितना
+add 3/4 1/2 | 3/4 ghata kar 1/2
+sub 3/4 1/2 | 1/2 jod kar 3/4
+sub 3/4 1/2 | 1/2 jodo to 3/4
+sub 3/4 1/2 | 1/2 jod do to 3/4
+sub 3/4 1/2 | 1/2 add karo to 3/4
+sub 3/4 1/2 | 1/2 jodo to 3/4 hoga
+sub 3/4 1/2 | 1/2 me jodo to 3/4 aata hai
+sub 3/4 1/2 | कितना जोड़ें 1/2 में 3/4 के बराबर
+sub 3/4 1/2 | क्या जोड़ें 1/2 में कि 3/4 मिले
+sub 3/4 1/2 | कौन सी संख्या 1/2 में जोड़ें 3/4 मिलेगा
+sub 1 1/4 | पूरा होने में 1/4 कम है कितना है
+sub 3/4 1/2 | योग 3/4, भिन्न 1/2
+sub 3/4 1/2 | दो भिन्नों का योग 3/4 और भिन्न 1/2
+div 3/4 1/2 | गुणनफल 3/4 और संख्या 1/2
+div 3/4 1/2 | दो भिन्नों का गुणनफल 3/4, भिन्न 1/2
+div 3/4 1/2 | गुणनफल 3/4, संख्या 1/2
+sub 3/4 1/2 | जोड़ 3/4 संख्या 1/2 है
+of 1/4 12 | कुल 12 लड्डू, 1/4 कितने
+of 1/4 20 | कुल 20 कंचे, 1/4 कितने होंगे
+of 3/4 12 | कुल 12 लड्डू, 3/4 कितने हुए
+of 1/2 10 | कुल 10 रुपये, आधे कितने
+of 1/3 9 | कुल 9 सेब, एक तिहाई कितने
+of 1/4 20 | kul 20 aam, 1/4 kitne
+of 3/4 16 | total 16 laddoo, 3/4 kitne honge
+of 1/4 12 | कुल 12 लड्डू और 1/4 कितने
+of 1/4 12 | 12 लड्डू, 1/4 कितने होंगे
+of 1/4 12 | 12 लड्डू हैं, 1/4 कितने
+of 1/4 20 | कुल 20, उसका 1/4
+of 1/4 20 | 20 कुल, 1/4 कितना
+add 1/2 1/4 | कुल कितना 1/2 किलो, 1/4 किलो
+add 1/2 1/4 | कुल 1/2 किलो और 1/4 किलो कितना
+div 6 1/2 | 1/2 भाग 6 पूरा कितना
+div 6 1/2 | 1/2 भाग 6 रोटी पूरी कितनी
+div 5 1/4 | 1/4 भाग 5 सेब पूरे कितने सेब
+div 6 1/2 | 1/2 भाग 6 है, पूरा कितना
+div 6 1/2 | आधा भाग 6 पूरा कितना होगा
+div 9 3/4 | 3/4 भाग 9 पूरे कितने
+div 5 1/3 | एक तिहाई भाग 5 पूरा कितना है
+div 6 1/2 | 1/2 bhag 6 whole kitna
+div 6 1/2 | आधा हिस्सा 6 पूरा कितना
+div 6 1/2 | 6 आधा भाग है पूरा कितना
+sub 1 3/4 | 3/4 से पूरा कितना कम है
+sub 1 3/4 | पूरा 3/4 से कितना ज़्यादा है
+sub 1 1/4 | पूरे में से 1/4 घटाओ
+name 3/4 | पूरे का 3/4 भाग
+add 3 1/2 | 3 पूरे और 1/2
+name 7/2 | 3 पूरे और आधा
+sub 7/8 1/4 | 7/8 में से 1/4 घटाइए
+sub 5/6 1/3 | 1/3 को 5/6 में से घटाएँ
+sub 9/10 2/5 | 2/5 घटाइए 9/10 में से
+sub 5 3/4 | 5 में से पौन घटाओ
+sub 3 5/4 | तीन में से सवा घटाओ
+sub 3 9/4 | तीन में से सवा दो घटाओ
+sub 7/2 3/2 | साढ़े तीन लीटर में से डेढ़ लीटर कम करो
+sub 7/8 1/8 | 7/8 से 1/8 कम कीजिए
+sub 3/4 1/8 | 1/8 कम करें 3/4 में से
+sub 4/5 3/10 | 4/5 और 3/10 का अंतर निकालिए
+sub 4/5 3/10 | 3/10 और 4/5 के बीच का अंतर कितना है
+sub 1/2 1/3 | 1/2 और 1/3 में क्या अंतर है
+sub 4/5 1/2 | 4/5 में से 1/2 हटाओ
+sub 4/5 1/2 | 4/5 में से 1/2 काट दो
+sub 2 1/2 | 2 में से एक और आधा घटाओ
+sub 3/2 1/4 | डेढ़ में से एक और चौथाई घटाओ
+sub 3 1/4 | 3 रोटी में से एक और चौथाई रोटी घटाओ
+of 3/4 12 | 12 लड्डू में से 1/4 घटाओ कितने लड्डू बचेंगे
+of 3/4 12 | 12 लड्डू में से 1/4 लड्डू घटाए कितने बचे
+of 3/4 20 | 20 रुपये में से 1/4 घटाओ कितने रुपये बचेंगे
+of 1/2 10 | 10 सेब में से आधे घटाओ, कितने बचे
+of 2/3 15 | 15 सेबों में से एक तिहाई घटा दो कितने सेब बचेंगे
+of 1/2 12 | 12 rotiyan me se aadhi ghatao
+of 1/2 12 | 12 roti me se aadhi ghata do kitni bachegi
+of 3/4 20 | 20 रुपये से 1/4 कम करो
+of 3/4 12 | 12 बच्चों में से 1/4 घटाओ
+div 4/5 2/5 | 4/5 को 2/5 से विभाजित कीजिए
+div 4/5 2/5 | 2/5 से 4/5 को विभाजित करो
+div 4/5 2/5 | 4/5 में 2/5 का भाग दें
+div 4/5 2/5 | 2/5 का भाग 4/5 में दें
+div 8 2/3 | 8 में 2/3 से भाग दें
+div 8 2/3 | 8 को दो तिहाई से भाग दीजिए
+div 2/3 8 | दो तिहाई को 8 से भाग दीजिए
+div 2/3 8 | 8 से दो तिहाई में भाग दो
+div 5 1/2 | पाँच में आधा कितनी बार आता है
+div 5 5/2 | पाँच में ढाई कितनी बार आएगा
+div 3/2 1/4 | डेढ़ में कितने पाव होते हैं
+div 1/2 1/4 | आधा किलो में कितने पाव होते हैं
+div 9/2 3/4 | साढ़े चार मीटर में पौन मीटर कितनी बार आता है
+div 3 1/4 | 3 केक के 1/4 भाग करो
+div 2 1/4 | 2 रोटी के 1/4 भाग करो
+div 2 1/4 | 2 रोटी के चौथाई भाग कर दो
+div 5 1/2 | 5 सेब के आधे भाग करो
+div 6 1/2 | 6 का 1/2 भाग कीजिए
+div 3 1/2 | 3 केक के 1/2 करो
+div 4 1/2 | 4 रोटियों के आधे करो
+div 2 1/4 | 2 roti ke 1/4 bhag karo
+div 6 1/3 | 6 cake ke 1/3 bhag karo kitne honge
+div 3 1/4 | 3 केक के 1/4 टुकड़े
+div 3 1/4 | 3 केक के 1/4 टुकड़े निकालो
+div 2 1/4 | 2 मीटर रिबन के 1/4 मीटर टुकड़े
+div 2 1/4 | 2 मीटर रिबन के 1/4 मीटर टुकड़े निकालो
+div 2 1/4 | 2 मीटर रिबन के 1/4 मीटर के टुकड़े करो
+div 2 1/4 | 2 मीटर कपड़े के 1/4 मीटर टुकड़े बताओ
+div 5/4 2 | सवा रोटी के 2 हिस्से
+div 5/4 3 | सवा किलो के 3 भाग
+div 5/4 3 | सवा किलो के 3 भाग कितने होंगे
+div 5/4 2 | सवा किलो के 2 हिस्से करो
+div 3/4 2 | पौने किलो के 2 भाग
+div 5/4 2 | सवा लीटर दूध के 2 भाग कितना होगा
+div 5/4 2 | sawa kilo ke 2 bhag
+div 5/4 3 | sawa roti ke 3 hisse kitne
+mul 5/4 3 | सवा किलो 3 बार
+mul 5/4 2 | सवा का 2 गुना
+mul 5/4 3 | सवा किलो का 3 गुना
+div 1/2 6 | 6 घंटे का 1/2 घंटा कौन सी भिन्न है
+div 1/2 2 | 2 किलो का 1/2 किलो कौन सी भिन्न है
+div 1/4 2 | 2 लीटर का 1/4 लीटर कौन सी भिन्न है
+div 1/2 5 | 5 रुपये का 1/2 रुपये कौन सी भिन्न है
+div 1/2 2 | 1/2 किलो 2 किलो की कौन सी भिन्न है
+div 1/2 2 | 1/2 किलो, 2 किलो का कौन सा भाग है
+div 1/2 2 | 2 किलो का 1/2 किलो कितना भाग है
+div 1/2 2 | 2 किलो में 1/2 किलो कौन सी भिन्न है
+div 1/2 2 | 2 kilo ka 1/2 kilo kaun si bhinn hai
+div 1/2 3 | 3 मीटर का 1/2 मीटर क्या है
+div 1/4 2 | 2 मीटर का 1/4 मीटर कितना है
+- | 2 मीटर का 1/4 मीटर
+div 3 4 | 3 रोटियाँ 4 बच्चों के बीच बाँटो
+div 3 4 | 3 रोटियाँ 4 बच्चों के बीच बराबर बाँटी गईं
+div 3 4 | 3 रोटी 4 बच्चों में बाँटी तो हर बच्चे को कितनी मिली
+div 3 4 | 4 दोस्तों में 3 पिज़्ज़ा बाँटे, प्रत्येक को कितना मिलेगा
+div 3/4 3 | 3 बच्चों को 3/4 केक बराबर बाँटा, प्रत्येक को कितना
+mul 1/2 3 | 3 बच्चों को 1/2-1/2 रोटी बाँटी, कुल कितनी
+mul 1/2 3 | 3 बच्चों को आधी आधी रोटी बाँटी कितनी बाँटी
+mul 1/2 3 | प्रत्येक बच्चे को 1/2 रोटी, 3 बच्चों को कितनी
+mul 1/2 3 | 3 बच्चों को प्रत्येक 1/2 रोटी
+mul 1/2 3 | हरेक को 1/2 रोटी मिलेगी 3 बच्चों को कितनी मिलेगी
+mul 1/4 6 | 6 बच्चों को 1/4 लीटर दूध प्रत्येक को मिलेगा कुल कितना
+mul 1/2 4 | 4 bachchon ko 1/2 roti milegi har ek ko total kitni
+mul 1/2 4 | 4 दोस्तों की 1/2 रोटी
+mul 1/2 6 | 6 बच्चों की 1/2 रोटी कितनी
+add 1/2 1/3 | प्रश्न 1:- 1/2 + 1/3
+ren 6/8 | प्रश्न 2:- 6/8 को सरल करो
+name 3/4 | प्रश्न 5:- 3/4 कितना है
+name 9/4 | प्रश्न 3:- 9/4 क्या है
+name 9/4 | सवाल 3:- 9/4
+name 3/4 | 2:- 3/4 कितना होता है
+name 1/2 | प्र. 4:- 1/2 क्या है
+add 1/2 1/3 | उत्तर:- 1/2 + 1/3
+add 1/2 1/3 | हल करो:- 1/2 + 1/3
+sub 3/4 1/2 | घटाओ:- 3/4 में से 1/2
+name 7/4 | sawal 5 :- 7/4 kya hai
+name 7/4 | q 5 :- 7/4 kya hai
+name 7/4 | 5 :- 7/4
+add 1/2 1/3 | प्रश्न संख्या 2 1/2 + 1/3
+add 1/2 1/4 | प्रश्न संख्या 3 1/2 + 1/4
+mul 3/4 1/2 | प्रश्न संख्या 5 3/4 का 1/2
+sub 3/4 1/2 | प्रश्न संख्या 4 3/4 - 1/2
+div 3/4 1/2 | प्रश्न संख्या 6 3/4 ÷ 1/2
+name 3/4 | प्रश्न संख्या 1 - 3/4
+add 1/2 1/3 | सवाल संख्या 2 1/2 + 1/3
+add 1/2 1/3 | sawal number 2 1/2 + 1/3
+ren 6/8 | प्रश्न संख्या 7 6/8 को सरल करो
+add 1/2 1/3 | प्रश्न 2 1/2 + 1/3
+add 1/2 1/3 | प्रश्न - 2 1/2 + 1/3
+add 1/2 1/3 | प्रश्न (2) 1/2 + 1/3
+add 1/2 1/3 | सवाल दो: 1/2 + 1/3
+of 3/4 20 | (20) रुपये का 3/4
+of 3/4 12 | (12) लड्डू का 3/4 कितना है
+of 1/2 10 | (10) किलो का आधा
+of 1/4 8 | (8) रोटियों का 1/4 भाग
+of 1/4 8 | (8) सेब का चौथाई
+of 3/4 20 | (20) rupee ka 3/4
+of 3/4 20 | 20) रुपये का 3/4
+of 1/2 6 | (6) घंटे का आधा
+of 1/2 6 | (6) तथा 1/2 का गुणा
+sub 5 1/2 | (5) रुपये में से 1/2 रुपये घटाओ
+div 3 4 | (3) रोटी 4 बच्चों में बाँटो
+add 1/2 1/3 | (घ) 1/2 + 1/3
+sub 3/4 1/3 | (iii) 3/4 - 1/3
+ren 9/12 | (ङ) 9/12 को सरल करें
+add 1/2 1/3 | (च) 1/2 + 1/3
+add 3/7 2/7 | १. ३/७ + २/७
+sub 3/7 2/7 | २) ३/७ - २/७
+div 3/7 2/7 | (३) ३/७ ÷ २/७
+mul 5/2 4 | (४) २ १/२ × ४
+add 1/2 1/3 | सवाल नंबर 3: 1/2 + 1/3
+add 1/2 1/3 | प्र. सं. 3 1/2 + 1/3
+name 41/2 | बीस एक बटा दो
+name 61/3 | बीस एक तिहाई
+name 83/4 | बीस तीन चौथाई
+name 83/4 | bees teen chauthai
+sub 41/2 1/2 | बीस एक बटा दो में से आधा घटाओ
+add 41/2 1/2 | bees ek bata do + aadha
+div 20 5 | बीस पाँच बच्चों में बाँटो
+div 20 5 | बीस रोटी पाँच बच्चों में बाँटो
+of 1/2 20 | बीस का एक बटा दो
+of 3/4 20 | बीस में से तीन चौथाई
+add 20 3/4 | बीस और तीन चौथाई
+sub 5 1/2 | पाँच-आधा
+sub 3 1/2 | तीन-आधा कितना
+sub 3 1/2 | तीन - आधा
+sub 1 1/4 | एक-चौथाई कम एक
+name 3/4 | तीन-चौथाई
+sub 3 1/2 | teen-aadha
+sub 3/4 1/2 | तीन चौथाई-आधा
+sub 3/2 1/2 | डेढ़-आधा
+cmp 2/7 3/7 | 2/7 और 3/7 में कौन सी भिन्न बड़ी है
+less 2/7 3/7 | 2/7 और 3/7 में कौन सी भिन्न छोटी है
+less 2/7 3/7 | 2/7 और 3/7 में कम कौन सा है
+less 2/7 3/7 | छोटी भिन्न बताओ 2/7 या 3/7
+cmp 2/7 3/7 | बड़ी भिन्न बताओ 2/7 या 3/7
+cmp 3/2 5/4 | डेढ़ ज़्यादा है या सवा
+less 3/4 5/4 | पौन कम है या सवा
+cmp 7/4 3/2 | पौने दो बड़ा है या डेढ़
+less 1/3 1/4 | तिहाई और चौथाई में छोटा कौन सा है
+- | कौन सी भिन्न 1/2, 1/3 से बड़ी है
+- | 1/2, 1/3 से बड़ी भिन्न
+- | 1/2, 1/3 से बड़ी भिन्न कौन सी
+- | 1/2, 1/3 से छोटी भिन्न बताओ
+- | कौन सी संख्या 1/2, 1/4 से कम है
+- | 1/2 1/3 से बड़ी संख्या बताओ
+cmp 1/2 1/3 | 1/2 की तुलना 1/3 से करो
+cmp 1/2 1/3 | 1/2 तथा 1/3 की तुलना कीजिए
+cmp 1/2 1/3 | 1/2 1/3 से ज़्यादा है या कम
+cmp 1/2 1/3 | 1/2 1/3 से बड़ा है या छोटा
+sub 1/2 1/3 | 1/2 और 1/3 में कौन कितना बड़ा है
+sub 1/2 1/3 | 1/2 और 1/3 में कौन बड़ा है और कितना
+sub 1/2 1/3 | 1/2 1/3 से कितना बड़ा है
+sub 1/2 1/3 | 1/3 से 1/2 कितना ज़्यादा है
+- | 1/2 से 1/4 ज़्यादा
+- | 3/4 से 1/2 कम
+- | 3/4 से 1/2 कम कितना हुआ
+- | 1/4 और 1/2 में 3/4 बड़ा
+div 3/4 1/4 | 3/4 1/4 से कितने गुना बड़ा है
+div 3/4 1/4 | 1/4 का कितना गुना 3/4 है
+cmp 3/6 1/2 | क्या 3/6 और 1/2 बराबर हैं
+cmp 3/6 1/2 | 3/6 और 1/2 समान हैं क्या
+cmp 3/6 1/2 | 3/6 1/2 के बराबर है क्या
+add 2/5 1/5 | 2/5 aur 1/5 ka yog kitna hoga
+add 3/8 1/4 | 3/8 me 1/4 jodne par kitna hoga
+add 3/2 3/4 | dedh kilo aur paun kilo milakar kitna
+add 5/2 1/2 | dhai me aadha jod do
+add 1/4 1/2 | paav aur aadha jodo
+add 1/2 1/3 | ek bata do + ek tihai
+add 3/4 1/2 | teen bata char me ek bata do jodo
+sub 7/8 1/4 | 7/8 me se 1/4 ghata do
+sub 5/6 1/3 | 1/3 ko 5/6 me se ghatao
+sub 5 3/4 | paanch me se paun ghatao
+sub 7/2 3/2 | saadhe teen me se dedh ghata do
+sub 7/8 1/8 | 7/8 se 1/8 kam kar do
+sub 4/5 3/10 | 4/5 aur 3/10 me kitna fark hai
+sub 4/5 3/10 | 3/10 aur 4/5 me kya antar hai
+sub 1/2 1/3 | 1/2 aur 1/3 ke beech ka antar
+sub 5/2 3/2 | dhai aur dedh ka antar
+sub 5/2 3/2 | dedh ko dhai me se ghatao
+mul 2/5 3 | 2/5 ko teen se guna karo
+mul 5/2 2 | dhai ka do guna kitna hoga
+mul 3/2 4 | dedh guna 4
+mul 3/2 4 | 4 ka dedh guna
+mul 3/4 1/2 | paun ka aadha kitna hota hai
+mul 1/2 1/4 | aadhe ka chauthai
+of 2/5 20 | 20 ka 2/5 hissa kitna hai
+of 3/5 15 | 15 aam ka teen bata paanch
+of 1/4 20 | 20 rupee ka chauthai hissa
+of 1/8 16 | 16 ka 1/8 bhag kitna hota hai
+of 3/4 8 | 8 roti ka 3/4 hissa
+div 4/5 2/5 | 4/5 ko 2/5 se bhag do
+div 4/5 2/5 | 2/5 se 4/5 ko bhag do
+div 4/5 2/5 | 2/5 ka bhag 4/5 me do
+div 4/5 2/5 | 4/5 me 2/5 ka bhaag kitna hoga
+div 5 1/2 | 5 me aadha kitni baar aata hai
+div 3 1/4 | teen me paav kitni bar aayega
+div 3/2 1/4 | dedh me kitne chauthai hai
+div 3 2 | 3 roti 2 dosto me baanto
+div 1/2 4 | aadhi roti 4 logo me baanto
+div 1/2 2 | aadhi roti do logo me baant do
+div 3/4 3 | 3/4 cake 3 bachho me barabar baanto
+div 3 4 | 3 roti 4 bachhe barabar baante
+div 3 4 | 3 roti 4 bachchon ke beech baanto
+div 6 1/2 | 6 me kitne aadhe hote hai
+div 6 1/2 | 6 ko aadhe se bhag do
+div 1/2 6 | aadhe ko 6 se bhag do
+div 1/2 6 | aadhe me 6 ka bhag do
+div 3 1/4 | 3 cake ke 1/4 bhag karo
+div 6 1/2 | 6 ka 1/2 bhag karo
+cmp 1/2 3/5 | aadha bada hai ya teen bata paanch
+less 1/2 3/5 | aadha aur 3/5 me kaun chhota hai
+less 1/2 3/5 | 1/2 aur 3/5 me kam kaun sa hai
+cmp 3/4 5/4 | paun bada ya sawa
+- | 1/2 or 1/3 kitna
+- | 1/2 aur 1/3
+ren 10/15 | 10/15 ko saral karo
+ren 10/15 | 10/15 ka saral roop
+ren 4/6 | 4/6 ko sabse saral form me likho
+ren 2/3 12 | 2/3 = ?/12 batao
+ren 2/3 12 | 2/3 ke barabar ?/12
+name 11/4 | paune teen
+name 17/4 | sawa char kitna hota hai
+name 9/2 | saadhe char
+name 7/3 | 7/3 ko mishra bhinn me likho
+name 7/3 | 7/3 ko mixed number me badlo
+- | 1/2 jodo to
+sub 3/4 1/2 | kitna jodo 1/2 me to 3/4
+sub 3/4 1/2 | 1/2 me kitna jodo to 3/4 hoga
+add 3/4 1/2 | 3/4 ghatao to 1/2 bachega
+div 3/4 1/2 | 1/2 guna karo to 3/4
+sub 3/4 1/4 | 1/4 milao to 3/4
+sub 1 1/2 | aadha jodo to 1
+sub 1 3/4 | paun add karo to ek
+sub 5/2 1/2 | aadha milao to dhai
+div 3 2 | 3 roti 2 dosto me baanto to kitna milega
+add 1/2 1/4 | 1/2 me 1/4 jodo to kitna hoga
+add 2 1/2 | do aur 1/2 jodo
+sub 2 1/2 | do me se 1/2 ghatao
+mul 2 3/4 | 3/4 guna do
+div 3/4 2 | 3/4 ko do logo me baanto
+div 3/4 2 | 3/4 bhag do logo me
+- | aadhe ko bhag do tihai se
+div 1/2 2/3 | aadhe ko do tihai se bhag do
+add 3 1/2 | 3 me 1/2 jod do
+add 1/2 2/3 | aadha jod do bata teen
+add 1/2 2/3 | aadhe me do bata teen jod do
+of 1/2 12 | 12 ka aadha kar do
+of 2/3 12 | 12 ka do tihai kar do
+- | 12 aadhe do logo me
+- | 12 aadha
+- | 5 बच्चों को 1/2 दो
+- | 20 का 3/4 दो
+of 1/2 20 | 20 का आधा दो
+ren 12/18 | 12/18 को सरलतम रूप में व्यक्त कीजिए
+ren 12/18 | 12/18 का सरलतम रूप बताओ
+ren 12/18 | 12/18 को सरल करके लिखो
+ren 5/6 18 | 5/6 = __/18
+ren 5/6 18 | 5/6 = ?/18 में खाली जगह भरो
+ren 5/6 18 | 5/6 बराबर ?/18
+ren 5/6 18 | 5/6 के बराबर ?/18
+ren 5/6 18 | 5/6 और ?/18 बराबर हैं
+- | 5/6 के बराबर भिन्न
+- | 5/6 के समान दो भिन्न लिखो
+add 1/6 4/6 | सरल करो और जोड़ो: 1/6 और 4/6
+add 1/6 4/6 | 1/6 और 4/6 को जोड़ो और सरल करो
+mul 4/6 1/2 | 4/6 को सरल करके 1/2 से गुणा करो
+- | 6/8 और 4/6 को सरल करो
+- | सरल करो 6/8, 4/6
+name 13/5 | 13/5 को मिश्र भिन्न में लिखिए
+name 13/5 | 13/5 को मिश्रित संख्या में बदलिए
+- | 2 3/5 को विषम भिन्न में बदलो
+mul 1/3 1/2 | आधे की तिहाई
+mul 1/2 1/3 | एक तिहाई का आधा भाग
+mul 3/4 1/3 | पौन का एक तिहाई
+mul 3/4 1/3 | 1/3 और पौन का गुणनफल बताओ
+mul 5/2 3/5 | ढाई को 3/5 से गुणा कीजिए
+mul 5/2 3/5 | 2 1/2 और 3/5 का गुणनफल क्या होगा
+mul 3 2/7 | 3 गुणा 2/7 कितना होगा
+mul 3 2/7 | 2/7 का 3 गुना ज्ञात करो
+mul 3 2/7 | 2/7 में 3 का गुणा करो
+- | 2/7 से 3 गुना ज़्यादा
+- | 2/7 का 3 गुना और 1/7
+of 3/5 20 | 20 का 3/5 ज्ञात कीजिए
+of 3/5 20 | 20 बच्चों का 3/5 भाग
+of 3/5 20 | 20 रुपये का 3/5 भाग कितने रुपये
+of 3/5 20 | कुल 20 सेब का 3/5
+of 3/5 20 | 20 सेबों के 3/5 भाग में कितने सेब
+of 3/5 20 | 20 में से 3/5
+div 12 3/5 | 12 का कितना 3/5 है
+div 12 3/5 | किसका 3/5 भाग 12 है
+div 12 3/5 | 3/5 भाग 12 है
+div 12 3/5 | 3/5 भाग 12 रुपये है
+div 12 3/5 | 3/5 हिस्सा 12 है तो पूरा
+sub 1 2/5 | केक का 2/5 खाया कितना बचा
+sub 1 2/5 | 1 केक में से 2/5 केक खा लिया
+sub 1 2/5 | पूरे केक में से 2/5 घटाओ
+sub 1 2/5 | 1 - 2/5 कितना बचा
+sub 2 2/5 | 2 लीटर में से 2/5 लीटर निकाल दो कितना बचेगा
+div 2/5 3 | 2/5 को 3 बराबर भागों में बाँटो
+div 2/5 3 | 2/5 के 3 बराबर भाग कीजिए
+div 2/5 3 | 2/5 को 3 हिस्सों में बाँट दो
+div 2/5 3 | 2/5 लीटर दूध 3 गिलास में बराबर बाँटो
+div 2/5 3 | 2/5 केक 3 लोगों को बराबर बाँटा गया
+div 8 3 | 8 लड्डू 3 बच्चों में बराबर बाँटो
+div 8 3 | 3 बच्चों को 8 लड्डू बराबर बाँट दें
+- | 8 लड्डू 3 बच्चों में बाँटो कितने बचे
+mul 1/4 3 | 1/4 के 3 बराबर हिस्से मिलाकर
+mul 1/4 3 | 1/4 के 3 भाग
+name 3/4 | 4 में से 3 भाग
+name 3/4 | 4 बराबर भागों में से 3
+name 3/4 | 4 बराबर हिस्सों में 3 हिस्से
+sub 3/4 1/4 | 3 चौथाई में से 1 चौथाई घटाओ
+add 3/4 1/4 | 3 चौथाई और 1 चौथाई का योग
+add 2 3/4 | 2 में 3 चौथाई जोड़ो
+div 2 1/2 | 2 में आधा कितनी बार समाता है
+div 2 1/2 | 2 किलो में कितने आधा किलो हैं
+add 5/2 7/4 | 2 सही 1/2 में 1 सही 3/4 जोड़ो
+sub 5/2 7/4 | 2 सही 1/2 में से 1 सही 3/4 घटाओ
+add 5/2 7/4 | ढाई और पौने दो का योग
+sub 5/2 7/4 | ढाई में से पौने दो घटाओ
+sub 5/2 5/4 | ढाई लीटर में से सवा लीटर दूध घटाओ
+add 5/4 1/2 | सवा किलो और आधा किलो कुल
+add 13/4 1/2 | सवा तीन किलो और आधा किलो कुल कितना
+cmp 13/4 7/2 | सवा तीन और साढ़े तीन में कौन ज़्यादा है
+mul 7/2 2 | साढ़े तीन का दो गुना
+div 7/2 1/2 | साढ़े तीन को आधे से भाग दो
+div 7/2 1/2 | साढ़े तीन में कितने आधे हैं
+- | सवा सौ का आधा
+- | साढ़े पाँच सौ में से आधा
+- | 1/2 और 1/3 का योग और अंतर
+- | 1/2 और 1/3 का योग 1/4 से कितना ज़्यादा है
+- | 1/2 + 1/3 का 1/4
+- | 1/2 + 1/3 का गुणा
+- | 1/2 और 1/3 का योग घटाओ
+- | 1/2 × 1/3 जोड़ो
+- | 1/2 - 1/3 को जोड़ो
+- | 3/4 का आधा जोड़ो
+- | 3/4 में उसका आधा जोड़ो
+- | 3/4 और 1/2 का औसत
+- | 1/2 और 1/3 का लघुत्तम
+- | 3/4 में से 1/2 और 1/8 घटाओ
+- | 1/2 को 0.5 से जोड़ो
+- | 1/2 के हर में 3 जोड़ो
+- | 3/4 का अंश 2 से गुणा करो
+- | दो संख्याओं का आधा
+- | 3/4 में 1/2 नहीं जोड़ना
+- | 1/4 से 1/2 घटाओ
+- | 1/2 में से 3/4 घटाओ
+- | 1/2 रोटी और 1/4 कप दूध जोड़ो
+- | 1/2 घंटा + 1/4 किलो
+sub 12 3 | 12 लड्डू में से 1/4 भाग घटाओ
+sub 12 3 | 12 में से 1/4 भाग घटाओ
+sub 20 5 | 20 रुपये में से 1/4 हिस्सा घटा दो कितने बचेंगे
+sub 12 4 | 12 सेब में से एक तिहाई हिस्सा कम करो
+sub 10 5 | 10 रोटी में से आधा भाग घटाने पर कितना बचेगा
+sub 12 3 | 12 में से चौथाई भाग कम करो
+sub 12 3 | 1/4 भाग 12 में से घटाओ
+add 12 3 | 12 में 1/4 भाग जोड़ो
+add 20 5 | 20 में चौथाई हिस्सा जोड़ दो
+sub 12 3 | 12 laddoo me se 1/4 hissa ghatao
+sub 20 10 | 20 me se aadha bhag ghata do
+sub 12 3 | 12 का 1/4 घटाओ
+sub 12 3 | 12 लड्डू का 1/4 भाग घटाओ
+add 1/2 1/4 | 1/2 में 1/4 भाग जोड़ो
+sub 3/4 1/4 | 3/4 भाग से 1/4 भाग कम करो
+div 3 1/4 | 3 केक के 1/4 भाग कितने होंगे
+div 2 1/4 | 2 रोटी के 1/4 भाग कितने हैं
+div 5 1/2 | 5 सेब के आधे भाग कितने होंगे
+div 3 1/4 | 3 cake ke 1/4 bhag kitne honge
+div 3 1/4 | 3 केक के चौथाई हिस्से कितने होंगे
+div 3 1/4 | 3 केक में 1/4 भाग कितने होंगे
+of 1/4 12 | 12 लड्डू का 1/4 भाग कितना होगा
+div 1/4 3 | 1/4 केक के 3 भाग करो
+div 4 1/3 | 4 केक को 1/3 भाग में बाँटो
+div 4 1/3 | 4 केक के तिहाई भाग करो
+div 1/2 4 | एक बता दो ÷ 4
+div 1/2 4 | एक बता दो भाग 4
+div 1/2 3 | एक बता दो रोटी 3 बच्चों में बाँटो
+div 1/2 3 | एक बता दो को 3 से भाग दो
+div 3 1/2 | 3 को एक बता दो से भाग दो
+div 3 1/2 | 3 में एक बता दो का भाग दो
+div 3 1/2 | 3 में एक बता दो कितनी बार आता है
+div 1/2 4 | 1 bata do ko 4 se bhag do
+sub 1/2 1/4 | एक बता दो - 1/4
+sub 1/2 1/4 | एक बता दो में से 1/4 घटाओ
+cmp 1/2 3/4 | एक बता दो और 3/4 में कौन बड़ा है
+mul 1/2 2/3 | एक बता दो को 2/3 से गुणा करो
+add 1/2 1/4 | एक बता दो कप + 1/4 कप
+of 1/2 12 | 12 का एक बटा दो बता दो
+add 3 1/2 | 3 और 1/2 का योग बता दो
+add 3 1/2 | 3 + 1/2 बता दो
+add 3 1/2 | बता दो 3 + 1/2
+sub 3/2 1/2 | डेढ़ में से एक और आधा घटाओ
+add 1/2 1/2 | 1/2 + एक और आधा
+add 1/2 2/2 | 1/2 में दो और आधे जोड़ो
+add 1/4 3/4 | 1/4 में तीन और चौथाई जोड़ दो
+add 1/2 1/2 | 1/2 किलो में एक और आधा किलो मिलाओ
+add 1/2 1/2 | आधे में 1 और आधा जोड़ो
+mul 1/2 1/2 | आधे का एक और आधा
+add 1/2 1/2 | aadhi roti me ek aur aadhi roti jod do
+add 1/2 1/4 | 1/2 + ek aur chauthai
+add 1/2 1/2 | एक आधे में एक और आधा जोड़ो
+add 1/4 1/4 | पाव में एक और पाव जोड़ो
+sub 5/2 1/2 | ढाई रोटी में से एक और आधी रोटी घटा दो
+add 1/2 1/2 | आधी रोटी में आधी रोटी और जोड़ो
+add 1 1/2 | 1 और 1/2 का योग
+name 3/2 | एक और आधा
+div 5/2 2 | दो और आधी रोटी 2 बच्चों में बाँटो
+sub 3/4 1/2 | कौन सी संख्या 1/2 में जोड़ें 3/4
+sub 3/4 1/2 | कितना 1/2 में जोड़ें 3/4
+mul 3/4 1/2 | कौन सी संख्या 3/4 का 1/2 है
+div 3/4 1/2 | कौन सी संख्या का 1/2 3/4 है
+sub 3/4 1/2 | कौन सी संख्या 3/4 से 1/2 कम है
+add 3/4 1/2 | कौन सी संख्या 3/4 से 1/2 ज़्यादा है
+sub 3/4 1/2 | 3/4 से कौन सी संख्या 1/2 कम है
+- | 1/2 से बड़ी भिन्न 3/4 या 1/3
+- | कौन सी 1/2 और 1/3 से बड़ी है
+div 1/4 1 | 1 घंटे का 1/4 घंटा कौन सी भिन्न है
+div 1/2 4 | 4 मीटर का 1/2 मीटर कौन सी भिन्न है
+div 3/4 6 | 6 लीटर का 3/4 लीटर क्या होगा
+of 1/2 4 | 4 मीटर का 1/2 कौन सी संख्या है
+of 1/2 4 | 4 मीटर का 1/2 भाग कितने मीटर
+div 1/2 4 | 1/2 मीटर, 4 मीटर का कितना है
+mul 1/2 1/4 | 1/2 मीटर का 1/4
+name 7/4 | प्रश्न 4 :- 7/4 क्या है
+name 5/8 | सवाल 1 :– 5/8
+sub 4 7/4 | 4 - 7/4
+name 7/4 | 4 : 7/4
+ren 6/8 | 2:- 6/8 का सरलतम रूप
+of 3/4 20 | 3:- 20 का 3/4
+add 1/2 1/3 | जोड़ो :- 1/2, 1/3
+name 5/3 | 2) :- 5/3
+name 5/3 | प्रश्न संख्या 2 - 5/3 क्या है
+name 5/3 | प्रश्न संख्या 2:- 5/3
+ren 6/8 | प्रश्न संख्या 3 6/8 को सरल कीजिए
+of 1/2 12 | प्रश्न संख्या 4 12 का 1/2
+cmp 1/2 1/3 | प्रश्न संख्या 5 1/2 और 1/3 में कौन बड़ा है
+cmp 1/2 1/3 | सवाल संख्या 2 1/2 और 1/3 में बड़ा कौन
+sub 3/4 1/2 | question number 5 3/4 - 1/2
+add 1/2 1/3 | भिन्न 1. 1/2 + 1/3
+div 5/4 2 | सवा केक के 2 टुकड़े
+div 5/4 4 | सवा रोटी के 4 हिस्से कितने होंगे
+div 3/4 3 | पौने लीटर दूध के 3 हिस्से
+div 5/4 2 | सवा रोटी 2 बच्चों में बाँटो
+div 5/4 2 | सवा रोटी के 2 बराबर हिस्से
+add 5/4 1/2 | सवा किलो + 1/2 किलो
+add 5/4 2 | सवा किलो 2 किलो जोड़ो
+add 5/4 2 | सवा किलो में 2 किलो जोड़ो
+sub 2 5/4 | सवा किलो 2 किलो से कितना कम है
+sub 2 5/4 | 2 किलो सवा किलो से कितना ज़्यादा है
+less 5/4 2 | सवा किलो 2 किलो से कम है
+mul 5/4 2 | सवा किलो 2 से गुणा करो
+div 5/4 2 | सवा किलो 2 से भाग दो
+name 2/5 | पाँच में दो भाग
+name 3/8 | आठ में से तीन
+- | 2 बटा 1/2
+- | 1/2 बटा 3
+- | 1/2 में 1/4 और 1/8 जोड़ो
+sub 1 1/8 | पिज़्ज़ा का 1/8 कम करो
+sub 1/2 1/4 | आधा केक - चौथाई केक
+sub 1/2 1/4 | आधे केक में से चौथाई केक घटाओ
+sub 1/2 1/8 | आधे में उसका चौथाई घटाओ
+mul 1/2 1/4 | आधे केक का चौथाई
+div 3 4 | 3 रोटी 4 बच्‍चों में बाँटो
+cmp 1/2 1/3 | 1/2 और 1/3 में बड़ी भिन्‍न कौन सी है
+add 1/2 1/3 | 1/2 और 1/3 भिन्‍नों का योग
+add 1/2 1/2 | आधा + एक बता दो
+sub 5/2 1/2 | ढाई - एक बता दो
+sub 5/2 1/2 | ढाई में से घटाओ एक बता दो
+mul 3/4 1/2 | 3/4 का एक बता दो
+div 5 1/4 | 1/4 भाग 5 रुपये
+div 6 1/2 | आधा भाग 6 रोटी
+div 3 1/4 | एक चौथाई भाग 3 किलो
+div 3 1/4 | 1/4 भाग 3 किलो पूरा कितने किलो
+sub 2 1/2 | 2 लीटर दूध में से 1/4 भाग घटाओ
+sub 6 2 | 6 मीटर कपड़ा में से 1/3 भाग कम करो
+sub 8 4 | 8 केक में से आधा हिस्सा घटा दो
+add 8 2 | 8 में उसका 1/4 भाग जोड़ो
+sub 1 1/4 | 1 केक में से 1/4 भाग घटाओ
+sub 1 1/4 | पूरे केक में से 1/4 भाग घटाओ
+of 1/4 12 | 12 में से 1/4 भाग निकालो
+of 1/4 12 | 12 लड्डू में 1/4 भाग कितना है
+of 3/4 12 | 12 लड्डू में 3/4 भाग कितने लड्डू
+sub 12 3 | 12 में से 1/4 भाग घटाकर बताओ
+sub 12 3 | 12 - 12 का 1/4
+add 12 6 | 12 में इसका आधा जोड़ो
+sub 20 4 | 20 में से 1/5 भाग घटाओ
+sub 20 4 | 20 में से पाँचवाँ भाग घटाओ
+sub 16 2 | 16 कंचे में से आठवाँ हिस्सा घटाओ
+mul 12 1/4 | 12 में 1/4 भाग का गुणा करो
+div 12 1/4 | 12 में 1/4 भाग कितनी बार आता है
+sub 3/4 1/2 | 1/2 से 3/4 कितना बड़ा है
+sub 3/4 1/2 | 3/4 और 1/2 में कितने का अंतर है
+mul 3/4 2 | 3/4 का 2 गुना कितना होगा
+- | 3/4 का 2 गुना ज़्यादा
+div 3/4 1/8 | 1/8 के कितने टुकड़े 3/4 में हैं
+div 3/4 1/8 | 3/4 में 1/8 के कितने हिस्से हैं
+div 3/4 1/8 | 3/4 में 1/8 कितनी बार जाता है
+div 3/4 1/8 | 3/4 में कितनी बार 1/8 आता है
+div 1/8 3/4 | 1/8 में 3/4 कितनी बार आता है
+div 1/8 3/4 | 1/8 को 3/4 से भाग दीजिए
+div 1/8 3/4 | 3/4 से 1/8 को भाग दीजिए
+div 1/8 3/4 | 3/4 का भाग 1/8 में दीजिए
+div 1/8 3/4 | 1/8 में 3/4 से भाग दीजिए
+div 1/8 3/4 | 1/8 का 3/4 से भाग
+div 1/8 3/4 | 3/4 का 1/8 में भाग
+div 4 12 | 12 बच्चों में 4 केक बराबर बाँटो
+div 4 12 | 4 को 12 में बाँटो
+div 4 12 | 12 से 4 को भाग दो
+div 12 4 | 4 से 12 को भाग दो
+div 12 4 | 12 में 4 का भाग दो
+div 12 4 | 4 का भाग 12 में दो
+div 5 2/3 | दो तिहाई का भाग पाँच में दो
+div 5 2/3 | दो तिहाई से पाँच को भाग दो
+div 5 2/3 | पाँच को भाग दो दो तिहाई से
+div 2 1/3 | भाग दो दो को एक तिहाई से
+div 2 1/3 | दो को भाग दो एक तिहाई से
+div 2 3 | भाग दो दो में तीन से
+- | भाग दो तिहाई को दो से
+mul 2 2/3 | दो गुणा दो तिहाई
+sub 2 2/3 | दो घटा दो तिहाई
+sub 2 2/3 | दो में से दो तिहाई घटा दो
+sub 2 2/3 | दो तिहाई को दो में से घटा दो
+add 2 2/3 | दो जोड़ दो तिहाई
+add 2/3 2 | दो तिहाई में दो जोड़ दो
+add 2/3 2 | दो तिहाई जोड़ दो
+- | दो तिहाई घटा दो
+div 2/3 2 | दो तिहाई दो बच्चों में बाँट दो
+div 2/3 2 | दो बच्चों में दो तिहाई केक बाँट दो
+div 2 2/3 | दो में दो तिहाई कितनी बार आता है
+cmp 2/3 2 | दो तिहाई और दो में कौन बड़ा
+of 2/3 12 | बारह का दो तिहाई निकाल दो
+of 2/3 12 | 12 का निकाल दो दो तिहाई
+sub 4 5/2 | चार में से ढाई घटा दो
+sub 4 7/4 | 4 में से पौने दो घटा दो
+sub 7/4 1 | पौने दो में से एक घटा दो
+sub 7/4 3/4 | पौने दो में से पौन घटा दो
+sub 3/4 1/4 | 3/4 में से 1/4 कम कर दीजिए
+sub 3/4 1/4 | 1/4 कम कर दो 3/4 में से
+- | 3/4 को 1/4 कम करो
+- | 3/4 1/4 कम
+less 3/4 1/4 | 3/4 में से 1/4 कम है
+less 1/2 1/3 | सबसे कम कौन सा है 1/2 या 1/3
+cmp 1/2 1/3 | ज़्यादा कौन 1/2 या 1/3
+cmp 1/2 1/3 | 1/2 या 1/3, कौन सी भिन्न बड़ी है
+cmp 1/2 1/3 | 1/2 रोटी ज़्यादा है या 1/3 रोटी
+less 1/2 1/3 | क्या 1/3 भाग 1/2 भाग से छोटा है
+cmp 2/3 3/4 | 2/3 और 3/4 में किसका मान अधिक है
+cmp 2/3 3/4 | 2/3 और 3/4 में से अधिक मान कौन सा है
+less 2/3 3/4 | 2/3 और 3/4 में से कम मान कौन सा है
+sub 3/4 2/3 | 2/3 और 3/4 में कितना कम ज़्यादा है
+mul 3/2 2 | डेढ़ डेढ़ किलो 2 दोस्तों में बाँटो
+mul 3/2 2 | 2 दोस्तों को डेढ़-डेढ़ किलो मिठाई बाँटो
+mul 3/4 3 | पौन पौन लीटर दूध 3 बच्चों में बाँटो
+mul 5/2 4 | 4 बच्चों को ढाई-ढाई रोटी बाँटो
+mul 5/2 4 | 4 bachchon ko dhai dhai roti baanto
+mul 1/2 3 | 3 बच्चों को आधी-आधी रोटी बाँटो
+- | डेढ़ ढाई
+- | डेढ़ ढाई में आधा जोड़ो
+sub 5/2 3/2 | डेढ़ ढाई से कितना कम है
+sub 5/2 3/2 | ढाई डेढ़ से कितना ज़्यादा है
+cmp 5/2 3/2 | ढाई डेढ़ से बड़ा है क्या
+less 3/2 5/2 | क्या डेढ़ ढाई से कम है
+sub 7/2 5/4 | साढ़े तीन सवा से कितना ज़्यादा है
+less 5/4 7/4 | सवा किलो पौने दो किलो से कम है
+add 3/2 3/2 | डेढ़ में डेढ़ जोड़ो
+add 3/2 3/2 | डेढ़ + डेढ़
+sub 3/2 5/4 | डेढ़ सवा से कितना ज़्यादा है
+add 1/2 1/3 | 1/2 और 1/3 मिला कर कितना
+add 1/2 1/3 | 1/2 और 1/3 जोड़ कर बताओ
+sub 3/4 1/2 | 3/4 में से 1/2 घटा कर बताओ
+mul 1/2 3 | 1/2 को 3 से गुणा कर के बताओ
+sub 3/4 1/2 | 1/2 mila kar 3/4
+sub 3/4 1/2 | 1/2 में मिला कर 3/4
+add 3/4 1/2 | 3/4 घटा कर 1/2
+div 3/4 1/2 | 1/2 से गुणा कर 3/4
+sub 7/8 3/4 | 7/8 किलो 3/4 किलो से कितना भारी है
+sub 7/8 3/4 | 3/4 लीटर से 7/8 लीटर कितना ज़्यादा है
+sub 7/8 3/4 | 7/8 में से कितना कम करें कि 3/4 बचे
+sub 7/8 3/4 | 3/4 में कितना और जोड़ें कि 7/8 हो
+sub 7/8 3/4 | 3/4 में कितना जोड़ो 7/8 होगा
+div 7/8 1/4 | 7/8 मीटर में से 1/4 मीटर के कितने टुकड़े
+div 7/8 1/4 | 7/8 मीटर रिबन में 1/4 मीटर कितनी बार आता है
+div 5/6 1/3 | 5/6 को 1/3 से भाग कीजिए
+div 5/6 1/3 | 5/6 ÷ 1/3 का मान ज्ञात कीजिए
+div 5/6 1/3 | 5/6 एवं 1/3 का भागफल
+mul 5/6 1/3 | 5/6 व 1/3 का गुणनफल ज्ञात कीजिए
+add 5/6 1/3 | योग कीजिए: 5/6 + 1/3
+sub 5/6 1/3 | 5/6 - 1/3 का मान बताइए
+sub 5/6 1/3 | 5/6 तथा 1/3 का अंतर ज्ञात कीजिए
+sub 5/6 1/3 | 1/3 और 5/6 में कितना फर्क है
+of 2/9 27 | 27 का 2/9 ज्ञात कीजिए
+of 2/9 27 | 27 रुपये का 2/9 कितना होता है
+of 5/8 40 | 40 बच्चों का 5/8 कितने बच्चे
+of 5/8 40 | 40 में 5/8 भाग कितने हुए
+of 1/3 24 | 24 घंटे का एक तिहाई कितने घंटे
+of 1/3 24 | 24 घंटे का 1/3 भाग
+div 8 24 | 24 घंटे का 8 घंटे कौन सी भिन्न है
+div 8 24 | 8 घंटे 24 घंटे की कौन सी भिन्न है
+ren 15/25 | 15/25 को न्यूनतम रूप में लिखो
+ren 15/25 | 15/25 का सबसे सरल रूप
+ren 3/5 20 | 3/5 = ?/20
+ren 3/5 20 | ?/20 = 3/5
+ren 12/20 5 | 12/20 = ?/5
+name 5/6 | 5/6 का मतलब क्या है
+name 5/6 | पाँच बटे छह
+name 17/5 | 17/5 मिश्रित भिन्न में
+name 17/5 | 3 सही 2/5
+- | 1/2 और 1/4 का योग है 3/4
+- | 3/4 भाग 1/2 है
+- | 3/4 का 1/2 है
+- | 3/4 में 1/2 है
+- | 3/4 बराबर 1/2
+- | 1/4 जोड़ने पर 3/4 उत्तर है
+of 1/4 12 | 12 लड्डू में 1/4 भाग कितने लड्डू आएँगे
+of 1/4 12 | 12 में 1/4 भाग कितना आएगा
+of 1/4 12 | 12 लड्डू के 1/4 भाग में कितने लड्डू आएँगे
+of 3/4 20 | 20 रुपये में 3/4 हिस्सा कितना आता है
+div 2 1/2 | 2 आम के आधे काटो
+div 4 1/2 | 4 सेब के आधे करो कितने
+of 1/2 4 | 4 सेब को आधा करो
+- | 3 बार 1/2 कितना
+mul 1/2 3 | 1/2 को 3 बार जोड़ो
+mul 5/4 3 | 3 बच्चों को सवा-सवा किलो बाँटो
+mul 2 3 | 3 बच्चों को दो-दो रोटी बाँटो
+div 6 1/2 | 6 मीटर रिबन से 1/2 मीटर के कितने टुकड़े
+div 3 1/2 | 3 रोटी, हरेक को 1/2 रोटी, कितने बच्चों को मिलेगी
+name 3/8 | 1 पिज़्ज़ा के 8 बराबर टुकड़े में से 3
+div 1 8 | 1 केक के 8 बराबर टुकड़े, हरेक कितना
+of 1/3 12 | 12 लड्डू का एक-तिहाई हिस्सा
+sub 1 1/3 | 1 - एक तिहाई
+sub 5/2 3/4 | ढाई किलो - पौन किलो
+add 1/2 3 | 3 और आधा जोड़ो
+mul 3 1/2 | तीन और आधे का गुणा
+div 7/2 1/4 | तीन और आधे में कितने चौथाई हैं
+add 3/5 4/5 | 3 by 5 aur 4 by 5 ka sum
+sub 4/5 1/5 | 4 by 5 me se 1 by 5 ghatao
+of 3/5 20 | 20 ka 3 by 5
+div 20 3/5 | 20 ko 3 by 5 se divide karo
+div 3/5 20 | 3 by 5 ko 20 se divide karo
+mul 3/5 2 | 3 by 5 ko 2 se multiply karo
+cmp 3/5 4/7 | 3 by 5 bada hai ya 4 by 7
+ren 6/9 | 6 by 9 ko simplify karo
+ren 2/3 9 | 2/3 = kitna/9
+name 3/2 | 3 half
+of 2/3 18 | 18 marbles ka 2/3
+less 3/5 4/7 | 3/5 aur 4/7 me sabse chhota kaun
+sub 7/9 2/9 | 7/9 me se 2/9 nikal do
+sub 7/9 2/9 | 7/9 - 2/9 nikal do
+- | 3 to 4 bachche
+- | 3 to 4 children
+sub 3/4 1/2 | kaun si sankhya 1/2 me jodo 3/4
+div 1/2 4 | एक बता दो केक 4 बच्चों में बाँटो
+add 1/2 1/3 | एक बता दो + एक बटा तीन
+mul 3/2 4 | 4 दोस्तों में डेढ़-डेढ़ लीटर दूध बाँटो
+mul 3/2 4 | डेढ़ डेढ़ रोटी 4 बच्चों को बाँटो कितनी
+sub 20 5 | 20 रुपये में से एक चौथाई हिस्सा घटाओ
+ren 6/8 | प्रश्न संख्या 7 6/8 का सरलतम रूप
+
+# English, third list
+cmp 3/4 1/2 | How is 3/4 more than 1/2?
+cmp 1/3 1/4 | How is 1/3 bigger than 1/4?
+cmp 1/2 1/3 | how 1/2 is greater than 1/3
+less 1/4 1/2 | How is 1/4 less than 1/2?
+cmp 2/3 1/2 | How can 2/3 be more than 1/2
+cmp 1/2 2/4 | How is 1/2 equal to 2/4?
+cmp 1/2 2/4 | How 1/2 is equal to 2/4
+less 1/8 1/4 | how is 1/8 smaller than 1/4
+less 1/5 1/3 | How 1/5 is smaller than 1/3?
+add 1/2 1/4 | 1/4 more than 1/2 how much
+add 1/2 1/4 | 1/4 more than 1/2, how much?
+add 2/5 1/5 | How much is 1/5 more than 2/5
+add 3 1/2 | How much is 1/2 more than 3?
+add 3 1/2 | 1/2 more than 3 how much?
+add 5/2 1/4 | how much is 1/4 more than 2 1/2
+sub 3/4 1/4 | 1/4 less than 3/4 how much
+sub 5 1/2 | 1/2 less than 5 how much?
+- | How much is 3/4 less than 1/2
+add 1/2 1/4 | 1/2 and 1/4 equal what?
+add 1/2 1/4 | 1/2 and 1/4 equal how much
+add 1/2 1/4 | 1/2 and 1/4 equals what
+add 1/2 1/3 | What do 1/2 and 1/3 equal?
+add 1/2 1/4 | 1/2 cup and 1/4 cup more is what
+add 1/2 1/4 | 1/2 cup and 1/4 cup more is how much
+add 1/2 1/4 | 1/2 kg and 1/4 kg more, how much?
+sub 1/2 1/4 | 1/2 and 1/4 less is what
+mul 4 1/2 | 4 friends share 1/2 roti each. How many rotis?
+mul 4 1/2 | Distribute 1/2 roti to 4 children each. How many rotis?
+mul 6 1/2 | Share 1/2 laddoo among 6 children each. How much?
+mul 6 1/2 | 6 children share 1/2 laddoo each. How much laddoo?
+mul 3 3/4 | 3 friends shared 3/4 cake each. How many cakes?
+mul 3 3/4 | If 3 friends share 3/4 cake each, how much cake?
+mul 5 1/4 | 5 people share 1/4 litre milk each how much milk
+mul 4 1/2 | 1/2 roti to 4 children. How many rotis?
+mul 6 1/2 | 1/2 roti to 6 children, how many rotis
+mul 8 3/4 | 3/4 cup milk to 8 children. How many cups?
+mul 3 4 | Cut 3 rotis into 4 pieces each. How many?
+mul 3 4 | Cut 3 cakes into 4 parts each. How many parts?
+mul 5 4 | 5 apples cut into 4 pieces each. How many pieces?
+mul 2 8 | Cut 2 pizzas into 8 equal pieces each. How much?
+- | Cut 3 rotis into 4 pieces. How many pieces?
+- | Cut 5 cakes into 6 equal parts. How many parts?
+div 3 4 | Share 3 rotis among 4 children. Each gets how much?
+div 3 4 | Share 3 rotis among 4 kids. How many rotis does each get?
+div 1/2 4 | 4 kids share 1/2 pizza, each gets what?
+div 5 8 | 5 apples among 8 girls, how much each?
+div 1/2 3 | 1/2 divided by 3, how much is each?
+sub 3/4 1/4 | 3/4 minus 1/4, what is left?
+sub 1 1/4 | Subtract 1/4 from 1. How much left?
+sub 3 1/2 | 3 cakes minus 1/2 cake. How many cakes left?
+- | 1/4 of 12 laddoos. How many left?
+- | Take 1/4 of 12 laddoos. How many laddoos are left?
+- | 3/4 of 20 mangoes, how much is left
+sub 3/4 1/4 | From 3/4 take 1/4. How much is left?
+sub 3/4 1/4 | from 3/4 take 1/4
+sub 3/4 1/4 | From 3/4 kg sugar take away 1/4 kg sugar. How much sugar is left?
+- | 1/2 cake each
+- | Each gets 3/4 of 20
+name 1/2 | What do you mean by 1/2
+- | What is 3/4 equal to?
+- | 3/4 is equal to what?
+- | 6/8 is the same as what
+- | 1/2 is equivalent to what?
+- | 3/4 is equal to which fraction?
+- | what is equal to 3/4
+- | 6/8 is equal to how much
+- | Which is equivalent to 2/3
+add 1/2 1/4 | Question number 3 1/2 + 1/4
+sub 3/4 1/2 | Question number 4 3/4 - 1/2
+of 3/4 20 | question number 5 3/4 of 20
+- | Solve question 3 1/2 + 1/4
+- | Do question 5 1/2 + 1/3
+- | Please solve question 4 3/4 - 1/2
+- | Find question 2 2/3 x 3/4
+- | Sum 3 1/2 + 1/4
+- | sum 4 2/3 + 1/3
+- | solve sum 2 1/2 + 1/3
+- | do sum 3 1/2 + 1/4
+- | Sum number 5 1/2 + 1/4
+- | the question 6 1/2 + 1/4
+- | Answer question 7 1/2 + 1/8
+- | show question 2 3/4 + 1/8
+add 1/2 1/4 | Question no 3: 1/2 + 1/4
+add 1/2 1/4 | Q.no.3) 1/2 + 1/4
+sub 2/3 1/6 | Sum no. 4: 2/3 - 1/6
+sub 2/3 1/6 | Exercise 4) 2/3 - 1/6
+mul 3/4 8 | Q12) 3/4 × 8
+add 1/2 1/8 | 7.) 1/2 + 1/8
+add 1/2 1/8 | (g) 1/2 + 1/8
+sub 5/8 1/4 | (iv) 5/8 - 1/4
+sub 5/8 1/4 | iv. 5/8 - 1/4
+of 2/3 18 | b. 2/3 of 18
+mul 5 1/6 | 3. 5 × 1/6
+div 5 1/6 | 3. 5 ÷ 1/6
+mul 2 1/2 | 2(1/2)
+mul 4 2/3 | 4 (2/3)
+- | Fifth sum: 1/2 + 1/3
+- | Fifth sum: 3/4
+- | third sum 1/2
+- | The third fraction is 1/2
+- | Find the third part of 12 and 6
+div 6 1/2 | 6 into halves
+div 3 1/4 | 3 into quarters
+div 4 1/3 | 4 into thirds, how many?
+div 4 1/3 | 4 into thirds how many
+div 2 1/8 | 2 into eighths
+div 5 1/2 | Break 5 into halves
+div 3 1/4 | 3 wholes into fourths
+div 1 1/4 | 1 into quarters
+- | Reduce 8 by 6
+- | Reduce 10 by 4
+- | reduce 6 by 2
+sub 5/6 1/3 | Reduce 5/6 by 1/3
+sub 10 1/2 | reduce 10 by half
+sub 3 1/2 | reduce 3 by 1 by 2
+mul 3/4 1/2 | 3 by 4 into 1 by 2
+div 3/4 1/2 | 3 by 4 divided by 1 by 2
+- | divide 2 by 3 by 5
+- | 2 by 3 by 5
+sub 3/4 1/2 | 3 by 4 minus 1 by 2
+sub 3/4 1/2 | subtract 1 by 2 from 3 by 4
+add 3/4 1/2 | add 3 by 4 to 1 by 2
+of 3/4 20 | 3 by 4 of 20 students
+of 3/4 20 | 3 by 4 of 20 children
+sub 3/4 1/2 | by how much is 3 by 4 more than 1 by 2
+div 2 3 | share 2 rotis by 3 kids
+div 2 3 | 2 rotis shared by 3 kids
+div 3/4 2 | 3 by 4 shared by 2 kids
+div 6 1/2 | 6 divided by half
+mul 6 1/2 | 6 multiplied by half
+sub 6 1/2 | 6 decreased by half
+add 6 1/2 | 6 increased by 1/2
+sub 6 1/2 | 6 less by 1/2
+add 6 1/2 | 6 more by 1/2
+- | Share the milk tin between 2 friends
+- | Divide the milk tin into 4 equal parts
+- | Share rice tin among 4 kids
+- | 1/2 of water tin
+- | 1/2 of this tin
+- | 3/4 of rice tin
+- | 1/2 of sugar tin + 1/4 of sugar tin
+- | 1/2 of the flour tin
+- | half of tin
+- | 1/2 tin of milk and 1/4 tin of milk
+- | tin 1/2 kg
+- | 6 bees 1/2
+div 1/2 4 | 1/2 of cake 4 friends
+div 1/2 3 | Half of the pizza 3 kids
+div 1/2 4 | 1/2 of the cake 4 children how much each
+div 1/2 4 | 1/2 of a cake, 4 children. How much each?
+div 1/2 4 | Share 1/2 of a cake among 4 children
+div 1/2 4 | 4 children share 1/2 of a cake
+div 3/4 3 | Divide 3/4 of a pizza among 3 friends
+div 3/4 3 | 3/4 of the pizza is shared by 3 friends
+mul 3 1/2 | 3 times 1/2 of a cake
+sub 1 1/2 | 1 cake minus 1/2 of the cake
+add 1/2 1/4 | 1/2 of the cake and 1/4 of the cake
+of 1/4 12 | 1/4 of marbles 12 marbles
+- | 1/4 of the marbles and 12 marbles
+- | 1/4 of the sweets from 12 sweets
+sub 3/4 1/4 | 3/4 of the cake - 1/4 cake
+- | 1/2 kg rice and 1/2 kg sugar
+- | 3 cakes and 1/2 pizza
+- | 2 cups + 1/2 litre
+- | 1/2 hour + 1/2 km
+add 1/2 1/4 | half hour and quarter hour together
+add 1/2 1/4 | 1/2 an hour + 1/4 of an hour
+sub 2 1/2 | 2 hours minus half an hour
+mul 3 1/2 | 3 times half an hour
+div 2 1/2 | How many half hours in 2 hours
+div 3 1/4 | how many quarter kg in 3 kg
+div 3 1/4 | How many quarters are there in 3 rotis?
+div 2 1/3 | How many thirds are in 2 wholes?
+div 1 1/8 | how many eighths make a whole
+div 1 1/8 | how many eighths in one whole
+- | how many wholes are in 9/4
+- | how many halves are in a whole
+- | How many minutes in 3/4 hour
+- | How much is 3/4 hour in minutes
+name 3/4 | How much is 3/4 of an hour
+- | 1/2 kg rice and 3/4 kg sugar total
+sub 7/8 1/4 | Riya had 7/8 m ribbon. She used 1/4 m. How much is left?
+add 2/5 3/4 | Sarita bought 2/5 metre of ribbon and Lalita 3/4 metre of ribbon. What is the total length?
+add 3/2 5/4 | Naina was given 1 1/2 piece of cake and Najma was given 1 1/4 piece of cake. Find the total amount of cake
+mul 2 13/4 | A car runs 13/4 km on 1 litre. How far in 2 litres?
+div 5/2 5 | Five friends share 2 1/2 pizzas. How much does each get?
+div 5/2 5 | Five friends share two and a half pizzas. How much does each get?
+sub 5/7 2/5 | Shubham painted 2/5 and Madhavi 5/7 of the wall. How much more?
+sub 7/10 1/4 | difference between 7/10 km and 1/4 km
+div 3/4 1/8 | How many 1/8 kg pieces are in 3/4 kg?
+div 3/4 1/8 | How many cups of 1/8 litre can you fill from 3/4 litre?
+of 2/5 25 | Out of 25 children 2/5 are girls. How many girls?
+of 2/5 25 | There are 25 children. 2/5 are girls. How many girls?
+- | 2/5 of 25 children are girls. How many boys?
+of 2/5 25 | 2/5 of 25 children are girls. How many girls?
+of 2/3 27 | What is 2/3 of 27 marbles?
+of 2/3 27 | Ravi has 27 marbles. He gives 2/3 to his friend. How many did he give?
+- | Ravi has 27 marbles. He gives 2/3 to his friend. How many are left?
+add 1/3 1/6 | Asha ate 1/3 of the cake and Meena ate 1/6. How much did they eat together?
+sub 1 2/7 | What is left of 1 pizza minus 2/7 pizza
+sub 1 5/8 | 1 whole take away 5/8
+mul 7 3/5 | 7 times 3/5 kg
+mul 5/2 4 | 2 1/2 kg × 4
+- | 2 1/2 kg at 40 rupees a kg
+- | 3/4 kg rice costs 30 rupees
+- | One kg costs 3/4 rupee
+div 9/2 3 | 4 1/2 m cloth cut into 3 equal parts
+div 9/2 3/2 | How many 1 1/2 m pieces in 4 1/2 m?
+div 9/2 3/2 | How many times 1 1/2 m in 4 1/2 m
+sub 9/2 3/2 | 4 1/2 m cloth minus 1 1/2 m cloth
+sub 10 7/3 | From 10 subtract 2 1/3
+sub 10 7/3 | Take 2 1/3 from 10
+add 7/3 11/4 | sum of 2 1/3 and 2 3/4
+mul 7/3 3/7 | product of 2 1/3 and 3/7
+div 7/3 7 | divide 2 1/3 by 7
+cmp 7/3 9/4 | which is greater 2 1/3 or 2 1/4
+of 5/6 30 | how much is 5/6 of 30 minutes
+of 5/6 30 | Find 5/6 of 30 kg rice
+of 5/6 30 | 5/6 of ₹30
+of 1/6 30 | one sixth of 30 children
+of 1/6 30 | how many children is 1/6 of 30 children
+of 1/6 30 | 1/6 of 30 children is how many children
+- | 1/6 of a number is 30
+- | 1/6 of the children is 30
+- | 30 is 1/6 of which number
+- | 30 is half of what
+- | Half of what is 30
+- | what is half of
+- | 1/2 of what number is 12?
+of 1/2 12 | What number is 1/2 of 12?
+of 1/2 12 | Which number is half of 12?
+sub 3/4 1/3 | subtract 1/3 cup from 3/4 cup
+sub 3/4 1/3 | from 3/4 cup subtract 1/3 cup
+sub 3/4 1/3 | 1/3 subtracted from 3/4
+sub 3/4 1/3 | 1/3 is subtracted from 3/4
+sub 3/4 1/3 | subtracting 1/3 from 3/4
+sub 3/4 1/3 | Subtraction of 1/3 from 3/4
+sub 3/4 1/3 | What do you get when you take away 1/3 from 3/4
+sub 3/4 1/3 | take 1/3 away from 3/4
+sub 3/4 1/3 | 3/4 take away 1/3 is what
+sub 3/4 1/3 | minus 1/3 from 3/4
+sub 3/4 1/3 | 3/4 subtract 1/3
+- | 1/3 subtract 3/4
+- | 3/4 subtracted from 1/3
+- | subtract 3/4 from 1/3
+- | 1/3 subtracted 3/4
+- | take 3/4 away from 1/3
+- | 1/3 take away 3/4
+div 6 2/3 | 6 divided by 2/3
+div 6 2/3 | Divide 6 by 2/3
+div 2/3 6 | divide 2/3 by 6
+div 6 2/3 | 2/3 divided into 6
+div 6 2/3 | divide 2/3 into 6
+div 6 2/3 | How many 2/3 in 6?
+div 6 2/3 | how many 2/3 fit into 6
+div 6 2/3 | how many times 2/3 goes into 6
+div 6 2/3 | In 6 how many 2/3 are there
+div 6 2/3 | in 6 cups how many 2/3 cups
+div 2/3 6 | how many 6 in 2/3
+div 6 2/3 | how many times can 2/3 go in 6
+div 6 2/3 | 2/3 fits into 6 how many times
+div 6 2/3 | 2/3 goes in 6 how many times?
+div 6 2/3 | How many times is 2/3 contained in 6
+div 6 2/3 | 6 shared into 2/3
+div 6 2/3 | Quotient of 6 and 2/3
+div 2/3 6 | the quotient of 2/3 by 6
+div 2/3 6 | 2/3 shared among 6
+div 6 2/3 | 6 dividing 2/3 pieces
+div 6 2/3 | 2/3 dividing 6
+div 6 2/3 | 2/3 divides 6 how many times
+div 3 5 | 5 kids sharing 3 pizzas
+div 3 5 | 3 pizzas shared by 5 kids
+div 3 5 | 3 pizzas for 5 kids
+div 3 5 | 5 kids and 3 pizzas, how much each
+div 3 5 | 5 kids divided 3 pizzas
+div 15 3 | 15 children divided into 3 groups
+- | 15 children divide 3
+- | 15 kids divided 3
+- | 12 girls divided by 1/2
+div 3/4 6 | 3/4 kg sweets among 6 people
+div 3/4 6 | 6 people share 3/4 kg sweets
+div 3/4 6 | How can 6 friends share 3/4 cake?
+div 3/4 6 | How do I share 3/4 cake with 6 friends
+div 3/4 6 | share 3/4 cake between 6
+- | share 3 rotis between me and 4 friends
+- | share 3 rotis among 4 friends and me
+- | share 3 rotis among 4 boys and 2 girls
+sub 3/4 1/3 | What is the difference between 1/3 and 3/4?
+sub 3/4 1/3 | difference of 3/4 with 1/3
+sub 3/4 1/3 | difference 3/4 and 1/3
+sub 3/4 1/3 | How much is the difference between 3/4 and 1/3
+sub 3/4 1/3 | how much difference between 3/4 and 1/3
+sub 3/4 1/3 | How much greater is 3/4 than 1/3
+sub 3/4 1/3 | How much smaller is 1/3 than 3/4?
+sub 3/4 1/3 | by how much is 3/4 bigger than 1/3
+sub 3/4 1/3 | By how much does 3/4 exceed 1/3?
+sub 3/4 1/3 | 3/4 is greater than 1/3. By how much?
+sub 3/4 1/3 | 3/4 is greater than 1/3 by how much
+sub 3/4 1/3 | 3/4 is more than 1/3, how much more?
+sub 3/4 1/3 | how much more than 1/3 is 3/4
+sub 3/4 1/3 | What must be added to 1/3 to make 3/4?
+sub 3/4 1/3 | What should be added to 1/3 to get 3/4
+sub 3/4 1/3 | what is added to 1/3 to get 3/4
+sub 3/4 1/3 | how much to add to 1/3 to get 3/4
+sub 3/4 1/3 | 1/3 plus how much is 3/4
+sub 3/4 1/3 | 1/3 + how much = 3/4
+sub 3/4 1/3 | From 1/3 to 3/4 how much
+sub 3/4 1/3 | What is subtracted from 3/4 to get 1/3?
+sub 3/4 1/3 | 3/4 minus what is 1/3
+cmp 1/2 1/3 | Which is the greatest, 1/2 or 1/3
+cmp 4/5 5/6 | Which is bigger: 4/5 kg or 5/6 kg?
+less 4/5 5/6 | Which is smaller: 4/5 kg or 5/6 kg?
+less 4/5 5/6 | Which is lesser 4/5 or 5/6
+less 4/5 5/6 | which is the lowest, 4/5 or 5/6
+less 4/5 5/6 | Which of 4/5 and 5/6 is less?
+less 4/5 5/6 | Is 4/5 smaller than 5/6
+less 4/5 5/6 | find the smaller of 4/5 and 5/6
+cmp 4/5 5/6 | find the greater of 4/5 and 5/6
+cmp 4/5 5/6 | Out of 4/5 and 5/6 which is greater
+cmp 4/5 5/6 | Of 4/5 and 5/6, which is larger?
+cmp 4/5 5/6 | Among 4/5 and 5/6 which is larger?
+cmp 4/5 5/6 | Between 4/5 and 5/6 which is more?
+less 4/5 5/6 | Between 4/5 and 5/6 which is less?
+cmp 4/5 5/6 | 4/5 or 5/6 which one is more
+cmp 4/5 5/6 | is 4/5 more or 5/6
+less 4/5 5/6 | is 4/5 less or 5/6
+cmp 4/5 5/6 | Which is more 4/5 of a cake or 5/6 of a cake
+cmp 4/5 5/6 | Who ate more: 4/5 of the cake or 5/6 of the cake
+cmp 4/5 5/6 | 4/5 > 5/6
+cmp 4/5 5/6 | 4/5 ? 5/6
+cmp 4/5 5/6 | 4/5 __ 5/6 put < or >
+cmp 4/5 5/6 | Put > or < : 4/5 and 5/6
+cmp 4/5 5/6 | Compare the fractions 4/5 and 5/6
+cmp 4/5 5/6 | Compare 4/5 to 5/6
+cmp 4/5 8/10 | Are 4/5 and 8/10 equivalent fractions?
+cmp 4/5 8/10 | Are 4/5 and 8/10 equivalent
+cmp 4/5 8/10 | does 4/5 equal 8/10
+cmp 4/5 8/10 | Can 4/5 be equal to 8/10
+- | Which fraction is between 4/5 and 5/6
+- | Which is more than 4/5 and less than 5/6
+- | which is nearer to 1, 4/5 or 5/6
+- | Which is not less than 4/5, 5/6
+- | Is 1/2 the greater of 4/5
+cmp 3 5/2 | which is more 3 or two and a half
+cmp 2 3/4 | which is more 2 or three fourths
+less 1/2 3/4 | which is less half or three quarters
+- | 1/2 more 1/3
+- | 1/2 more or less
+- | 3/4 is much more than 1/2
+- | Is 3/4 much more than 1/4?
+- | 2/3 is much smaller than 3/4
+ren 10/15 | Write 10/15 in its lowest form
+ren 10/15 | What is the lowest form of 10/15?
+ren 10/15 | simplest form for 10/15
+ren 10/15 | What is 10/15 in simplest form?
+ren 10/15 | Is 10/15 in simplest form?
+ren 10/15 | 10/15 simplified
+ren 10/15 | Change 10/15 to its simplest form
+- | Reduce 10/15 to 1/3
+- | simplify 10/15 and 4/6
+- | simplify 10/15, 4/6
+- | Simplify 10/15 or 4/6
+ren 10/15 3 | 10/15 = __/3
+ren 10/15 3 | 10/15 is equal to ?/3
+ren 2/3 15 | ?/15 = 2/3
+- | 2/3 = 10/?
+- | 2/3 = 4/?
+- | 2/? = 10/15
+ren 2/3 15 | 2/3 = how many/15
+ren 2/3 15 | Write 2/3 as ?/15
+- | Write 2/3 as a decimal
+- | write 2/3 with denominator 15
+- | write 2/3 as sum of two fractions
+- | Write 2/3 as 1/3 + 1/3
+- | Express 3/4 as a sum of 1/2
+- | Write two fractions equal to 2/3
+- | write 3 fractions equal to 2/3
+- | 5 equivalent fractions of 2/3
+name 17/5 | Write 17/5 as a mixed number
+name 17/5 | Convert 17/5 to mixed fraction
+name 17/5 | Express 17/5 as a mixed fraction
+name 17/5 | 17/5 in mixed form
+name 17/5 | what is 17/5 as a mixed number
+- | write 3 2/5 as mixed number
+- | Write 3 2/5 as improper fraction
+- | convert 3 2/5 to a fraction
+- | Is 17/5 a mixed fraction
+- | 3/4 as a mixed number
+name 3/8 | What is 3/8?
+name 3/8 | show me 3/8 of a cake
+name 3/8 | the fraction 3/8
+name 3/8 | three eighths
+name 5/2 | five halves
+name 7/2 | three and a half
+name 7/2 | seven by two
+name 2/5 | two fifths of the sweets
+- | half past 3
+- | quarter to 5
+- | quarter past 6
+- | fifth fraction
+add 5/2 13/4 | two and a half plus three and a quarter
+add 5/2 13/4 | add two and a half and three and a quarter
+sub 13/4 5/2 | subtract two and a half from three and a quarter
+sub 13/4 5/2 | three and a quarter minus two and a half
+mul 5/2 3 | multiply two and a half by three
+mul 5/2 3 | product of two and a half and three
+mul 5/2 3 | product of three and two and a half
+div 5/2 3 | divide two and a half by three
+div 5/2 3 | share two and a half rotis among three children
+div 5 5/2 | five divided by two and a half
+div 5 5/2 | how many times does two and a half go into five
+of 1/2 7/2 | half of three and a half
+mul 1/2 7/2 | 1/2 of 3 and a half
+add 2 1/2 | sum of two and half
+add 3 1/4 | add three and a quarter
+mul 3 1/4 | multiply 3 and 1/4
+mul 3 1/4 | the product of 3 and a quarter
+sub 3 1/4 | difference between three and a quarter
+cmp 3 1/4 | compare 3 and a quarter
+name 22/5 | four and two fifths
+name 21/2 | twenty one halves
+name 20/3 | twenty thirds
+name 22/3 | twenty two thirds
+- | three twenty fifths
+add 1/20 1/2 | one twentieth plus half
+add 21 1/2 | twenty one plus half
+add 20 1/2 | twenty plus one half
+div 25 1/2 | twenty five divided by one half
+mul 12 2/3 | twelve times two thirds
+mul 2/3 12 | two thirds times twelve
+of 2/3 12 | two third of twelve
+of 3/4 16 | three fourth of sixteen
+sub 1 3/4 | one minus three fourth
+sub 1 1/3 | one less one third
+add 7/2 1/2 | 3 and 1/2 plus 1/2
+mul 7/2 2 | 3 and 1/2 times 2
+div 5/2 5 | share 2 and 1/2 rotis among 5 children
+add 5/2 1 | 2-1/2 + 1
+add 9/4 5/4 | 2-1/4 plus 1-1/4
+sub 5/2 1/2 | 2 1/2 - 1/2
+sub 5/2 1/2 | 2 ½ minus ½
+add 1/2 1/4 | a half and a quarter in all
+add 1/2 1/2 | half and half together
+- | half a dozen
+- | half of a dozen eggs
+- | double of 1/2
+- | 1/2 of 1/2 of 12
+add 1/2 1/3 | one-half + one-third
+sub 1/2 1/3 | one-half - one-third
+sub 1/2 1/3 | half-one third
+sub 3/4 1/4 | three-fourths minus one-fourth
+of 2/3 9 | two-thirds of nine
+mul 1/2 1/3 | one-half of one-third
+- | 3a + 1/2
+- | 2a - 1/2
+- | a + 1/2
+- | 2x + 1/2
+- | 1/2 x = 3
+- | x = 1/2
+sub 3/4 1/2 | x + 1/2 = 3/4, find x
+- | m + 1/2
+- | 1/2 + 1/3 + 1/4
+- | 1/2 + 1/3 - 1/6
+- | 1/2 + 1/3 =! 5/6
+- | 4! + 1/2
+- | (1/2)² + 1/3
+- | 1/2 + 50%
+- | 1/2 + (-1/4)
+- | 1/2 - (-1/4)
+div 1/2 3 | 1/2 ÷3
+div 1/2 3 | (1/2) / 3
+div 3 1/2 | 3 / (1/2)
+- | 1/2 1/3
+- | 1/2 and 1/3
+- | 1/2, 1/3
+- | 1/2 to 1/3
+- | 1/2 with 1/3
+- | 1/2 by 1/3
+- | 1/2 from 1/3
+- | 1/2 in 1/3
+mul 1/2 2/3 | 1/2 of 2/3
+mul 1/2 2/3 | 1/2 * 2/3 =
+mul 1/2 2/3 | 1/2 multiplied by 2/3
+mul 1/2 2/3 | multiplication of 1/2 and 2/3
+mul 1/2 2/3 | 1/2 times 2/3
+mul 1/2 2/3 | what is the product of 1/2 and 2/3
+mul 1/2 2/3 | product 1/2 and 2/3
+mul 1/2 2/3 | multiply half with two thirds
+- | multiply 1/2 and add 2/3
+- | add 1/2 and multiply 2/3
+- | Add 1/2 and subtract 1/3
+- | add 1/2 to get 3/4
+- | multiply 1/2 to get 3
+- | product of two fractions is 1/2
+- | the sum of two fractions is 3/4. One is 1/2. Find the other
+- | difference of two numbers is 1/2
+- | sum of 3 fractions is 1/2
+- | Add 3 fractions, 1/2
+- | Add 3 numbers, 1/2
+- | Multiply 3 fractions: 1/2
+- | average of 1/2 and 1/4
+- | the reciprocal of 3/4
+- | LCM of 1/2 and 1/3
+- | square of 1/2
+- | Numerator of 3/4
+- | area of 1/2 m by 1/4 m
+mul 1/2 1/4 | area of 1/2 m × 1/4 m
+- | 5 friends 1/2
+- | 5 friends + 1/2
+mul 3 1/4 | 3 parts of 1/4 kg
+mul 3 1/4 | 3 pieces of 1/4 cake
+mul 3 1/4 | 3 pieces of 1/4 m ribbon together
+div 1/2 4 | 4 equal pieces of 1/2 roti
+- | 4 pieces of 1/2 roti, how much is each
+div 1/2 4 | 1/2 roti in 4 equal pieces, how much is each piece
+name 3/4 | 3 pieces of 4 equal pieces
+- | 2 parts of 3 cakes
+- | 5 parts of 20
+of 3/4 20 | 3/4 part of 20
+of 3/4 20 | three fourth part of 20 mangoes
+of 3/4 20 | 3/4 portion of 20
+- | What part of 20 is 5
+- | what part of 3/4 is 1/2
+- | what fraction of 1/2 is 1/4
+- | 1/4 is what part of 1/2
+- | how much of 3/4 is 1/4
+- | How many parts of 3/4 make 3
+div 2 1/2 | How many pieces of 1/2 m in 2 m
+div 2 1/2 | how many parts of 1/2 are in 2
+div 2 1/2 | How many 1/2 pieces in 2 cakes
+- | 1/2 cake cut into 1/8
+div 3/4 1/8 | cut 3/4 into 1/8 pieces
+- | 1/2 m ribbon cut 3 times
+- | 3/4 cake cut 2 times
+- | 1/2 roti cut 4 times
+- | ribbon 3/4 m cut 3 times, how many pieces
+sub 3/4 1/4 | 3/4 m ribbon cut 1/4 m
+sub 2 1/4 | 1/4 cut from 2
+div 1/2 2 | cut 1/2 into 2 halves
+div 1/2 2 | divide 1/2 into halves
+div 3 2 | divide 3 into 2 halves
+mul 5 3/4 | 5 cups each 3/4 full
+mul 5 3/4 | 3/4 cup for 5 days
+mul 5 3/4 | 3/4 litre per day 5 days
+mul 5 3/4 | 5 times of 3/4
+mul 5 3/4 | 3/4 five times
+mul 5 3/4 | 3/4 times 5
+mul 5 3/4 | total of 5 times 3/4
+add 3/4 3/4 | 3/4 and 3/4 more
+add 1/2 1/4 | 1/2 and another 1/4
+add 1/2 1/4 | 1/4 more added to 1/2
+sub 1/2 1/4 | 1/2 take 1/4
+sub 1 1/2 | half less than 1
+- | 5 times more than 1/2
+- | 5 times as much as 1/2
+- | 5 times bigger than 1/2 is
+- | which is 3 times 1/2 or 1
+- | 1/2 of 10 more than 3
+- | 1/2 of 10 + 3
+- | 3 more than half of 10
+- | is 1/2 of 10 more than 4
+- | half of the sum of 1/2 and 1/4
+- | half the sum 1/2 + 1/4
+- | half the sum 3/4
+- | Is the sum 1/2 or 3/4
+- | twice the sum 1/2 + 1/4
+- | one is 1/2 and one is 1/4
+- | one more 1/2
+- | what one plus 1/2
+- | why is 3/4 more than 1/2
+- | when is 1/2 more than 1/3
+- | never mind 1/2 + 1/3
+- | not 1/2 + 1/3
+- | can't we add 1/2 and 1/3
+- | 1/2 + 1/3 is not 2/5
+- | why 1/2 + 1/3 is not 2/5
+- | is 1/2 + 1/3 = 2/5
+- | 1/2 + 1/3 = 2/5
+cmp 5/6 3/4 | How can 5/6 be bigger than 3/4?
+cmp 5/6 3/4 | How do you know 5/6 is greater than 3/4?
+cmp 5/6 3/4 | Explain how 5/6 is greater than 3/4
+cmp 3/4 2/3 | How is 3/4 larger than 2/3
+less 2/3 3/4 | how is 2/3 less than 3/4?
+- | how is 1/2 of 10 5
+- | How is 1/2 + 1/3 5/6
+add 1/2 1/3 | How is 1/2 + 1/3 solved
+- | How are 1/2 and 1/3 different
+cmp 1/2 2/4 | How are 1/2 and 2/4 equal?
+cmp 1/2 2/4 | How are 1/2 and 2/4 the same
+add 6 1/4 | How much is 1/4 more than 6
+add 1 1/2 | How much is half more than one
+add 7/2 1/2 | how much is half more than three and a half
+- | How much is 2 more than 1/2?
+- | how much is 3/4 more than 1/4
+sub 1 2/3 | How much is 2/3 less than 1?
+sub 1 2/3 | how much less is 2/3 than 1
+add 2/3 1/6 | 2/3 and 1/6 same what
+add 2/3 1/6 | 2/3 and 1/6 make what
+add 2/3 1/6 | 2/3 and 1/6 is what
+add 2/3 1/6 | 2/3 with 1/6 more is what
+sub 2/3 1/6 | 2/3 is 1/6 more than what
+- | 1/2 is less than what
+- | which is more or less 1/2
+mul 3 1/2 | Divide 1/2 kg to 3 people each. How many kg?
+mul 3 1/2 | 3 people divide 1/2 kg each. How much?
+mul 3 1/2 | 3 girls shared 1/2 cup milk each. How much milk?
+mul 3 1/2 | 3 girls got 1/2 cup milk each. How much milk?
+mul 3 1/2 | 3 girls get 1/2 cup milk each. How much milk?
+mul 3 1/2 | 1/2 cup milk to 3 girls each. How many cups?
+mul 3 1/2 | How much milk if 3 girls share 1/2 cup each
+mul 3 6 | cut 3 rotis into 6 parts each, how many
+div 1/2 3 | Cut 1/2 roti into 3 parts. How much is each?
+div 1/2 3 | Cut 1/2 roti into 3 parts. How much is each part?
+div 3 1/4 | 3 cakes in 1/4 each, how many
+- | each of 3 friends has 1/2 roti
+mul 3 1/2 | Each of 3 friends gets 1/2 roti. How many rotis?
+div 3 1/2 | 3 rotis are shared, each gets 1/2. How many children?
+div 3 1/2 | share 3 rotis, each gets 1/2 how many children
+- | 1/2 roti each gets how much
+- | 4 children share. Each gets 1/2 roti
+mul 5 1/2 | Serve 1/2 cup to 5 people. How many cups?
+mul 5 1/2 | 1/2 cup to 5 people, how many cups
+mul 5 1/2 | 1/2 kg rice to 5 people total how much
+mul 5 2 | 2 laddoos to 5 children. How many laddoos?
+mul 20 2 | 2 sweets to 20 children, how many sweets?
+mul 5 2 | Distribute 2 sweets to 5 children each
+div 2 5 | Distribute 2 rotis to 5 children equally
+div 5 1/3 | 5 into thirds
+div 5 1/3 | 5 cakes into thirds
+div 7 1/2 | 7 in halves
+div 7 1/2 | seven into halves
+div 7 1/2 | how many is 7 into halves
+div 1/2 1/4 | half into quarters
+div 1/2 1/4 | 1/2 into fourths
+div 1/2 1/8 | How many is 1/2 into eighths
+mul 5 1/3 | 5 into one third
+mul 1/2 1/4 | half into quarter
+- | Reduce 20 by 5
+- | reduce 9 by 6
+- | reduce 12 by 8
+- | lower 9 by 6
+- | Simplify 9 by 6 by 3
+sub 3/4 1/4 | Reduce 1/4 from 3/4
+sub 3/4 1/4 | reduce 3/4 by 1/4
+sub 3/4 1/4 | 3/4 reduce by 1/4
+- | Reduce 3/4 of 20 from 20
+- | reduce 20 to 3/4
+of 3/4 20 | Reduce 20 to 3/4 of it
+less 1/2 1/3 | lowest of 1/2 and 1/3
+less 1/2 1/3 | which is lowest 1/2 or 1/3
+less 1/2 1/3 | lowest 1/2 or 1/3
+less 1/2 1/3 | Which one is the lowest: 1/2, 1/3
+- | which is the simplest 1/2 or 2/4
+- | 1/2 is the lowest
+- | is 1/2 lowest
+- | Is 1/2 the simplest form of 2/4
+- | 2/4 is not in simplest form
+- | Question number 1 1/2 + 1/3
+- | question number 2 1/2 of 10
+- | Question number 6 2/3 ÷ 1/3
+- | Number 3 1/2 + 1/4
+- | Solve question number 3 1/2 - 1/4
+- | Sum 1 1/2 + 1/4
+- | Sum 2 3/4 plus 1/4
+- | Evaluate question 3 1/2 x 1/4
+- | (3) (1/2 + 1/4)
+- | Question 3 is 1/2 + 1/4
+- | question three 1/2 + 1/4
+add 7/2 1/4 | Question 3½ + ¼
+- | A milk tin and 1/2 kg
+- | Milk tin 1/2 full
+- | Pour the milk tin among 4 glasses
+- | half the water tin
+- | 1/2 of one tin
+- | 1/4 of the sugar tin is left
+- | Share the sweets tin among 5 children
+- | 5 children share a sweets tin
+- | 5 children share the sweets tin
+- | 5 kids share one tin of sweets
+- | divide 1/2 tin milk by 4
+- | 3/4 of milk tin
+- | 3/4 of each tin
+- | the tin is 3/4 full
+- | rice tin ÷ 1/2
+div 1/2 5 | half of roti 5 kids
+div 3/4 4 | 3/4 of pizza 4 people
+div 3/4 4 | 3/4 of a pizza 4 friends how much
+mul 3/4 3 | 3/4 of a cake 3 times
+of 1/4 8 | 1/4 of sweets 8
+of 1/4 8 | 1/4 of the 8 sweets
+- | Fifth sum 1/2
+- | the third sum: 1/2
+- | the fourth sum 2/3
+- | Third one is 1/2
+- | fourth question 1/2 + 1/3
+- | sixth sum 1/2 + 1/3
+- | Third: 1/2
+- | the third is 1/2 more
+- | the third of March
+- | fifth standard sum 1/2
+- | 4 friends and 3 rotis. 1/2 roti each
+mul 4 1/2 | 4 friends and 1/2 roti each
+- | 3 cakes. 1/2 of cakes
+sub 3 1/2 | 3 cakes. Take 1/2 cake. How many cakes left?
+sub 3 1/2 | 3 cakes, take 1/2 cake, how much left
+sub 3/4 1/2 | 3/4 kg sugar. Subtract 1/2 kg. How much sugar is left?
+- | 1/2 roti. Subtract 3 rotis
+add 1/2 1/4 | 1/2 kg sugar. Add 1/4 kg sugar. How much is the sugar?
+mul 1/2 4 | 1/2 kg sugar. Multiply by 4
+div 1/2 4 | 1/2 kg sugar. Divide among 4 people
+div 1/2 4 | 1/2 kg. Share among 4 friends. How much each?
+div 1/2 1/8 | 1/2 kg. Divide by 1/8 kg
+- | 1/2 kg. 1/4 kg
+add 1/2 1/4 | 1/2 kg. 1/4 kg. Total?
+sub 1/2 1/4 | 1/2 kg. 1/4 kg. Difference?
+cmp 1/2 1/4 | 1/2 kg. 1/4 kg. Which is more?
+- | 8 friends ÷ 1/2 roti
+div 3 4 | 4 friends ÷ 3 rotis
+div 3 4 | 4 people ÷ 3 cakes
+div 1/2 4 | 4 friends ÷ 1/2 roti
+div 3 4 | 3 cakes ÷ 4 people
+div 3/4 3 | 3/4 m cloth cut into 3 pieces. How long is each piece?
+- | 1/2 roti cut 2 times. How many pieces?
+- | 3/4 m ribbon cut two times
+- | 1/2 cake cut four times
+- | 5 cut times 1/2
+sub 3/4 1/2 | 1/2 cut from 3/4
+sub 3/4 1/2 | cut 1/2 from 3/4
+sub 3/4 1/2 | cut off 1/2 from 3/4
+mul 3 1/2 | Cut 1/2 m ribbon 3 times. total length
+- | How many children share 3/4 cake
+- | How many friends get 1/2 of 6 rotis
+div 6 1/2 | 6 rotis, 1/2 roti each. How many children?
+div 6 1/2 | Share 6 rotis. Each child gets 1/2 roti. How many children?
+div 6 1/2 | 6 rotis shared 1/2 each how many people
+- | 3/4 of 20 children get sweets. How many get sweets?
+of 3/4 20 | 3/4 of 20 children get sweets. How many children?
+of 1/2 12 | 12 children. 1/2 are girls. How many girls?
+- | 1/2 of 12 children are girls. How many are boys?
+- | 1/2 of the 12 children are boys
+of 1/2 12 | How many children are 1/2 of 12 children?
+- | Which is more: 1/2 of 12 or 10
+- | Which is more 1/2 of 12 or 1/3 of 12?
+- | Is 1/2 of 12 more than 5
+- | 12 is 1/2 of what
+- | What is 12 half of
+- | 12 is 3/4 of which number?
+- | 3/4 of which number is 12
+- | what is 3/4 of a number
+- | the number is 3/4 of 12 more
+- | 3/4 of 12 and 4
+- | 3/4 of 12 more
+- | 3/4 of 12 less
+- | 12 less 3/4 of 12
+- | 3/4 less than 12 children
+sub 12 3/4 | 3/4 kg less than 12 kg how much
+sub 12 3/4 | How many kg is 3/4 kg less than 12 kg?
+add 12 3/4 | How many kg is 3/4 kg more than 12 kg?
+add 2 1/2 | How many litres is 1/2 litre more than 2 litres
+add 3 1/4 | How many hours is 1/4 hour more than 3 hours
+sub 2 1/2 | 2 litres is how much more than 1/2 litre
+sub 2 1/2 | How much more milk is 2 litres than 1/2 litre
+sub 2 1/2 | 1/2 litre milk is how much less than 2 litres
+of 1/3 9 | Take 1/3 of 9 marbles
+sub 9 1/3 | Take 1/3 from 9
+- | Take 1/3 of 9 from 9
+- | take 1/3 of 9 away
+- | Take away 1/3 of 9
+- | subtract 1/3 of 9
+- | Take 1/3 of 9 marbles. How many are left?
+- | take 1/3 and 1/2
+- | take 1/3 of the marbles from 9 marbles
+sub 1 1/3 | Take 1/3 from 1 whole
+sub 3 1/2 | Take half a roti from 3 rotis
+sub 3 1/2 | Take half roti from 3 rotis, how many rotis are left
+sub 2 1/4 | Take a quarter litre from 2 litres
+- | How much of the whole is left after 3/4
+sub 1 3/4 | whole minus 3/4
+sub 1 3/4 | A whole minus 3/4
+sub 1 3/4 | Subtract 3/4 from the whole
+sub 1 3/4 | 3/4 from whole
+sub 1 3/4 | take 3/4 from a whole
+add 1 3/4 | a whole and 3/4 together
+add 2 3/4 | 2 wholes and 3/4 total
+name 11/4 | 2 wholes and 3/4
+name 11/4 | 2 whole 3/4
+div 3 1/2 | 3 wholes divided by 1/2
+div 1 1/2 | How many halves are there in 1 whole
+name 1/2 | half of a whole
+name 3/4 | 3/4 of the whole
+of 3/4 12 | 3/4 of the whole 12
+div 6 3 | 6 into 3 equal parts
+div 1/2 3 | 1/2 into 3 equal parts
+div 1/2 3 | 3 equal parts of 1/2
+- | Is 1/2 equal to 3 equal parts
+cmp 1/2 3/6 | 1/2 is equal to 3/6 or not
+cmp 1/2 3/6 | Is 3/6 equal to half
+cmp 1/2 3/6 | 1/2 and 3/6 are equal or not
+cmp 1/2 3/6 | 1/2, 3/6 same?
+- | 1/2 equal parts
+- | 1/2 and 3/6 are equivalent to what
+ren 1/2 | which fraction is equal to 1/2
+- | what is same as 1/2
+- | 1/2 = which fraction
+mul 1/2 4 | what is 1/2 times 4
+mul 4 1/2 | 4 times half
+mul 4 1/2 | How much is 4 times 1/2 kg?
+- | 4 times 1/2 is how many times 1
+- | how many times is 4 1/2
+- | 4 is how many times 1/2
+- | How many times 1/2 is 4
+- | 1/2 is how many times 4
+- | which times 1/2 is 4
+- | 4 rotis and 4 halves
+mul 4 3/2 | 4 times one and a half
+mul 4 3/2 | four times one and half
+mul 3/2 4 | one and a half times four
+- | multiply 4 and add 1/2
+- | multiply 4 by 1 and 1/2
+mul 1/2 5 | 1/2 into 5 into how much
+mul 1/2 5 | 1/2 multiplied to 5
+- | 1/2 into 5 + 1
+div 4 1/2 | 4 upon 1/2
+div 1/2 4 | 1/2 upon 4
+div 1/2 4 | 1/2 over 4
+div 4 1/2 | how many halves make 4
+div 4 1/2 | How many halves are in 4 rotis?
+div 4 1/2 | how many half rotis are in 4 rotis
+div 4 1/2 | how many half are there in four
+div 1/2 1/4 | How many quarters are there in a half?
+div 1/2 1/4 | how many fourths in half
+div 3/4 1/8 | how many eighths in three fourths
+div 3/4 1/8 | how many eighths are there in 3/4
+- | how many quarters and halves in 3
+div 5/2 1/2 | how many halves in two and a half
+div 5/2 1/4 | how many quarters in 2 and a half
+- | how many parts in 3/4
+- | How many parts are 1/4 of 20
+div 8 1/2 | Divide 8 rotis into halves
+div 8 1/2 | Share 8 rotis into halves
+- | divide 8 rotis into 1/2 and 1/4
+div 2/3 4 | Divide two thirds of a cake among 4 people
+div 2/3 4 | two thirds cake for 4 people
+- | divide 2/3 by 4 and by 2
+- | Divide the sum of 1/2 and 1/3 by 2
+- | Multiply the difference of 1/2 and 1/3 by 2
+- | the product of 1/2 and 1/3 added to 1
+- | quotient of 1/2 is 3
+- | value of 3 in 3/4
+- | What is the value of 1/2 in 3/4
+name 3/4 | the value of 3/4
+name 3/4 | What does 3/4 mean
+name 3/4 | what is 3/4 called
+- | 3/4 is a fraction of what
+- | 3/4 is what part of the whole
+name 3/4 | Show 3/4 of a roti
+- | show 3/4 and 1/2
+- | write 3/4 and 1/2
+- | write 3/4 of 20 as a fraction
+- | write 3/4 as 1/4 times 3
+- | express 3 as a fraction
+- | convert 1/2 to quarters
+- | change 1/2 into fourths
+- | write 1/2 in eighths
+- | write 1/2 as 4 parts
+- | 1/2 as eighths
+- | convert 1/2 hour to minutes
+- | change 3/4 kg to grams
+- | 10 percent of 1/2
+add 1/2 1/3 | half plus a third
+add 1/2 1/3 | add a half and a third
+sub 1/2 1/3 | a half less a third
+sub 1/2 1/3 | half take away a third
+sub 1/2 1/3 | take a third from a half
+div 1/2 1/3 | a half divided by a third
+div 1/2 3 | half divided into three
+mul 1/2 1/3 | a third of half
+cmp 1/2 1/3 | is a half more than a third
+cmp 1/2 1/3 | which is more a half or a third
+sub 1/2 1/3 | how much more is a half than a third
+ren 50/100 | simplify 50 by 100
+ren 50/100 | 50 by 100 in lowest form
+name 7/8 | seven eighths of the pizza
+sub 1 7/8 | one take away seven eighths
+sub 1 7/8 | 1 - seven eighths

@@ -94,6 +94,7 @@ const everyday = (seed: number): Question => {
     ask: story(these),
     answer: { kind: "amount", value: fraction(n * a, b), boxes: "mixed" },
     slips: [
+      { value: fraction(a, b), say: t(`यह तो एक ही बार का है। यहाँ ऐसे ${n} चाहिए।`, `That is only one of them. Here we need ${n}.`) },
       { value: fraction(n * a, n * b), say: t(`${n * a}/${n * b} तो एक ही ${a}/${b} जितना है। हिस्से ${n} गुना हुए, पर हरेक अब भी 1/${b} है।`, `${n * a}/${n * b} is only as much as one ${a}/${b}. There are ${n} times as many parts, but each is still 1/${b}.`) },
       { value: fraction(n * b + a, b), say: t(`यह ${n} पूरे और ${a}/${b} है। यहाँ ${a}/${b} को ही ${n} बार रखना है।`, `That is ${n} wholes and ${a}/${b}. Here we place ${a}/${b} itself ${n} times.`) },
     ],
@@ -114,7 +115,7 @@ const spot = (seed: number): Question => {
     ask: t(`कौन-सी पट्टी ${n} × ${a}/${b} दिखाती है?`, `Which bar shows ${n} × ${a}/${b}?`),
     scene: scene(shuffle(BARS).flatMap((name, row) => [
       tray(`t-${name}`, rowZ(row, 3)),
-      ...bar({ id: name, ...kinds[name], y: ON_TRAY, z: rowZ(row, 3), tap: () => name, tag: (index) => (index === 0 && kinds[name].parts <= 10 ? `1/${kinds[name].parts}` : undefined) }),
+      ...bar({ id: name, ...kinds[name], y: ON_TRAY, z: rowZ(row, 3), tap: () => name, tag: (index) => (index === 0 ? `1/${kinds[name].parts}` : undefined) }),
     ])),
     answer: { kind: "spot", right: "right" },
     slips: [

@@ -5,7 +5,7 @@
 import { BAR, DEEP, HIGH, ON_TRAY, balls, bar, length, rowZ, toneOf, tray, type Block } from "./blocks.ts";
 import { formatAsIs as show, formatMixed, fraction, isWhole, lcm, multiply, simplify, withDenominator, type Fraction } from "./fraction.ts";
 import type { Frame } from "./lesson.ts";
-import { spelled, type Problem } from "./problem.ts";
+import { sidesOf, spelled, type Problem } from "./problem.ts";
 import { t, type Text } from "./text.ts";
 
 /** Finer cuts than this are drawn as one length. */
@@ -13,15 +13,19 @@ const FINEST = 24;
 /** Bars one behind the other that still read well on a phone. */
 const MOST_BARS = 8;
 
-/** A picture; `cut` when there was not room for all of it. */
-type Picture = Readonly<{ blocks: readonly Block[]; cut: boolean }>;
+/** A picture; `cut` when there was not room for all of it, and `fine` when its parts are too small to draw. */
+type Picture = Readonly<{ blocks: readonly Block[]; cut: boolean; fine?: boolean }>;
 const whole = (...blocks: readonly (Block | readonly Block[])[]): Picture => ({ blocks: blocks.flat(), cut: false });
-const both = (...pictures: readonly Picture[]): Picture => ({ blocks: pictures.flatMap(({ blocks }) => blocks), cut: pictures.some(({ cut }) => cut) });
+const both = (...pictures: readonly Picture[]): Picture => ({ blocks: pictures.flatMap(({ blocks }) => blocks), cut: pictures.some(({ cut }) => cut), fine: pictures.some(({ fine }) => fine) });
 
-const frame = (say: Text, picture: Picture): Frame => ({
-  say: picture.cut ? t(`${say.hi} तस्वीर में सिर्फ़ शुरू की पट्टियाँ हैं।`, `${say.en} The picture shows only the first bars.`) : say,
-  scene: { blocks: picture.blocks },
-});
+/** Says so when the picture cannot show what the sentence tells. */
+const frame = (say: Text, { blocks, cut, fine }: Picture): Frame => {
+  const notes = [
+    ...(cut ? [t("तस्वीर में सिर्फ़ शुरू की पट्टियाँ हैं।", "The picture shows only the first bars.")] : []),
+    ...(fine && say.hi.includes("काट") ? [t("इतने छोटे टुकड़े दिखते नहीं, इसलिए तस्वीर में सिर्फ़ लंबाई है।", "Parts this small cannot be drawn, so the picture shows only the length.")] : []),
+  ];
+  return { say: t([say, ...notes].map(({ hi }) => hi).join(" "), [say, ...notes].map(({ en }) => en).join(" ")), scene: { blocks } };
+};
 const wholesFor = (value: Fraction) => Math.max(1, Math.ceil(value.n / value.d));
 const ids = (name: string, count: number) => Array.from({ length: count }, (_, index) => `${name}${index}`);
 const raise = (block: Block, by = 1.1): Block => ({ ...block, at: [block.at[0], block.at[1] + by, block.at[2]] });
@@ -56,8 +60,10 @@ function laid(names: readonly string[], size: number, { z = 0, bars = MOST_BARS,
 function amount(name: string, value: Fraction, options: Options = {}): Picture {
   if (value.d <= FINEST) return laid(ids(name, value.n), value.d, options);
   const { z = 0, bars = MOST_BARS } = options;
+  if (value.n === 0) return whole(tray(`tray-${name}-0`, z));
   const count = Math.min(wholesFor(value), bars);
   return {
+    fine: true,
     cut: wholesFor(value) > count,
     blocks: Array.from({ length: count }, (_, index) => {
       const at = z + rowZ(index, count);
@@ -271,7 +277,8 @@ function explainFit(a: Fraction, b: Fraction): Frame[] {
 
 function explainCompare(a: Fraction, b: Fraction): Frame[] {
   const order = a.n * b.d - b.n * a.d;
-  const more = order === 0 ? t(`दोनों बराबर हैं: ${show(a)} = ${show(b)}।`, `They are the same amount: ${show(a)} = ${show(b)}.`)
+  const same = sidesOf({ a, b }).join(" = ");
+  const more = order === 0 ? t(`दोनों बराबर हैं: ${same}।`, `They are the same amount: ${same}.`)
     : order > 0 ? t(`${show(a)} ज़्यादा है, ${show(b)} कम।`, `${show(a)} is more, ${show(b)} is less.`) : t(`${show(b)} ज़्यादा है, ${show(a)} कम।`, `${show(b)} is more, ${show(a)} is less.`);
   const then = (first: Text) => t(`${first.hi} ${more.hi}`, `${first.en} ${more.en}`);
   if (a.d === b.d) return [frame(then(t("हिस्सों की नाप एक जैसी है, इसलिए गिनती देखो।", "The parts are the same size, so look at how many.")), pair(a, b))];

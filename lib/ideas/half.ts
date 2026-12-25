@@ -2,7 +2,7 @@ import { BAR, HIGH, ON_TRAY, balls, bar, length, rowZ, tray, type Block } from "
 import { fraction } from "../fraction.ts";
 import { tasks, type Idea, type Question } from "../lesson.ts";
 import { random } from "../random.ts";
-import { t } from "../text.ts";
+import { t, type Text } from "../text.ts";
 import { blade, same, scene, tagged } from "./kit.ts";
 
 /** Two pieces of the bar, cut at a share of its length. */
@@ -52,14 +52,20 @@ const double = (each: number): Question => ({
   show: [{ say: t(`दोनों आधे बराबर हैं: ${each} और ${each} मिलकर ${2 * each}।`, `Both halves are equal: ${each} and ${each} make ${2 * each}.`), scene: scene(tray("t"), tagged(pieces(1 / 2, 0.14), `${each}`)) }],
 });
 
-const left: Question = {
+const TAKEN = [
+  t("एक पट्टी का आधा हिस्सा हट गया। कितनी पट्टी बची?", "Half of a bar is taken away. How much of the bar is left?"),
+  t("आधी चिक्की खा ली गई। कितनी चिक्की बची?", "Half of a bar of chikki was eaten. How much of the bar is left?"),
+  t("रिबन का आधा हिस्सा कट गया। कितना रिबन बचा?", "Half of a ribbon was cut off. How much of the ribbon is left?"),
+];
+
+const left = (ask: Text): Question => ({
   problem: { kind: "subtract", a: fraction(1), b: fraction(1, 2) },
-  ask: t("एक पट्टी का आधा हिस्सा हट गया। कितनी पट्टी बची?", "Half of a bar is taken away. How much of the bar is left?"),
+  ask,
   scene: scene(tray("t"), pieces(1 / 2, 0.14).map((block, index) => (index === 0 ? { ...block, look: "ghost" as const } : block))),
   answer: { kind: "amount", value: fraction(1, 2), boxes: "fraction" },
   slips: [{ value: fraction(1), say: t("एक टुकड़ा बचा है, पर वह पूरी पट्टी नहीं है। दोनों टुकड़े बराबर थे।", "One piece is left, but it is not a whole bar. The two pieces were equal.") }],
   show: [{ say: t("दोनों हिस्से बराबर थे, इसलिए बचा हुआ भी 1/2 है।", "The two parts were equal, so what is left is 1/2 too."), scene: scene(tray("t"), named(stacked(1 / 2))) }],
-};
+});
 
 type Cut = Readonly<{ at: readonly number[]; no: ReturnType<typeof t> | null }>;
 const TWO_UNEQUAL = t("इसमें दो टुकड़े हैं, पर एक लंबा है। आधे हमेशा बराबर होते हैं।", "It has two pieces, but one is longer. Halves are always equal.");
@@ -120,7 +126,7 @@ export const half: Idea = {
     switch (seed % 5) {
       case 0: case 3: return which(seed);
       case 1: return share(pick([6, 8, 10, 12, 14, 16, 18, 20]));
-      case 2: return left;
+      case 2: return left(TAKEN[Math.floor(seed / 5) % TAKEN.length]);
       default: return double(int(3, 12));
     }
   },

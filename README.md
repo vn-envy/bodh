@@ -8,7 +8,7 @@ Bodh teaches fractions as one path of 16 small ideas. It starts with half and en
 
 1. **Build** it out of 3D blocks.
 2. **Why** it works, in two to four pictures.
-3. **Practise** on real questions with new numbers every time.
+3. **Practise** on real questions, with new numbers from one to the next.
 
 Four right answers and an idea is learned. It comes back after 1, 3, 7 and 21 days, because remembering is the real test. Every idea is open from the start; the first time through one, its three parts come in order. There are no scores and no accounts.
 
@@ -50,6 +50,7 @@ Nothing else is needed: lessons, practice, reviews and typed questions all run o
 | `lib/blocks.ts` | The block world. A scene is plain data, so a lesson can be checked without a screen. |
 | `lib/lesson.ts` | What a build, a question and a slip are, and how an answer is marked. |
 | `lib/ask.ts`, `lib/explain.ts` | Reads a typed question, and works any fraction question through in blocks. |
+| `lib/practice.ts` | Which question comes next, so that none repeats within ten. |
 | `lib/path.ts`, `lib/progress.ts` | The order of ideas, what is learned, and when it comes back. |
 | `app/blocks/` | Draws a scene in 3D (three.js) or as SVG. Both use the same flat projection, so equal parts always look equal. |
 | `app/` | Five screens: home, lesson, your question, review, parents. |

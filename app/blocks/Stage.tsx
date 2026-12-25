@@ -79,6 +79,15 @@ export function Stage({ scene, onTap, picked }: {
     };
   }, []);
 
+  // Within a step a chosen block's button may go away; the focus then moves to its neighbour, not back to the top of the page.
+  const choicesRef = useRef<HTMLDivElement>(null);
+  const chosen = useRef<number | null>(null);
+  useEffect(() => {
+    const buttons = choicesRef.current?.querySelectorAll("button");
+    if (chosen.current !== null && buttons?.length && (!document.activeElement || document.activeElement === document.body)) buttons[Math.min(chosen.current, buttons.length - 1)].focus({ preventScroll: true });
+    chosen.current = null;
+  }, [scene]);
+
   // One button for each choice, however many blocks it is made of, for a child who cannot see or touch the blocks.
   const taps = onTap ? scene.blocks.filter((block, index) => block.tap && scene.blocks.findIndex(({ tap }) => tap === block.tap) === index) : [];
   const nameOf = (tap: string, index: number) => {
@@ -94,12 +103,12 @@ export function Stage({ scene, onTap, picked }: {
       <svg className="stage-tags" ref={tagsRef} viewBox={`${left} ${-top} ${width} ${height}`} aria-hidden="true"><Tags scene={scene} /></svg>
       <p className="unseen">{say(describe(scene))}</p>
       {taps.length > 0 && (
-        <div className="unseen">
+        <div className="unseen" ref={choicesRef}>
           {taps.map((block, index) => (
             <button
               type="button"
               aria-pressed={picked?.includes(block.tap!)}
-              onClick={() => onTap?.(block.tap!)}
+              onClick={() => { chosen.current = index; onTap?.(block.tap!); }}
               onFocus={() => stageRef.current?.highlight(block.id)}
               onBlur={() => stageRef.current?.highlight(null)}
               key={block.id}

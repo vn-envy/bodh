@@ -2,6 +2,7 @@ import { ON_TRAY, bar, rowZ, tray } from "../blocks.ts";
 import { explain } from "../explain.ts";
 import { fraction, gcd } from "../fraction.ts";
 import { tasks, type Idea, type Question, type Slip } from "../lesson.ts";
+import { ONLY_ONE } from "../own-question.ts";
 import { random } from "../random.ts";
 import { t } from "../text.ts";
 import { cards, ids, inTurn, piece, raised, same, scene, track } from "./kit.ts";
@@ -44,7 +45,7 @@ const together = (seed: number): Question => {
     problem: sum(pair),
     ask: t(`चिक्की का ${a}/${d} मीना ने खाया और ${c}/${d} उसके भाई ने। कुल कितना हिस्सा खाया?`, `Meena ate ${a}/${d} of a bar of chikki and her brother ate ${c}/${d}. How much did they eat in all?`),
     answer: { kind: "amount", value: fraction(a + c, d), boxes: "fraction" },
-    slips: [bottoms(pair)],
+    slips: [bottoms(pair), ...[a, c].map((one) => ({ value: fraction(one, d), say: ONLY_ONE }))],
     show: explain(sum(pair)),
   };
 };

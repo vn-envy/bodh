@@ -3,7 +3,7 @@ import { equals, fraction } from "../fraction.ts";
 import { tasks, type Frame, type Idea, type Question, type Task } from "../lesson.ts";
 import { random } from "../random.ts";
 import { t, type Text } from "../text.ts";
-import { cards, labelled, raised, scene } from "./kit.ts";
+import { cards, ids, labelled, raised, scene } from "./kit.ts";
 
 const laddoo = (index: number, x: number, y: number, z: number, wide = 1.14): Block => ({ id: `laddoo-${index}`, shape: "ball", at: [x, y + wide / 2, z], size: [wide, wide, wide], tone: "ball" });
 
@@ -75,6 +75,11 @@ const takeParts = (n: number, d: number, each: number): Question => ({
   ask: t(`${d * each} लड्डू हैं। इनका ${n}/${d} उठाओ।`, `Here are ${d * each} laddoos. Take ${n}/${d} of them.`),
   scene: scene(plate("p", alike(d, each), { tap: (part) => `take:${part}` })),
   answer: { kind: "take", count: n },
+  // A child may count parts or laddoos, so both are named.
+  slips: ids("", d).map((_, index) => index + 1).filter((took) => took !== n).map((took) => ({
+    value: took,
+    say: t(`तुमने ${took} ${took === 1 ? "हिस्सा उठाया" : "हिस्से उठाए"}, यानी ${took * each} लड्डू। चलो फिर से देखें।`, `You took ${took} part${took === 1 ? "" : "s"}, so ${took * each} laddoos. Let's look again.`),
+  })),
   show: worked(n, d, d * each),
 });
 

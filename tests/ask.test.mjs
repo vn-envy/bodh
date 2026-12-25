@@ -102,6 +102,7 @@ test("says what is the matter instead of guessing", () => {
     assert.equal(read.problem, null, typed);
     assert.ok(TROUBLE[read.trouble]?.hi && TROUBLE[read.trouble]?.en, `${typed}: ${read.trouble}`);
   }
+  for (const typed of ["2/4 = ?/6", "6/9 = ?/6", "1 1/2 = ?/4", "2 = ?/4"]) assert.equal(readQuestion(typed).trouble, "no-name", typed);
 });
 
 test("a question is never read as a different question", () => {
@@ -132,7 +133,7 @@ test("a question is never read as a different question", () => {
       assert.ok(Math.abs(value(problem).n / value(problem).d - right) < 1e-9, `${line} => ${JSON.stringify(problem)}`);
     }
   }
-  assert.ok(read >= 1300, `only ${read} of ${lines.length} are read`);
+  assert.ok(read >= 1800, `only ${read} of ${lines.length} are read`);
 });
 
 test("finds numbers however they are written", () => {
@@ -158,6 +159,29 @@ test("a picture that cannot hold every bar says so", () => {
   }
 });
 
+test("a picture whose parts are too small to draw says so", () => {
+  const note = /too small|this small/;
+  for (const [typed, fine] of [["1/2 + 1/3", false], ["7/8 + 5/12", false], ["1/7 + 1/9", true], ["2/5 - 3/8", true], ["3/25 - 3/25", false]]) {
+    assert.equal(explain(readQuestion(typed).problem).some(({ say }) => note.test(say.en)), fine, typed);
+  }
+  assert.ok(explain(readQuestion("3/25 - 3/25").problem).at(-1).scene.blocks.every(({ tone }) => tone === "tray"), "nothing is left");
+});
+
+test("a wrong answer is met with the hint that fits it", () => {
+  const hint = (typed, reply) => mark(questionFrom(readQuestion(typed).problem), reply).say.en;
+  assert.match(hint("1/5 + 1/5", f(1, 5)), /only one of the two/);
+  assert.match(hint("1/5 + 1/5", f(2, 10)), /tops and bottoms/);
+  assert.match(hint("1/2 ÷ 3", f(3, 2)), /share equally/);
+  assert.match(hint("3/4 ÷ 1/8", f(3, 32)), /how many times/);
+});
+
+test("two ways of writing one amount stay two ways", () => {
+  const question = questionFrom(readQuestion("2 1/4 or 9/4, which is more?").problem);
+  assert.equal(question.ask.en, "Which is more, 9/4 or 2 1/4?");
+  assert.deepEqual(question.answer.options.map(({ label }) => label.en), ["9/4", "2 1/4", "The same"]);
+  assert.match(question.show.at(-1).say.en, /9\/4 = 2 1\/4/);
+});
+
 test("the last picture always shows what the sentence says", () => {
   const frames = (typed) => explain(readQuestion(typed).problem);
   const left = frames("12 - 8 3/4").at(-1).scene.blocks.filter(({ tone }) => tone !== "tray");
@@ -173,6 +197,9 @@ test("the last picture always shows what the sentence says", () => {
 test("a picture in words says what is lifted, and where the flag stands", () => {
   const cut = { blocks: [tray("t"), ...bar({ id: "p", parts: 5, y: ON_TRAY }).map((block, index) => (index < 2 ? { ...block, at: [block.at[0], block.at[1] + 1.1, block.at[2]] } : block))] };
   assert.deepEqual(describe(cut), { hi: "5 बराबर टुकड़े, 2 उठे हुए", en: "5 equal pieces, 2 lifted" });
+  const cuts = (...sizes) => ({ blocks: [tray("t"), ...sizes.map((size, index) => ({ ...bar({ id: "b", parts: size, take: 1, y: ON_TRAY })[0], id: `b${index}`, at: [index * 10 - 10, 1, 0] }))] });
+  assert.match(describe(cuts(2, 4)).en, /lengths from the left 2, 1$/);
+  assert.match(describe(cuts(3, 24)).en, /lengths from the left 8, 1$/);
   const line = numberLineOf(1);
   assert.equal(describe(onLine(line, line.marks(7), line.flag(f(5, 7), "?"))).en, "a line from 0 to 1, 6 marks between 0 and 1, a flag on mark 5 after 0");
 });

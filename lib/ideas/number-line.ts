@@ -165,7 +165,7 @@ const road = (value: Fraction): Question => {
   ];
   return {
     problem: { kind: "name", a: value },
-    ask: t(`1 किलोमीटर की सड़क पर ${d} बराबर हिस्सों के निशान हैं। चाय की दुकान शुरू से ${n} हिस्से आगे है। वह शुरू से कितने किलोमीटर दूर है?`, `A 1 km road is marked into ${d} equal parts. A tea stall is ${n} parts from the start. How many km is that?`),
+    ask: t(`1 किलोमीटर की सड़क पर ${d} बराबर हिस्सों के निशान हैं। चाय की दुकान शुरू से ${n} हिस्से आगे है। यानी कितने किलोमीटर?`, `A 1 km road is marked into ${d} equal parts. A tea stall is ${n} parts from the start. How many km is that?`),
     scene: onLine(short, short.marks(d)),
     answer: { kind: "amount", value, boxes: "fraction" },
     slips: slips.filter((slip) => !equals(slip.value as Fraction, value)),

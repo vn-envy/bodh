@@ -6,20 +6,20 @@ import { Listen } from "./Listen";
 import { MathText } from "./MathText";
 import { useLanguage } from "./language";
 
-/** When a screen is replaced, its heading takes the focus that would be lost, so it is read out and in view. */
-export function useArrival<Heading extends HTMLElement>() {
+/** When a screen, or its sentence, is replaced, the heading takes the focus that would be lost, so it is read out and in view. */
+export function useArrival<Heading extends HTMLElement>(sentence?: string) {
   const heading = useRef<Heading>(null);
   useEffect(() => {
     if (!document.activeElement || document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
-  }, []);
+  }, [sentence]);
   return heading;
 }
 
 /** The one sentence this moment is about, with its Listen button. A new sentence is read out and brought into view. */
 export function Says({ text, clip }: { text: Text; clip?: string }) {
   const { say } = useLanguage();
-  const heading = useArrival<HTMLHeadingElement>();
   const sentence = say(text);
+  const heading = useArrival<HTMLHeadingElement>(sentence);
   useEffect(() => {
     // Newer browsers return a promise here, which React would take for a clean-up.
     heading.current?.scrollIntoView({ block: "nearest" });

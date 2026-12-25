@@ -37,7 +37,7 @@ function describeRow(blocks: readonly Block[], isUp: (block: Block) => boolean):
   const chosen = here.filter((block) => block.tone === "pick" && !isUp(block)).length;
   const isBall = blocks[0].shape === "ball";
   // The thin gap beside a cut piece belongs to it.
-  const widthOf = ({ size: [wide] }: Block) => (wide > BAR - 0.05 ? wide : wide + 0.14);
+  const widthOf = ({ size: [wide] }: Block) => (wide > BAR - 0.05 ? wide : wide < 0.56 ? wide / 0.8 : wide + 0.14);
   const widths = here.map(widthOf);
   const shortest = Math.min(...widths);
   const equal = widths.every((width) => Math.abs(width - widths[0]) < 0.05);
@@ -48,7 +48,7 @@ function describeRow(blocks: readonly Block[], isUp: (block: Block) => boolean):
   const lengths = [...here].sort((one, other) => one.at[0] - other.at[0]).map((block) => {
     const exact = widthOf(block) / shortest;
     const half = Math.round(exact * 2) / 2;
-    const size = Math.abs(exact - half) < 0.12 ? half : Math.round(exact * 10) / 10;
+    const size = Math.abs(exact - half) < 0.1 ? half : Math.round(exact * 10) / 10;
     return isUp(block) ? t(`${size} (उठा हुआ)`, `${size} (lifted)`) : t(`${size}`, `${size}`);
   });
   return list([

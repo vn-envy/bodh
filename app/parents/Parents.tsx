@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { IDEAS } from "../../lib/ideas";
 import { IDEA_IDS, MARBLE, PATH, type IdeaId } from "../../lib/path";
 import { GAPS, NO_PROGRESS, RIGHT_TO_LEARN, isDue, isLearned, of } from "../../lib/progress";
@@ -25,6 +25,8 @@ export function Parents() {
   const progress = ready ? saved : NO_PROGRESS;
   const now = useNow();
   const [asking, setAsking] = useState(false);
+  const soFar = useRef<HTMLHeadingElement>(null);
+  const settle = () => { setAsking(false); soFar.current?.focus(); };
   const learned = PATH.filter(({ id }) => isLearned(progress, id));
   const started = PATH.some(({ id }) => of(progress, id).asked > 0) || progress.question !== null;
   const day = (time: number) => new Intl.DateTimeFormat(language === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "long" }).format(time);
@@ -50,7 +52,7 @@ export function Parents() {
           `A learned idea comes back after ${GAPS.join(", ")} days. Remembering it is the real test.`,
         ))}</p>
 
-        <h2>{say(t("अब तक", "So far"))}</h2>
+        <h2 tabIndex={-1} ref={soFar}>{say(t("अब तक", "So far"))}</h2>
         {learned.length === 0
           ? <p>{say(t("इस फ़ोन या कंप्यूटर पर अभी कोई बात पूरी नहीं हुई है।", "No idea has been finished on this device yet."))}</p>
           : (
@@ -102,8 +104,8 @@ export function Parents() {
         ))}</p>
         {started && (asking ? (
           <div className="does does-pair">
-            <button className="quiet-button" type="button" onClick={() => setAsking(false)}>{say(t("रहने दें", "Keep it"))}</button>
-            <button className="main-button" type="button" onClick={() => { clearProgress(); setAsking(false); }}>{say(t("हाँ, सब मिटाएँ", "Yes, erase everything"))}</button>
+            <button className="quiet-button" type="button" autoFocus onClick={settle}>{say(t("रहने दें", "Keep it"))}</button>
+            <button className="main-button" type="button" onClick={() => { clearProgress(); settle(); }}>{say(t("हाँ, सब मिटाएँ", "Yes, erase everything"))}</button>
           </div>
         ) : <button className="quiet-button" type="button" onClick={() => setAsking(true)}>{say(t("इस डिवाइस से प्रगति मिटाएँ", "Erase progress on this device"))}</button>)}
       </main>

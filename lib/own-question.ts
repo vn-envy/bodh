@@ -2,14 +2,17 @@ import { bar, tray, ON_TRAY } from "./blocks.ts";
 import { formatAsIs, fraction, isWhole } from "./fraction.ts";
 import { explain } from "./explain.ts";
 import type { Question, Slip } from "./lesson.ts";
-import { asked, solve, type Problem } from "./problem.ts";
+import { asked, sidesOf, solve, type Problem } from "./problem.ts";
 import { t } from "./text.ts";
+
+export const ONLY_ONE = t("यह तो एक ही है। दूसरे को भी जोड़ो।", "That is only one of the two. Add the other one too.");
 
 /** The wrong turns children most often take with each kind of problem. */
 export function slipsFor(problem: Problem): Slip[] {
   const slips: Slip[] = [];
   if (problem.kind === "add") {
     slips.push({ value: { n: problem.a.n + problem.b.n, d: problem.a.d + problem.b.d }, say: t("ऊपर-नीचे दोनों जोड़ दिए। नीचे की संख्या हिस्से की नाप है, वह जोड़ी नहीं जाती।", "You added tops and bottoms. The bottom number is the size of a part, so it is not added.") });
+    for (const value of [problem.a, problem.b]) slips.push({ value, say: ONLY_ONE });
     if (problem.a.d !== problem.b.d) for (const d of [problem.a.d, problem.b.d]) slips.push({ value: { n: problem.a.n + problem.b.n, d }, say: t("हिस्सों की नाप अलग है। पहले दोनों को एक ही नाप में काटो।", "The parts are different sizes. Cut both into the same size first.") });
   }
   if (problem.kind === "subtract" && problem.a.d !== problem.b.d) {
@@ -22,8 +25,11 @@ export function slipsFor(problem: Problem): Slip[] {
   }
   if (problem.kind === "divide") {
     const { a, b } = problem;
-    slips.push({ value: { n: a.n * b.n, d: a.d * b.d }, say: t("यह गुणा है। भाग पूछता है: इसमें वह कितनी बार आता है?", "That multiplies them. Dividing asks how many times one fits in the other.") });
-    slips.push({ value: { n: a.d * b.n, d: a.n * b.d }, say: t("यह उल्टा है। किसमें कौन आता है, फिर से देखो।", "That is the other way round. Look again at which one fits in which.") });
+    // Dividing by a whole number is shown as sharing, and by a part as fitting.
+    const [multiplied, turned] = isWhole(b)
+      ? [t("यह गुणा है। यहाँ बराबर बाँटना है।", "That multiplies them. Here we share equally."), t("यह उल्टा है। देखो, क्या बाँटना है और कितनों में।", "That is the other way round. Look at what is shared, and into how many.")]
+      : [t("यह गुणा है। भाग पूछता है: इसमें वह कितनी बार आता है?", "That multiplies them. Dividing asks how many times one fits in the other."), t("यह उल्टा है। किसमें कौन आता है, फिर से देखो।", "That is the other way round. Look again at which one fits in which.")];
+    slips.push({ value: { n: a.n * b.n, d: a.d * b.d }, say: multiplied }, { value: { n: a.d * b.n, d: a.n * b.d }, say: turned });
   }
   const answer = solve(problem);
   return slips.filter(({ value }) => typeof value === "object" && value.d !== 0 && (typeof answer !== "object" || value.n * answer.d !== answer.n * value.d));
@@ -35,9 +41,8 @@ export function questionFrom(problem: Problem, ask = asked(problem)): Question {
   const show = explain(problem);
   const { a } = problem;
   if (problem.kind === "compare") {
-    const name = formatAsIs(a);
-    const other = formatAsIs(problem.b);
-    return { problem, ask, show, answer: { kind: "choice", right: answer as string, options: [{ id: "a", label: t(name, name) }, { id: "b", label: t(other, other) }, { id: "same", label: t("दोनों बराबर", "The same") }] } };
+    const [name, other] = sidesOf(problem);
+    return { problem, ask, show, answer: { kind: "choice", right: answer as string, options: [{ id: "a", label: t(name, name) }, ...(name === other ? [] : [{ id: "b", label: t(other, other) }]), { id: "same", label: t("दोनों बराबर", "The same") }] } };
   }
   if (problem.kind === "name" && a.n <= a.d && a.d > 12) {
     return {

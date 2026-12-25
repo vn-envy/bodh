@@ -8,7 +8,7 @@ import { questionFrom } from "../../lib/own-question";
 import { routeTo } from "../../lib/path";
 import { asked, ideaFor } from "../../lib/problem";
 import { NO_PROGRESS, isLearned } from "../../lib/progress";
-import { t } from "../../lib/text";
+import { t, type Text } from "../../lib/text";
 import { AskBox } from "../ui/AskBox";
 import { Bodh } from "../ui/Bodh";
 import { Exercise } from "../ui/Exercise";
@@ -18,15 +18,20 @@ import { Top } from "../ui/Top";
 import { useLanguage } from "../ui/language";
 import { update, useProgress, useReady } from "../ui/progress";
 
-function Solved() {
+function Heading({ text, className }: { text: Text; className?: string }) {
   const { say } = useLanguage();
   const heading = useArrival<HTMLHeadingElement>();
+  return <h1 className={className} tabIndex={-1} ref={heading}><MathText>{say(text)}</MathText></h1>;
+}
+
+function Solved() {
+  const { say } = useLanguage();
   return (
     <>
       <Top />
       <main className="page done" id="main">
         <Bodh pose="celebrate" size={120} />
-        <h1 tabIndex={-1} ref={heading}>{say(t("तुमने अपना सवाल ख़ुद हल किया!", "You solved your own question!"))}</h1>
+        <Heading text={t("तुमने अपना सवाल ख़ुद हल किया!", "You solved your own question!")} />
         <div className="does">
           <Link className="main-button" href="/">{say(t("घर चलो", "Go home"))}</Link>
         </div>
@@ -54,7 +59,7 @@ export function Ask() {
       <>
         <Top />
         <main className="page" id="main">
-          <h1>{say(t("अपना सवाल लिखो", "Type your question"))}</h1>
+          <Heading text={t("अपना सवाल लिखो", "Type your question")} />
           <p>{say(t("जैसे 5/6 + 1/4, या “20 का 3/4”", "Like 5/6 + 1/4, or “3/4 of 20”"))}</p>
           <AskBox start={progress.question ?? ""} key={progress.question ?? ""} />
         </main>
@@ -93,7 +98,7 @@ export function Ask() {
       <Top />
       <main className="page" id="main">
         <p className="small">{say(t("तुम्हारा सवाल", "Your question"))}</p>
-        <h1 className="own-question"><MathText>{say(asked(problem))}</MathText></h1>
+        <Heading className="own-question" text={asked(problem)} />
         {left.length > 0 ? (
           <>
             <p>{say(left.length === 1

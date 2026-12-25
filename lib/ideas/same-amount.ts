@@ -116,7 +116,7 @@ const CHIKKIS = [[2, 3, 4], [3, 4, 2], [3, 5, 2], [2, 3, 3], [3, 4, 4], [2, 5, 4
 const chikki = ([n, d, k]: (typeof CHIKKIS)[number]): Question => ({
   problem: { kind: "of", a: fraction(n, d), n: d * k },
   ask: t(
-    `आशा ने अपनी चिक्की का ${n}/${d} खाया। इमरान की चिक्की उतनी ही बड़ी है, पर ${d * k} बराबर टुकड़ों में कटी है। उतना ही खाने के लिए इमरान को कितने टुकड़े चाहिए?`,
+    `आशा ने अपनी चिक्की का ${n}/${d} खाया। इमरान की चिक्की उतनी ही बड़ी है, पर उसके ${d * k} बराबर टुकड़े हैं। उतना खाने में कितने टुकड़े लगेंगे?`,
     `Asha ate ${n}/${d} of a bar of chikki. Imran's bar is the same size, cut into ${d * k} equal pieces. How many of his pieces match that?`,
   ),
   answer: { kind: "amount", value: fraction(n * k), boxes: "whole" },

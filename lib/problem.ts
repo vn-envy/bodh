@@ -52,10 +52,14 @@ export function ideaFor(problem: Problem): IdeaId {
 
 const SIGN = { add: "+", subtract: "−", multiply: "×", divide: "÷" } as const;
 
+/** The two sides of a comparison. 9/4 and 2 1/4 are kept as the same fraction, so one of them is written the other way. */
+export const sidesOf = ({ a, b }: Readonly<{ a: Fraction; b: Fraction }>): readonly [string, string] =>
+  [formatAsIs(a), a.n === b.n && a.d === b.d ? formatMixed(b) : formatAsIs(b)];
+
 /** The problem in school notation, the same in every language. */
 export function notation(problem: Problem): string {
   switch (problem.kind) {
-    case "compare": return `${formatAsIs(problem.a)} ? ${formatAsIs(problem.b)}`;
+    case "compare": return sidesOf(problem).join(" ? ");
     case "of": return `${formatAsIs(problem.a)} × ${problem.n}`;
     case "rename": return problem.d ? `${formatAsIs(problem.a)} = ?/${problem.d}` : `${formatAsIs(problem.a)} = ?`;
     case "name": return formatAsIs(problem.a);
@@ -76,7 +80,10 @@ export function written(problem: Problem): string {
 /** The problem as a question. */
 export function asked(problem: Problem): Text {
   switch (problem.kind) {
-    case "compare": return t(`${formatAsIs(problem.a)} और ${formatAsIs(problem.b)} में कौन ${problem.less ? "कम" : "ज़्यादा"} है?`, `Which is ${problem.less ? "less" : "more"}, ${formatAsIs(problem.a)} or ${formatAsIs(problem.b)}?`);
+    case "compare": {
+      const [one, other] = sidesOf(problem);
+      return t(`${one} और ${other} में कौन ${problem.less ? "कम" : "ज़्यादा"} है?`, `Which is ${problem.less ? "less" : "more"}, ${one} or ${other}?`);
+    }
     case "of": return t(`${problem.n} का ${formatAsIs(problem.a)} कितना है?`, `How much is ${formatAsIs(problem.a)} of ${problem.n}?`);
     case "rename": return problem.d
       ? t(`${formatAsIs(problem.a)} = ?/${problem.d}`, `${formatAsIs(problem.a)} = ?/${problem.d}`)

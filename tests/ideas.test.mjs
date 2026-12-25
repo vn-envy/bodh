@@ -4,6 +4,7 @@ import { describe } from "../lib/describe.ts";
 import { IDEAS } from "../lib/ideas/index.ts";
 import { mark } from "../lib/lesson.ts";
 import { IDEA_IDS } from "../lib/path.ts";
+import { APART, practice, sameness } from "../lib/practice.ts";
 import { finishable, offers, walk } from "./walk.mjs";
 
 // IDEA=half node --test tests/ideas.test.mjs checks one idea.
@@ -25,7 +26,7 @@ function goodText(text, where) {
 
 function goodSentence(text, where) {
   goodText(text, where);
-  assert.ok(text.en.split(/\s+/).length <= 26, `${where}: too long for a child: ${text.en}`);
+  for (const words of [text.hi, text.en]) assert.ok(words.split(/\s+/).length <= 26, `${where}: too long for a child: ${words}`);
 }
 
 const reach = ({ at, size }, axis) => [at[axis] - size[axis] / 2, at[axis] + size[axis] / 2];
@@ -149,5 +150,14 @@ for (const id of ids) {
     const repeats = seen.filter((question, index) => index > 0 && question === seen[index - 1]).length;
     assert.ok(repeats <= 4, `${repeats} questions come twice in a row`);
     assert.ok(new Set(SEEDS.slice(0, 8).map((seed) => idea.question(seed).answer.kind + idea.question(seed).ask.en.replace(/\d+/g, "#"))).size >= 2, "only one sort of question");
+  });
+
+  test(`${id}: practice never repeats a question a child just had`, () => {
+    const had = SEEDS.map((turn) => {
+      const question = practice(id, turn);
+      goodQuestion(question, `turn ${turn}`);
+      return sameness(question);
+    });
+    had.forEach((same, turn) => assert.ok(!had.slice(Math.max(0, turn - APART), turn).includes(same), `turn ${turn} asks again: ${practice(id, turn).ask.en}`));
   });
 }

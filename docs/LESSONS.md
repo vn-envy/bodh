@@ -6,7 +6,7 @@ Every idea has the same three parts, and nothing else:
 
 1. **Build.** The child makes the idea out of blocks they already know. 3 to 6 steps.
 2. **Why.** Two to four still pictures that say, in plain words, why it works.
-3. **Practise.** Endless real questions with new numbers. Four right answers and the idea is learned.
+3. **Practise.** Real questions that never run out; none comes back within ten others. Four right answers and the idea is learned.
 
 ## Rules
 

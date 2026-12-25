@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { IDEAS } from "../../lib/ideas";
 import type { IdeaId } from "../../lib/path";
+import { practice } from "../../lib/practice";
 import { of, reviewQueue, reviewed } from "../../lib/progress";
 import { t, type Text } from "../../lib/text";
 import { Bodh } from "../ui/Bodh";
@@ -54,7 +55,7 @@ function Round({ now: started }: { now: number }) {
         {queue.map((_, index) => <i className={index < turn ? "dot dot-full" : "dot"} key={index} />)}
       </p>
       <Exercise
-        question={IDEAS[now.id].question(now.seed)}
+        question={practice(now.id, now.seed)}
         turn={now.seed}
         nextLabel={t("आगे", "Next")}
         onAnswered={(right) => {

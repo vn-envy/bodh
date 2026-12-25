@@ -40,5 +40,6 @@ next-env.d.ts
 *.tsbuildinfo
 /dist/
 /.wrangler/
-/outputs/
+# Invites that work are written here, wherever the script is run from.
+outputs/
 /work/

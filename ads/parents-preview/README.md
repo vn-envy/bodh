@@ -14,7 +14,7 @@ Everything in it is drawn by the code here. Nothing is bought or licensed from a
 | Blocks, letters, jugs and Bodh the elephant | `src/things.js`, `make/elephant.py`, `make/glyphs.py` |
 | Light, shadow, focus and movement blur | `src/engine.js` |
 | Music and sounds, made from plain waves | `make/music.py`, `make/level.sh` |
-| Pictures of the real lesson | `data/screens/`, taken by `make/screens.mjs` |
+| Pictures of the real lesson | `data/screens/`, taken by `make/screens.mjs` from a copy on this computer |
 
 ## Make the film again
 

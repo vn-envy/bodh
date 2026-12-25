@@ -91,8 +91,8 @@ export function Parents() {
 
         <h2>{say(t("आपके बच्चे की जानकारी", "Your child's information"))}</h2>
         <p>{say(t(
-          "खाता नहीं बनता, विज्ञापन नहीं हैं, और बच्चे पर नज़र नहीं रखी जाती। सीखी हुई बातें सिर्फ़ इसी डिवाइस पर रहती हैं। ",
-          "There is no account, no advertising and no tracking. What your child has learned stays on this device only.",
+          "खाता नहीं बनता, विज्ञापन नहीं हैं, और बच्चे पर नज़र नहीं रखी जाती। सीखी हुई बातें सिर्फ़ इसी डिवाइस पर रहती हैं। अगर आप निमंत्रण से आए हैं, तो उसे याद रखने के लिए एक कुकी रहती है। वह किसी और काम नहीं आती।",
+          "There is no account, no advertising and no tracking. What your child has learned stays on this device only. If you came with an invite, one cookie remembers it and does nothing else.",
         ))}</p>
         <p>{say(t(
           "कुछ साइटों पर Bodh सवाल की फ़ोटो भी पढ़ सकता है। तब पूरी फ़ोटो, या शब्दों में लिखा सवाल, पढ़ने के लिए OpenAI को भेजा जाता है, और OpenAI उसे 30 दिन तक रख सकता है। Bodh उसे सहेजता नहीं। कोई इसका बहुत ज़्यादा इस्तेमाल न करे, इसलिए Bodh गिनता है कि इसे कितनी बार इस्तेमाल किया गया। इस गिनती के लिए वह आपका इंटरनेट पता नहीं रखता, सिर्फ़ उससे बना एक कोड रखता है, जिसे Bodh के बाहर कोई वापस पते में नहीं बदल सकता।",

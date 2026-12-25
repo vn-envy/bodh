@@ -1,5 +1,5 @@
 import {createRequire} from 'node:module'; const {chromium}=await import('playwright').catch(()=>createRequire('/opt/')('playwright'));
-const BASE='https://bodh.neekhil-leadsy.workers.dev';
+const BASE='http://localhost:4173'; // first run "npm run preview" in the main folder
 const b=await chromium.launch(process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{});
 const c=await b.newContext({viewport:{width:390,height:800},deviceScaleFactor:3,hasTouch:true,isMobile:true});
 await c.addInitScript(()=>{localStorage.setItem('bodh:language','en'); if(!localStorage.getItem('bodh:progress:v1')) localStorage.setItem('bodh:progress:v1',JSON.stringify({ideas:{'how-many-fit':{right:0,gap:null,due:null,asked:2}},question:null}))});

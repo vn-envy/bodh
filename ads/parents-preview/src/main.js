@@ -1,0 +1,11 @@
+import { Film } from './engine.js'; import { build, cues, TOTAL } from './shots.js'; import { write } from './words.js';
+const q = new URLSearchParams(location.search), W = Math.round(1080 * Number(q.get('scale') ?? 1)), H = Math.round(1920 * Number(q.get('scale') ?? 1)), N = Number(q.get('n') ?? 8);
+const load = async (name, url, weight) => { const f = new FontFace(name, `url(${url})`, { weight }); await f.load(); document.fonts.add(f); };
+const image = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+await Promise.all([load('Baloo 2', '/data/la.ttf', '800'), load('Baloo 2', '/data/la.ttf', '700')]);
+const images = Object.fromEntries(await Promise.all(['build-1', 'why-1', 'practise'].map(async (n) => [n, await image(`/data/screens/${n}.png`)])));
+const gl = document.createElement('canvas'); const film = new Film(gl, W, H, N); const page = document.createElement('canvas'); page.width = W; page.height = H; const g = page.getContext('2d'); document.body.append(page);
+const shots = await build(images);
+window.total = TOTAL; window.cuts = shots.map((s) => [s.id, s.from, s.to]);
+window.shoot = async (t, type = 'image/jpeg', quality = 0.95) => { const s = shots.find((x) => t >= x.from && t < x.to) ?? shots.at(-1); film.frame(t, (u) => s.at(Math.max(0, u))); g.drawImage(gl, 0, 0); write(g, W, H, t); const b = await new Promise((f) => page.toBlob(f, type, quality)); const a = new Uint8Array(await b.arrayBuffer()); let o = ''; for (let i = 0; i < a.length; i += 32768) o += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(o); };
+window.cues = () => { shots.forEach((s) => s.at(s.from + 0.01)); return cues; }; window.ready = true;

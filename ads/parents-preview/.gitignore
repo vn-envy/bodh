@@ -1,0 +1,12 @@
+# Built by make.sh
+/npm/
+/venv/
+/frames/
+/look/
+/film.out.js
+/bodh-ad*.mp4
+/data/*
+!/data/timing.json
+!/data/screens/
+/voice/*
+!/voice/track.flac

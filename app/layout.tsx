@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { SITE } from "../lib/site";
 import { SkipLink } from "./ui/SkipLink";
 import { openAgain } from "./ui/open-again";
 import "./app.css";
-
-/** Where Bodh lives. Shared links need the full address for their picture. */
-const SITE = "https://bodh.neekhil-leadsy.workers.dev";
 
 const title = "Bodh: fractions, one idea at a time";
 const description = "Learn fractions by building them. Start with half, and every new idea is made from the one before it. In Hindi and English, for ages 8 to 12.";

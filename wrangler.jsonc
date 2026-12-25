@@ -5,14 +5,25 @@
   "compatibility_date": "2026-05-15",
   "compatibility_flags": ["nodejs_compat"],
 
-  // Every page is a finished file, so lessons never wait for the Worker. Only these two routes run code.
+  // Every page is a finished file. The Worker hands it over only to invited families (worker/invite.ts).
+  // Scripts, fonts and pictures skip that check: they are quicker and free that way, and open no lesson on their own.
   "assets": {
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/read", "/api/voice/*"]
+    "run_worker_first": ["/*", "!/assets/*", "!/fonts/*", "!/art/*", "!/icon.png", "!/og.jpg"]
   },
 
-  // For your own domain, add this line and change SITE in app/layout.tsx:
+  "vars": {
+    // "invited" or "everyone".
+    "BODH_OPEN_TO": "invited",
+    // Invite codes that should stop working, with a space between them. The working ones are a secret, BODH_INVITES.
+    "BODH_WITHDRAWN": ""
+  },
+
+  // For your own domain, add this line and change SITE in lib/site.ts:
   // "routes": [{ "pattern": "bodh.example.org", "custom_domain": true }],
+  // Keeps a copy on this computer at localhost, which is open without an invite, even after a domain is added.
+  "dev": { "host": "localhost" },
   "workers_dev": true,
   "preview_urls": false,
 

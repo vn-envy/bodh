@@ -1,0 +1,18 @@
+# The home page's data has another name as a file.
+/.rsc /index.rsc 200
+
+# Links people may have kept from Bodh's first version.
+/diagnose /ask 308
+/diagnose/ /ask 308
+/how-it-works /parents 308
+/how-it-works/ /parents 308
+/learn / 308
+/learn/ / 308
+/demo /learn/divide 308
+/demo/ /learn/divide 308
+/climb / 308
+/climb/ / 308
+/judge-tour / 308
+/judge-tour/ / 308
+/judge-tour/seed-01 / 308
+/science/evaporation / 308

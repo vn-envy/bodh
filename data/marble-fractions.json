@@ -1,0 +1,327 @@
+{
+  "source": {
+    "name": "Marble Skill Taxonomy",
+    "repository": "https://github.com/withmarbleapp/os-taxonomy",
+    "commit": "d0e68328407b5c60a45f1e40bc0ef3a4e601284e",
+    "databaseLicense": "ODbL-1.0",
+    "contentLicense": "CC-BY-SA-4.0"
+  },
+  "ideas": [
+    {
+      "id": "half",
+      "buildsOn": [],
+      "topics": [
+        {
+          "id": "mt_-hTTat0mBR",
+          "name": "What Is a Half?",
+          "ages": [
+            5,
+            8
+          ],
+          "ncert": []
+        }
+      ]
+    },
+    {
+      "id": "equal-parts",
+      "buildsOn": [
+        "half"
+      ],
+      "topics": [
+        {
+          "id": "mt_Xp-rj46S2w",
+          "name": "Partitioning shapes into equal shares",
+          "ages": [
+            6,
+            8
+          ],
+          "ncert": []
+        }
+      ]
+    },
+    {
+      "id": "part-of-a-group",
+      "buildsOn": [
+        "half"
+      ],
+      "topics": [
+        {
+          "id": "mt_cFltwUQi-d",
+          "name": "Fractions of amounts",
+          "ages": [
+            6,
+            9
+          ],
+          "ncert": [
+            "IN-NCERT-LO-2017-MATH-G4-LO02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name-a-part",
+      "buildsOn": [
+        "equal-parts",
+        "part-of-a-group"
+      ],
+      "topics": [
+        {
+          "id": "mt_ndGqFPWyen",
+          "name": "Fractions of a whole",
+          "ages": [
+            7,
+            9
+          ],
+          "ncert": [
+            "IN-NCERT-NCFSE-2023-ED2024-PREP-MATH-COMP-C-1.2",
+            "IN-NCERT-NCFSE-2023-ED2024-PREP-MATH-GOAL-CG-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more-than-one",
+      "buildsOn": [
+        "name-a-part"
+      ],
+      "topics": [
+        {
+          "id": "mt_09sySPqM9Z",
+          "name": "Fractions as sums of unit fractions",
+          "ages": [
+            8,
+            10
+          ],
+          "ncert": []
+        },
+        {
+          "id": "mt_o_p-3tCxiM",
+          "name": "Mixed numbers and improper fractions",
+          "ages": [
+            9,
+            11
+          ],
+          "ncert": []
+        }
+      ]
+    },
+    {
+      "id": "number-line",
+      "buildsOn": [
+        "name-a-part"
+      ],
+      "topics": [
+        {
+          "id": "mt_Kr3IyA6m-O",
+          "name": "Fractions on a number line",
+          "ages": [
+            7,
+            10
+          ],
+          "ncert": [
+            "IN-NCERT-NCFSE-2023-ED2024-PREP-MATH-COMP-C-1.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same-amount",
+      "buildsOn": [
+        "number-line"
+      ],
+      "topics": [
+        {
+          "id": "mt_Ep7TDFuYUa",
+          "name": "Equivalent fractions on a number line",
+          "ages": [
+            7,
+            10
+          ],
+          "ncert": [
+            "IN-NCERT-LO-2017-MATH-G4-LO02",
+            "IN-NCERT-LO-2017-MATH-G5-LO02"
+          ]
+        },
+        {
+          "id": "mt_ebPelt-qAl",
+          "name": "Equivalent fractions (age 9+)",
+          "ages": [
+            9,
+            11
+          ],
+          "ncert": []
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "buildsOn": [
+        "name-a-part"
+      ],
+      "topics": [
+        {
+          "id": "mt_SXbZ3bC9z7",
+          "name": "Comparing fractions (age 9+)",
+          "ages": [
+            9,
+            12
+          ],
+          "ncert": [
+            "IN-NCERT-NCFSE-2023-ED2024-PREP-MATH-COMP-C-1.2"
+          ]
+        },
+        {
+          "id": "mt_HnKbuCliNS",
+          "name": "Comparing fractions (age 8+)",
+          "ages": [
+            8,
+            10
+          ],
+          "ncert": []
+        }
+      ]
+    },
+    {
+      "id": "add-same",
+      "buildsOn": [
+        "number-line"
+      ],
+      "topics": [
+        {
+          "id": "mt_CBHwluE6Lp",
+          "name": "Adding Fractions (Same Denominator)",
+          "ages": [
+            8,
+            10
+          ],
+          "ncert": []
+        }
+      ]
+    },
+    {
+      "id": "add-different",
+      "buildsOn": [
+        "more-than-one",
+        "same-amount",
+        "add-same"
+      ],
+      "topics": [
+        {
+          "id": "mt_-V7EnqU7gG",
+          "name": "Adding fractions (different denominators)",
+          "ages": [
+            9,
+            11
+          ],
+          "ncert": []
+        }
+      ]
+    },
+    {
+      "id": "times",
+      "buildsOn": [
+        "more-than-one"
+      ],
+      "topics": [
+        {
+          "id": "mt_TgHxujL81r",
+          "name": "Multiplying fractions",
+          "ages": [
+            9,
+            12
+          ],
+          "ncert": []
+        }
+      ]
+    },
+    {
+      "id": "part-of-a-part",
+      "buildsOn": [
+        "same-amount",
+        "times"
+      ],
+      "topics": [
+        {
+          "id": "mt_AabJisinfi",
+          "name": "Multiplying fractions (age 10+)",
+          "ages": [
+            10,
+            13
+          ],
+          "ncert": []
+        }
+      ]
+    },
+    {
+      "id": "fair-share",
+      "buildsOn": [
+        "times"
+      ],
+      "topics": [
+        {
+          "id": "mt_4Km38F4L-6",
+          "name": "Fractions of a whole (age 10+)",
+          "ages": [
+            10,
+            12
+          ],
+          "ncert": [
+            "IN-NCERT-NCFSE-2023-ED2024-PREP-MATH-COMP-C-1.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-many-fit",
+      "buildsOn": [
+        "times"
+      ],
+      "topics": [
+        {
+          "id": "mt_1PAWhRhpdg",
+          "name": "Dividing by Fractions",
+          "ages": [
+            10,
+            12
+          ],
+          "ncert": []
+        }
+      ]
+    },
+    {
+      "id": "share-a-part",
+      "buildsOn": [
+        "part-of-a-part",
+        "fair-share"
+      ],
+      "topics": [
+        {
+          "id": "mt_ifPDOYvUqm",
+          "name": "Dividing fractions (unit fractions)",
+          "ages": [
+            10,
+            13
+          ],
+          "ncert": []
+        }
+      ]
+    },
+    {
+      "id": "divide",
+      "buildsOn": [
+        "share-a-part"
+      ],
+      "topics": [
+        {
+          "id": "mt_9Y96vxG_LH",
+          "name": "Dividing fractions",
+          "ages": [
+            11,
+            13
+          ],
+          "ncert": []
+        }
+      ]
+    }
+  ]
+}

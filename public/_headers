@@ -1,0 +1,18 @@
+# Nothing a page loads or sends can go anywhere but this site.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+  Referrer-Policy: same-origin
+  X-Content-Type-Options: nosniff
+
+# The data a page needs when a child moves on without a full reload.
+/*.rsc
+  Content-Type: text/x-component
+
+# A changed font or picture reaches every child within a week.
+# /assets has no such rule on purpose: it would also cover missing files, and a script
+# that was missing for a moment during an update would stay missing on that child's phone.
+/fonts/*
+  Cache-Control: public, max-age=604800
+/art/*
+  Cache-Control: public, max-age=604800

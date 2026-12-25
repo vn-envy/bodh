@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bodh",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Every page is a finished file, so lessons never wait for the Worker. Only these two routes run code.
+  "assets": {
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/read", "/api/voice/*"]
+  },
+
+  // For your own domain, add this line and change SITE in app/layout.tsx:
+  // "routes": [{ "pattern": "bodh.example.org", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // Cloudflare's logs would hold the network addresses of children, so none are kept.
+  "observability": { "enabled": false }
+}

@@ -1,12 +1,13 @@
 """Outlines of the words that stand on the table as solid letters. HarfBuzz joins Hindi and Telugu letters correctly."""
 import json, uharfbuzz as hb
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.removeOverlaps import removeOverlaps
 F='npm/node_modules/@fontsource/'
 FONTS=dict(la='baloo-2/files/baloo-2-latin-800-normal.woff2',hi='baloo-2/files/baloo-2-devanagari-800-normal.woff2',te='baloo-tammudu-2/files/baloo-tammudu-2-telugu-700-normal.woff2')
 WORDS=[('la',c) for c in ['0','1','2','3','4','8','12','=','×','÷','?','Why?','100','Half','B','o','d','h','Free','16']]+[('hi','आधा'),('te','సగం')]
 out={}
 for k,p in FONTS.items():
-    t=TTFont(F+p); t.flavor=None; t.save(f'data/{k}.ttf')
+    t=TTFont(F+p); t.flavor=None; removeOverlaps(t); t.save(f'data/{k}.ttf')  # merged outlines, or the holes in d and 8 fill up
 for k,w in WORDS:
     face=hb.Face(hb.Blob.from_file_path(f'data/{k}.ttf')); font=hb.Font(face); u=face.upem
     b=hb.Buffer(); b.add_str(w); b.guess_segment_properties(); hb.shape(font,b)

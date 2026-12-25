@@ -1,7 +1,7 @@
 # Everything from words to finished film. Needs Node, Python 3, ffmpeg and a Chromium that Playwright can start.
 set -e; cd "$(dirname "$0")"
 [ -d npm/node_modules ] || (mkdir -p npm && cd npm && npm init -y >/dev/null && npm i three@0.188.0 esbuild@0.28.2 @dimforge/rapier3d-compat@0.21.0 @fontsource/baloo-2@5.3.1 @fontsource/baloo-tammudu-2@5.3.1)
-[ -d venv ] || (python3 -m venv venv && ./venv/bin/pip install numpy scipy soundfile kokoro-onnx uharfbuzz fonttools brotli scikit-image faster-whisper)
+[ -d venv ] || (python3 -m venv venv && ./venv/bin/pip install numpy scipy soundfile kokoro-onnx uharfbuzz skia-pathops fonttools brotli scikit-image faster-whisper)
 mkdir -p voice/lines data frames
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -f voice/track.flac ] || [ -f voice/$f ] || curl -sSL -o voice/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
 P=./venv/bin/python

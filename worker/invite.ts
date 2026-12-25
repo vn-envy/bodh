@@ -25,8 +25,11 @@ const headers = {
   "x-robots-tag": "noindex",
 };
 
-/** People type small letters, leave out the hyphen or add a space. */
-const plain = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+/** People paste the whole link, type small letters or हिंदी digits, leave out the hyphen or add a space. */
+function plain(code: string) {
+  const own = /\/invite\/([^/?#\s]+)/i.exec(code)?.[1] ?? code;
+  return own.normalize("NFKC").replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x966)).toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
 const codesIn = (list = "") => new Set(list.split(/[\s,]+/).map(plain));
 
 function works(code: string | null, env: InviteEnv) {
@@ -93,7 +96,9 @@ export async function atTheDoor(request: Request, env: InviteEnv): Promise<Respo
   const { code, to } = looking ? { code: inLink(door[1]), to: url.searchParams.get("to") } : await typed(request);
   if (works(code, env)) return go(request, pageOf(to), code);
   if (inside) return go(request, pageOf(to));
-  const refused = !looking || Boolean(code) || Boolean(known);
+  // Shown at an address of its own, because a browser cannot go back to the answer to a form.
+  if (!looking) return go(request, `/invite/${plain(code ?? "").slice(0, 40) || "-"}?to=${pageOf(to)}`);
+  const refused = Boolean(code) || Boolean(known);
   return new Response(request.method === "HEAD" ? null : invitePage(pageOf(to), refused), { status: refused ? 403 : 200, headers: { ...headers, "content-type": "text/html; charset=utf-8" } });
 }
 
@@ -147,8 +152,8 @@ a { color: #b23560; font-weight: 700; overflow-wrap: anywhere; }
 <h1>Bodh is open to invited families <span lang="hi">Bodh अभी निमंत्रण से खुलता है</span></h1>
 <p>Children build fractions out of blocks and see why they work. Our private preview is free, for 100 children, from 7 January. <span lang="hi">यहाँ टुकड़े जोड़कर भिन्न (fractions) बनते हैं, और दिखता है कि हर नियम क्यों काम करता है। 7 जनवरी से 100 बच्चों के लिए हमारा प्रीव्यू मुफ़्त है।</span></p>
 <form method="post" action="/invite">
-<label for="code">Your invite code · <span lang="hi">आपका निमंत्रण कोड</span></label>
-<input id="code" name="code" type="text" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"${refused ? ` aria-invalid="true" aria-describedby="trouble" autofocus` : ""}>
+<label for="code">Your invite code or link · <span lang="hi">आपका निमंत्रण कोड या लिंक</span></label>
+<input id="code" name="code" type="text" required maxlength="200" autocomplete="off" autocapitalize="characters" spellcheck="false"${refused ? ` aria-invalid="true" aria-describedby="trouble" autofocus` : ""}>
 ${refused ? `<p class="trouble" id="trouble">This invite does not open Bodh. Check the code, or write to us. <span lang="hi">इस निमंत्रण से Bodh नहीं खुला। कोड फिर से देखें, या हमें लिखें।</span></p>\n` : ""}<input type="hidden" name="to" value="${to}">
 <button type="submit">Open Bodh · <span lang="hi">Bodh खोलें</span></button>
 </form>

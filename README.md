@@ -73,7 +73,7 @@ npm run deploy     # runs every test, then puts it online
 npx wrangler rollback # if something is wrong, goes back to the version before; see the warning below
 ```
 
-The address is `SITE` in `lib/site.ts`, and the account's name is part of it. For your own domain, change `SITE` and add the `routes` line shown in `wrangler.jsonc`.
+The address is `SITE` in `lib/site.ts`, and the account's name is part of it. For your own domain, change `SITE` add the `routes` line shown in `wrangler.jsonc`, and switch on Always Use HTTPS for the domain, because an invite is only remembered over https.
 
 | | |
 |---|---|
@@ -87,15 +87,16 @@ During the private preview only invited families can. An invite is a link such a
 
 ```sh
 node scripts/make-invites.mjs 100                              # writes outputs/invites.csv and outputs/invites.txt
-npx wrangler secret put BODH_INVITES < outputs/invites.txt     # replaces every earlier code
+npx wrangler secret put BODH_INVITES < outputs/invites.txt     # replaces the whole list online
 ```
 
-`outputs/` is never committed. Keep `invites.csv` somewhere safe: it is the only list of the links, and the place to note which family has which.
+`outputs/` is never committed. Keep both files somewhere safe: Cloudflare never shows the codes again. `invites.csv` is the list to send links from and to note which family has which.
 
-- **To withdraw an invite**, add its code to `BODH_WITHDRAWN` in `wrangler.jsonc` and deploy. It stops working at once. Push the change only after that, because the repository is public.
+- **To add invites later**, rename `invites.csv` and run both commands again. `invites.txt` keeps the earlier codes, so nobody is shut out.
+- **To withdraw an invite**, add its code to `BODH_WITHDRAWN` in `wrangler.jsonc` and deploy. It stops working within a minute or two. Push the change only after that, because the repository is public.
 - **To open Bodh to everyone**, set `BODH_OPEN_TO` there to `everyone` and deploy.
 - A link can be passed on, and Bodh does not count who uses it. That would mean keeping records of families.
-- **A rollback brings the old rules back too.** Codes withdrawn since that version work again, and any version from before invites were first deployed is open to everyone. Afterwards, fix the fault and deploy again soon.
+- **A rollback brings the old rules back too.** Codes withdrawn since that version work again, and any version from before invites were first deployed is open to everyone. Uploading codes counts as a version too, so `wrangler rollback` alone may only undo that: pick the version from `npx wrangler deployments list` and add its id. Afterwards, fix the fault and deploy again soon.
 
 ### Optional extras
 

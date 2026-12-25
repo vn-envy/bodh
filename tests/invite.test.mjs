@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after, before } from "node:test";
@@ -13,6 +13,14 @@ const SITE = "https://bodh.example";
 const ENV = { BODH_OPEN_TO: "invited", BODH_INVITES: "BCDF-2345 GHJK-6789\nMNPQ-2222\n", BODH_WITHDRAWN: "MNPQ-2222" };
 const COOKIE = "__Host-bodh-invite";
 const at = (path, { cookie, site = SITE, ...init } = {}, env = ENV) => atTheDoor(new Request(`${site}${path}`, { ...init, headers: { ...init.headers, ...(cookie ? { cookie } : {}) } }), env);
+/** Sends the form and, when it is refused, follows it to the page that says so. */
+const refusedPage = async (fields, init) => {
+  const answer = await send(fields, init);
+  assert.equal(answer.status, 303);
+  assert.equal(answer.headers.get("set-cookie"), null);
+  assert.match(answer.headers.get("location"), /^\/invite\/[A-Z0-9-]{1,40}\?to=\//);
+  return at(answer.headers.get("location"));
+};
 const send = (fields, init = {}) => {
   const body = new URLSearchParams(fields).toString();
   return at("/invite", { method: "POST", body, ...init, headers: { "content-type": "application/x-www-form-urlencoded", "content-length": String(body.length), ...init.headers } });
@@ -51,11 +59,14 @@ test("invite: the link and the typed code both open Bodh, once and for all", asy
   const cookie = answer.headers.get("set-cookie").split(";")[0];
   for (const path of [...PAGES, "/learn/half.rsc", "/api/read"]) assert.equal(await at(path, { cookie: `other=1; ${cookie}` }), null, path);
   assert.equal((await at("/invite", { cookie })).headers.get("location"), "/", "no need to see the invite page again");
+  for (const code of [`${SITE}/invite/BCDF-2345`, "bodh.example/invite/bcdf-2345?x=1", "Your link: https://bodh.example/invite/BCDF-2345 see you there", "BCDF-२३४५", "ＢＣＤＦ－２３４５", "bcdf–2345"]) {
+    assert.match((await send({ code })).headers.get("set-cookie") ?? "", /=BCDF2345;/, code);
+  }
 });
 
 test("invite: a wrong, short or withdrawn code opens nothing and says so in both languages", async () => {
   for (const code of ["BCDF-2346", "MNPQ-2222", "BCDF", "", " ", "BCDF-2345 GHJK-6789", "undefined", "__proto__"]) {
-    const answer = await send({ code });
+    const answer = await refusedPage({ code });
     assert.equal(answer.status, 403, code);
     assert.equal(answer.headers.get("set-cookie"), null, code);
     assert.match(await answer.text(), /This invite does not open Bodh[^]*इस निमंत्रण से Bodh नहीं खुला/, code);
@@ -74,13 +85,14 @@ test("invite: it leads only to pages of Bodh and never shows what was sent", asy
     const page = await (await at(`/invite?to=${encodeURIComponent(to)}`)).text();
     assert.match(page, /name="to" value="\/"/, to);
   }
-  const page = await (await send({ code: "\"><script>alert(1)</script>" })).text();
-  assert.doesNotMatch(page, /<script|alert/);
+  const page = await (await refusedPage({ code: "\"><script>alert(1)</script>" })).text();
+  assert.doesNotMatch(page, /<script|alert/i);
+  assert.match(await (await refusedPage({ code: "BCDF-9999", to: "/learn/half" })).text(), /name="to" value="\/learn\/half"/, "one wrong try does not lose the lesson");
 });
 
 test("invite: odd requests are refused quietly", async () => {
-  assert.equal((await send({ code: `BCDF-2345${" ".repeat(2_000)}` })).status, 403, "too large");
-  assert.equal((await send({ code: "BCDF-2345" }, { headers: { "content-type": "text/plain" } })).status, 403, "not a form");
+  assert.equal((await refusedPage({ code: `BCDF-2345${" ".repeat(2_000)}` })).status, 403, "too large");
+  assert.equal((await refusedPage({ code: "BCDF-2345" }, { headers: { "content-type": "text/plain" } })).status, 403, "not a form");
   assert.equal((await at("/invite", { method: "DELETE" })).status, 405);
   const head = await at("/invite", { method: "HEAD" });
   assert.equal(head.status, 200);
@@ -115,13 +127,19 @@ test("invite: the maker writes different codes that all work, and never writes o
   const make = () => execFileSync(process.execPath, [fileURLToPath(new URL("../scripts/make-invites.mjs", import.meta.url)), "100"], { cwd: folder, stdio: "pipe" });
   try {
     make();
+    const all = () => readFileSync(join(folder, "outputs/invites.txt"), "utf8").trim().split(/\s+/);
     const list = readFileSync(join(folder, "outputs/invites.csv"), "utf8");
-    const codes = readFileSync(join(folder, "outputs/invites.txt"), "utf8").split(" ");
+    const codes = all();
     assert.equal(new Set(codes).size, 101);
     assert.ok(codes.every((code) => /^[2-9B-DF-HJKMNP-TV-Z]{4}-[2-9B-DF-HJKMNP-TV-Z]{4}$/.test(code) && list.includes(`/invite/${code},${code},`)));
     assert.ok(codes.join(" ").length < 5_000, "Cloudflare's limit for one secret");
-    assert.throws(make, /EEXIST/);
+    assert.throws(make, /is there already/);
     assert.equal(readFileSync(join(folder, "outputs/invites.csv"), "utf8"), list);
+    assert.deepEqual(all(), codes);
+    renameSync(join(folder, "outputs/invites.csv"), join(folder, "outputs/first.csv"));
+    make();
+    assert.equal(new Set(all()).size, 202);
+    assert.deepEqual(all().slice(0, 101), codes, "earlier invites stay in the list");
   } finally {
     rmSync(folder, { recursive: true });
   }

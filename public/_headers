@@ -9,10 +9,10 @@
 /*.rsc
   Content-Type: text/x-component
 
-# Their names change whenever their contents do.
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+# A changed font or picture reaches every child within a week.
+# /assets has no such rule on purpose: it would also cover missing files, and a script
+# that was missing for a moment during an update would stay missing on that child's phone.
 /fonts/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800
 /art/*
   Cache-Control: public, max-age=604800

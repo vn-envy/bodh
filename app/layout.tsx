@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { SkipLink } from "./ui/SkipLink";
+import { openAgain } from "./ui/open-again";
 import "./app.css";
 
 /** Where Bodh lives. Shared links need the full address for their picture. */
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Written here because an icon in the metadata gets SITE in front of it, and must also work on a copy elsewhere. */}
         <link rel="icon" href="/icon.png" />
+        <script dangerouslySetInnerHTML={{ __html: `(${openAgain.toString()})()` }} />
       </head>
       <body>
         <SkipLink />

@@ -70,6 +70,8 @@ export async function handleRead(request: Request, env: ReadEnv): Promise<Respon
   if (request.method === "GET") return Response.json({ on: Boolean(env.OPENAI_API_KEY) && canCount(request, env) }, { headers });
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { ...headers, allow: "GET, POST" } });
   if (!env.OPENAI_API_KEY) return reply(503);
+  // A page of another site can only send this type with a permission that Bodh never gives.
+  if (!request.headers.get("content-type")?.startsWith("application/json")) return reply(400);
   const body = await bodyOf(request);
   const text = typeof body?.text === "string" ? body.text.trim() : "";
   const photo = typeof body?.photo === "string" ? body.photo : "";

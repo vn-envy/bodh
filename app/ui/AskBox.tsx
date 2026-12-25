@@ -1,11 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { TROUBLE, readQuestion } from "../../lib/ask";
 import { t, type Text } from "../../lib/text";
 import { useLanguage } from "./language";
-import { update } from "./progress";
+import { update, useReady } from "./progress";
 
 /** Whether this server can read photos and word problems. Asked once per visit. */
 let reader: boolean | null = null;
@@ -39,9 +39,17 @@ export function AskBox({ start = "" }: { start?: string }) {
   const { say } = useLanguage();
   const router = useRouter();
   const canRead = useReader();
+  const ready = useReady();
+  const box = useRef<HTMLInputElement>(null);
   const [typed, setTyped] = useState(start);
   const [trouble, setTrouble] = useState<Text | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // On a slow connection a child may have typed before this script arrived.
+  useLayoutEffect(() => {
+    const early = box.current?.value;
+    if (early) setTyped(early);
+  }, []);
 
   const keep = (question: string) => {
     update((progress) => ({ ...progress, question }));
@@ -82,8 +90,8 @@ export function AskBox({ start = "" }: { start?: string }) {
   return (
     <form className="ask-box" onSubmit={(event) => { event.preventDefault(); send(); }}>
       <label className="unseen" htmlFor="question">{say(t("तुम्हारा सवाल", "Your question"))}</label>
-      <input id="question" value={typed} maxLength={200} placeholder="5/6 + 1/4" autoComplete="off" onChange={(event) => { setTyped(event.target.value); setTrouble(null); }} aria-describedby={trouble ? "question-trouble" : undefined} />
-      <button className="main-button" type="submit" disabled={busy}>{say(busy ? t("पढ़ रहे हैं…", "Reading…") : t("दिखाओ", "Show me"))}</button>
+      <input id="question" ref={box} value={typed} maxLength={200} placeholder="5/6 + 1/4" autoComplete="off" onChange={(event) => { setTyped(event.target.value); setTrouble(null); }} aria-describedby={trouble ? "question-trouble" : undefined} />
+      <button className="main-button" type="submit" disabled={busy || !ready}>{say(busy ? t("पढ़ रहे हैं…", "Reading…") : t("दिखाओ", "Show me"))}</button>
       {canRead && (
         <label className="photo">
           <input type="file" accept="image/*" capture="environment" disabled={busy} onChange={(event) => { void photo(event.target.files?.[0]); event.target.value = ""; }} />

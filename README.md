@@ -79,7 +79,7 @@ The address is `SITE` in `app/layout.tsx`, and the account's name is part of it.
 | `public/_headers` | Tells browsers that a page may load from and send to this site only. |
 | `public/_redirects` | Where links to Bodh's first version lead now. |
 
-**Photos, word problems and the AI voice** stay off until you switch them on. OpenAI asks for [zero data retention](https://platform.openai.com/docs/guides/safety-checks/under-18-api-guidance) before its API handles personal data of children under 13, so get that first. Then:
+**Photos, word problems and the AI voice** stay off until you switch them on. OpenAI asks for [zero data retention](https://platform.openai.com/docs/guides/safety-checks/under-18-api-guidance) before its API handles personal data of children under 13, so get that first. Use an OpenAI project of its own with a [monthly spend limit that is enforced](https://help.openai.com/en/articles/9186755), because Bodh only limits how often it calls. Then:
 
 ```sh
 npx wrangler d1 create bodh --binding DB --update-config
@@ -89,7 +89,7 @@ npx wrangler secret put OPENAI_API_KEY
 npm run deploy
 ```
 
-The database only counts how often the reader is used. The voice also needs `BODH_TTS_RUNTIME_ENABLED` set to `true` in the same way.
+The database only counts how often they are used. The voice also needs `BODH_TTS_RUNTIME_ENABLED` set to `true` in the same way, and your own domain: on a `workers.dev` address Cloudflare may not keep recordings, so each one would be paid for again and again.
 
 ## Earlier version
 

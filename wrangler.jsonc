@@ -5,10 +5,10 @@
   "compatibility_date": "2026-05-15",
   "compatibility_flags": ["nodejs_compat"],
 
-  // Every page is a finished file, so lessons never wait for the Worker. Only /api runs code.
+  // Every page is a finished file, so lessons never wait for the Worker. Only these two routes run code.
   "assets": {
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/read", "/api/voice/*"]
   },
 
   // For your own domain, add this line and change SITE in app/layout.tsx:

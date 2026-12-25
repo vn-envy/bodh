@@ -11,8 +11,8 @@ let site;
 before(async () => {
   site = await startWorker({
     config: fileURLToPath(new URL("server/wrangler.json", DIST)),
-    // The machine's own settings must not switch the optional extras on.
-    envFiles: [],
+    // A file that is not there, so that this machine's own keys switch nothing on. An empty list would read them.
+    envFiles: ["none"],
     dev: { server: { hostname: "127.0.0.1", port: 0 }, inspector: false, logLevel: "error", persist: false, watch: false },
   });
   await site.ready;
@@ -52,7 +52,7 @@ test("moving between pages needs no reload", async () => {
 });
 
 test("a page can only load from this site and send to it", async () => {
-  for (const path of [...PAGES, "/nowhere"]) {
+  for (const path of [...PAGES, "/nowhere", "/api/nope"]) {
     const response = await visit(path);
     const policy = response.headers.get("content-security-policy") ?? "";
     assert.match(policy, /default-src 'self'/, path);
@@ -71,7 +71,7 @@ test("a lesson is readable before any script runs", async () => {
 });
 
 test("an address that does not exist gets a page that leads home", async () => {
-  for (const path of ["/learn/nope", "/learn/constructor", "/nowhere", "/wrangler.json", "/.vite/manifest.json", "/_headers"]) {
+  for (const path of ["/learn/nope", "/learn/constructor", "/nowhere", "/api/nope", "/wrangler.json", "/.vite/manifest.json", "/_headers"]) {
     for (const response of [await visit(path), await get(path)]) {
       assert.equal(response.status, 404, path);
       assert.match(await response.text(), /<a (?=[^>]*class="main-button")(?=[^>]*href="\/")/, path);
@@ -79,8 +79,13 @@ test("an address that does not exist gets a page that leads home", async () => {
   }
 });
 
+test("a script that is missing for a moment is not remembered as missing", async () => {
+  for (const path of ["/assets/gone.js", "/learn/half"]) assert.match((await get(path)).headers.get("cache-control"), /max-age=0, must-revalidate/, path);
+});
+
 test("old links lead somewhere useful", async () => {
-  for (const path of ["/diagnose", "/how-it-works", "/learn", "/demo", "/climb", "/judge-tour", "/judge-tour/seed-01", "/science/evaporation"]) {
+  const kept = ["/diagnose", "/how-it-works", "/learn", "/demo", "/climb", "/judge-tour"];
+  for (const path of [...kept, ...kept.map((link) => `${link}/`), "/judge-tour/seed-01", "/science/evaporation"]) {
     const response = await visit(path);
     assert.equal(response.status, 308, path);
     assert.ok(PAGES.includes(new URL(response.headers.get("location"), "http://localhost").pathname), path);

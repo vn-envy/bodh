@@ -14,7 +14,7 @@ const worker = {
     const voice = /^\/api\/voice\/(hi|en)\/([a-z-]+)\/(\d)\.mp3$/.exec(pathname);
     if (voice) return handleVoice(request, settings, voice[1], voice[2], Number(voice[3]));
 
-    // Draws the pages while developing and while the build writes them out. Online it only answers for what does not exist.
+    // Draws the pages while developing and while the build writes them out. Online they are files and never get here.
     return pages.fetch(request, undefined, ctx);
   },
 };

@@ -95,12 +95,16 @@ export function Parents() {
           "There is no account, no advertising and no tracking. What your child has learned stays on this device only.",
         ))}</p>
         <p>{say(t(
-          "कुछ साइटों पर Bodh सवाल की फ़ोटो भी पढ़ सकता है। तब पूरी फ़ोटो, या शब्दों में लिखा सवाल, पढ़ने के लिए OpenAI को भेजा जाता है, और OpenAI उसे 30 दिन तक रख सकता है। Bodh उसे सहेजता नहीं। कोई इसका बहुत ज़्यादा इस्तेमाल न करे, इसलिए Bodh गिनता है कि इसे कितनी बार इस्तेमाल किया गया। इस गिनती के लिए वह आपका इंटरनेट पता नहीं रखता, सिर्फ़ उससे बना एक कोड रखता है, जिससे पता पहचाना नहीं जा सकता।",
-          "On some sites Bodh can also read a photo of a question. Then the whole photo, or a question typed in words, is sent to OpenAI to be read, and OpenAI may keep it for up to 30 days. Bodh does not store it. To stop anyone using it far too much, Bodh counts how often it is used. For that count it does not keep your network address, only a code made from it that cannot be turned back.",
+          "कुछ साइटों पर Bodh सवाल की फ़ोटो भी पढ़ सकता है। तब पूरी फ़ोटो, या शब्दों में लिखा सवाल, पढ़ने के लिए OpenAI को भेजा जाता है, और OpenAI उसे 30 दिन तक रख सकता है। Bodh उसे सहेजता नहीं। कोई इसका बहुत ज़्यादा इस्तेमाल न करे, इसलिए Bodh गिनता है कि इसे कितनी बार इस्तेमाल किया गया। इस गिनती के लिए वह आपका इंटरनेट पता नहीं रखता, सिर्फ़ उससे बना एक कोड रखता है, जिसे Bodh के बाहर कोई वापस पते में नहीं बदल सकता।",
+          "On some sites Bodh can also read a photo of a question. Then the whole photo, or a question typed in words, is sent to OpenAI to be read, and OpenAI may keep it for up to 30 days. Bodh does not store it. To stop anyone using it far too much, Bodh counts how often it is used. For that count it does not keep your network address, only a code made from it, which nobody outside Bodh can turn back.",
         ))}</p>
         <p>{say(t(
-          "Bodh जब पढ़कर सुनाता है, तो वह आवाज़ कंप्यूटर या AI की होती है, किसी इंसान की नहीं।",
-          "When Bodh reads aloud, the voice comes from a computer or AI, not a person.",
+          "यह साइट Cloudflare के कंप्यूटरों से आती है। हर वेबसाइट की तरह, उन्हें आपका इंटरनेट पता दिखता है। Bodh इसका कोई रिकॉर्ड नहीं रखता।",
+          "This site is delivered by Cloudflare's computers. As with every website, they see your network address. Bodh keeps no record of it.",
+        ))}</p>
+        <p>{say(t(
+          "Bodh जब पढ़कर सुनाता है, तो वह आवाज़ कंप्यूटर या AI की होती है, किसी इंसान की नहीं। कुछ ब्राउज़र वह वाक्य बोलने के लिए अपनी कंपनी को भेजते हैं।",
+          "When Bodh reads aloud, the voice comes from a computer or AI, not a person. Some browsers send the sentence to their maker to be spoken.",
         ))}</p>
         {started && (asking ? (
           <div className="does does-pair">

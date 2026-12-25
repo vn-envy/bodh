@@ -100,6 +100,12 @@ test("read: bad requests never reach the model", async () => {
   assert.equal(calls.length, 0);
 });
 
+test("read: a page of another site cannot use it", async () => {
+  const calls = model("1/2 + 1/4");
+  assert.equal((await handleRead(post({ text: "1/2 and 1/4" }, { headers: { "content-type": "text/plain" } }), ENV)).status, 400);
+  assert.equal(calls.length, 0);
+});
+
 test("read: trouble upstream is one quiet answer, and logs nothing the child wrote", async (context) => {
   const logged = context.mock.method(console, "error", () => {});
   for (const reply of [() => new Response("no", { status: 500 }), () => { throw new Error("offline"); }, () => Response.json({}), () => Response.json({ output_text: "{" })]) {
@@ -125,6 +131,8 @@ test("read: on the real site the limiter guards every call", async () => {
   assert.equal((await ask(env, "2001:db8:1:2:bbbb::9")).status, 200);
   assert.equal((await ask(env, "2001:db8:1:2:cccc:1:2:3")).status, 429, "one home is one client");
   assert.equal((await ask(env, "2001:db8:1:3::1")).status, 200, "the next home is another");
+  DB.rows.get("everyone").count = 1_000;
+  assert.equal((await ask(env, "198.51.100.1")).status, 429, "everyone together has a limit for the day");
   assert.ok([...DB.rows.keys()].every((key) => key === "everyone" || /^[0-9a-f]{64}$/.test(key)), "no address is stored");
 });
 

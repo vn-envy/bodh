@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "dist/**",
     "work/**",
+    // The ad, once bundled.
+    "ads/**/film.out.js",
   ]),
 ]);
 

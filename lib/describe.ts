@@ -22,7 +22,7 @@ function heights(blocks: readonly Block[]): Map<Block, number> {
     const below = solid.slice(0, index).filter((other) => over(other) < under(block) + 0.1 && overlaps(block, other, 0) && overlaps(block, other, 2));
     const support = below.reduce<Block | undefined>((best, other) => (!best || over(other) > over(best) ? other : best), undefined);
     const gap = under(block) - (support ? over(support) : 0);
-    const height = (gap > 0.3 ? gap : 0) + (support ? lifted.get(support)! : 0);
+    const height = (gap > 0.45 ? gap : 0) + (support ? lifted.get(support)! : 0);
     lifted.set(block, height);
   }
   return lifted;
@@ -117,7 +117,7 @@ export function describe({ blocks, labels = [] }: Scene): Text {
   const rows = new Map<string, Block[]>();
   for (const block of blocks) {
     // Trays and the posts of a number line hold no amount, and cards to choose from are read out as buttons.
-    if (block.tone === "tray" || (block.tone === "whole" && block.size[2] < 2) || (block.tap && block.tag && block.size[1] < 0.5)) continue;
+    if (block.tone === "tray" || (block.tone === "whole" && block.size[2] < 2) || (block.tag && block.size[1] < 0.5)) continue;
     if (isLine && (block.tone === "mark" || block.id.startsWith("flag"))) continue;
     const layer = `${block.at[2].toFixed(1)}/${(under(block) - (height.get(block) ?? 0)).toFixed(1)}`;
     const key = block.shape === "ball" ? "balls" : layer;

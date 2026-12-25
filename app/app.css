@@ -181,7 +181,7 @@ thead th { font-weight: 700; }
   .idea small { display: none; }
 }
 /* A short phone: everything a little tighter, and Check beside the answer, so nothing needs scrolling. */
-@media (max-width: 500px) and (max-height: 720px) {
+@media (max-width: 500px) and (max-height: 770px) {
   .lesson { padding-bottom: 8px; }
   .lesson-top { row-gap: 0; }
   .dots { padding-top: 8px; }

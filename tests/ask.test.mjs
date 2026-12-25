@@ -127,11 +127,12 @@ test("a question is never read as a different question", () => {
       if (y) assert.equal(d, Number(y), line);
     } else {
       const right = { add: amount(x) + amount(y), sub: amount(x) - amount(y), mul: amount(x) * amount(y), of: amount(x) * amount(y), div: amount(x) / amount(y) }[meaning];
-      assert.ok(!["compare", "rename", "name"].includes(kind), line);
+      const kinds = { add: ["add"], sub: ["subtract"], mul: ["multiply", "of"], of: ["multiply", "of"], div: ["divide"] }[meaning];
+      assert.ok(kinds.includes(kind), `${line} => ${kind}`);
       assert.ok(Math.abs(value(problem).n / value(problem).d - right) < 1e-9, `${line} => ${JSON.stringify(problem)}`);
     }
   }
-  assert.ok(read >= 600, `only ${read} of ${lines.length} are read`);
+  assert.ok(read >= 1300, `only ${read} of ${lines.length} are read`);
 });
 
 test("finds numbers however they are written", () => {

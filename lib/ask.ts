@@ -28,13 +28,13 @@ export const TROUBLE: Record<Trouble, Text> = {
 
 /* ------------------------------------------------------------ the words */
 
-/** What a word does in a sentence. An amount is A, and a blank over a number, such as ?/8, is B. */
+/** What a word does in a sentence. Hindi में and English "in" stand on opposite sides of a number, so they are never the same word here. */
 type Role =
-  | "plus" | "minus" | "times" | "÷" | "add" | "total" | "take" | "gap" | "multiply" | "divide" | "share" | "compare" | "or" | "more" | "less" | "simplest"
-  | "of" | "and" | "from" | "to" | "in" | "into" | "among" | "by" | "with" | "se" | "ko" | "than" | "is" | "=" | "equal"
-  | "remove" | "mixed" | "which" | "much" | "each" | "answer" | "noun" | "people" | "parts" | "make" | "write" | "fits" | "turns" | "blank" | "/" | "over" | "whole-and";
+  | "plus" | "minus" | "times" | "÷" | "add" | "total" | "take" | "remove" | "gap" | "multiply" | "divide" | "bhag" | "share" | "compare" | "or" | "more" | "less" | "mixed" | "simplest"
+  | "of" | "and" | "," | "from" | "to" | "in" | "into" | "among" | "by" | "with" | "than" | "ka" | "me" | "se" | "ko" | "par" | "is" | "=" | "equal"
+  | "which" | "much" | "each" | "left" | "answer" | "noun" | "people" | "parts" | "portion" | "make" | "write" | "fits" | "turns" | "blank" | "/" | "over" | "whole-and";
 type Token =
-  | Readonly<{ is: "number"; n: number }>
+  | Readonly<{ is: "number"; n: number; digits?: boolean }>
   /** half, third, चौथाई: one part when a whole is cut into d */
   | Readonly<{ is: "part"; d: number }>
   /** पौन, डेढ़, ढाई: amounts with a name of their own */
@@ -45,7 +45,7 @@ type Token =
   | Readonly<{ is: "thing"; name: string; unit?: boolean }>
   | Readonly<{ is: "filler" | Role }>;
 
-const plain = (word: string) => word.toLowerCase().normalize("NFD").replace(/\u093c/g, "").replace(/\u0901/g, "\u0902").normalize("NFC");
+const plain = (word: string) => word.toLowerCase().normalize("NFD").replace(/\u093c/g, "").replace(/\u0901/g, "\u0902").normalize("NFC").replace(/([\u093f\u0907])ये/g, "$1ए");
 
 const WORDS = new Map<string, Token>();
 /** Each word may do only one job. Two jobs would mean that one of them is quietly lost. */
@@ -79,18 +79,18 @@ know({ is: "quarters", more: 1 }, "sawa sava सवा");
 know({ is: "quarters", more: -1 }, "paune पौने");
 know({ is: "quarters", more: 2 }, "saadhe sadhe साढ़े");
 
-know({ is: "plus" }, "+ plus जमा");
-know({ is: "minus" }, "- minus");
+know({ is: "plus" }, "+ plus जमा प्लस");
+know({ is: "minus" }, "- minus माइनस");
 know({ is: "times" }, "* × x times");
 know({ is: "÷" }, "÷");
-know({ is: "add" }, "add adding added addition sum jod jodo jodna jodkar जोड़ जोड़ो जोड़ना जोड़ने जोड़कर जोड़िए जोड़ें जोड़ा योग योगफल मिलाकर मिलाओ milakar milao");
+know({ is: "add" }, "add adding added addition sum jod jodo jodna jodkar जोड़ जोड़ो जोड़ना जोड़ने जोड़कर जोड़िए जोड़ें जोड़ा योग योगफल मिलाकर मिलाओ milakar milao jodne");
 know({ is: "total" }, "total altogether together कुल kul");
-know({ is: "take" }, "subtract subtracted subtracting subtraction ghata ghatao ghatana घटा घटाओ घटाना घटाने घटाइए घटाएँ घटाकर घटाया");
+know({ is: "take" }, "subtract substract subtracted subtracting subtraction ghata ghatao ghatana घटा घटाओ घटाना घटाने घटाइए घटाएँ घटाकर घटाया ghatane");
 know({ is: "remove" }, "take taking");
-know({ is: "gap" }, "difference antar अंतर");
-know({ is: "multiply" }, "multiply multiplied multiplying product guna gunaa गुणा गुना गुणनफल");
-know({ is: "divide" }, "divide divided dividing divides division quotient bhaagfal भागफल विभाजित");
-know({ is: "share" }, "share shared shares sharing baanto banto bato baat baant bat बाँट बाँटो बाँटा बाँटी बाँटे बाँटना बाँटनी बाँटने बाँटें बाँटिए बाँटकर");
+know({ is: "gap" }, "difference antar अंतर फर्क farak fark");
+know({ is: "multiply" }, "multiply multiplied multiplying multiplication product guna gunaa gunanfal गुणा गुना गुणनफल");
+know({ is: "divide" }, "divide devide divided dividing division quotient bhaagfal भागफल विभाजित");
+know({ is: "share" }, "share shared shares sharing distribute distributed baanto banto bato baat baant bat बाँट बाँटो बाँटा बाँटी बाँटे बाँटना बाँटनी बाँटने बाँटें बाँटिए बाँटकर");
 know({ is: "compare" }, "compare tulna तुलना");
 know({ is: "or" }, "< > vs versus or ya या");
 know({ is: "more" }, "more bigger greater larger most biggest greatest largest bada badi bade zyada jyada बड़ा बड़ी बड़े ज़्यादा अधिक");
@@ -98,34 +98,40 @@ know({ is: "less" }, "less smaller lesser least smallest chhota chota chhoti cho
 know({ is: "mixed" }, "mixed mishra mishrit मिश्र मिश्रित");
 know({ is: "simplest" }, "simplify simplified simplest lowest reduce saral सरल सरलतम");
 
-know({ is: "of" }, "of का के की ka ke ki");
-know({ is: "and" }, "and & , ; aur और तथा व");
+know({ is: "of" }, "of");
+know({ is: "and" }, "and & aur और तथा व");
+know({ is: "," }, ", ;");
 know({ is: "from" }, "from");
 know({ is: "to" }, "to as");
-know({ is: "in" }, "in mein mai me में");
+know({ is: "in" }, "in");
 know({ is: "into" }, "into");
-know({ is: "among" }, "among amongst between");
+know({ is: "among" }, "among amongst between बीच beech");
 know({ is: "by" }, "by");
 know({ is: "with" }, "with");
+know({ is: "ka" }, "का के की ka ke ki");
+know({ is: "me" }, "mein mai me में मे");
 know({ is: "se" }, "se से");
 know({ is: "ko" }, "ko को");
+know({ is: "par" }, "par पर");
 know({ is: "than" }, "than");
-know({ is: "is" }, "is are does hai hain hoga honge hota hoti hote है हैं होगा होंगे होता होती होते हुआ हुए बचेगा बचेगी बचेंगे bachega");
+know({ is: "is" }, "is are can does hai hain hoga honge hota hoti hote है हैं होगा होंगे होता होती होते हुआ हुए hua hue");
+know({ is: "left" }, "left बचेगा बचेगी बचेंगे बचा बचे bachega bachegi bachenge");
 know({ is: "=" }, "= equals");
-know({ is: "equal" }, "equal बराबर barabar");
+know({ is: "equal" }, "equal same equivalent बराबर barabar समान");
 know({ is: "which" }, "what whats which kya kaun kaunsa kaunsi konsa क्या कौन कौनसा कौनसी");
 know({ is: "much" }, "how much many kitna kitne kitni कितना कितने कितनी");
 know({ is: "each" }, "each get gets हरेक प्रत्येक मिलेगा मिलेगी मिलेंगे milega milegi");
 know({ is: "answer" }, "answer value uttar jawab उत्तर जवाब मान");
 know({ is: "noun" }, "number numbers fraction fractions भिन्न भिन्नों संख्या संख्याओं संख्याएँ bhinn");
 know({ is: "people" }, "people person persons child children kid kids friend friends girls boys logon logo log bachchon bachcho bachche bachho bachhon bachhe doston dosto dost लोग लोगों बच्चा बच्चे बच्चों दोस्त दोस्तों");
-know({ is: "parts" }, "part parts piece pieces hissa hisse hisson tukde हिस्सा हिस्से हिस्सों टुकड़े टुकड़ों");
-know({ is: "make" }, "karo karna kar karke karen kijiye cut kaato करो करना कर करके करें कीजिए काटो काटना बनाओ");
+know({ is: "portion" }, "part hissa हिस्सा");
+know({ is: "parts" }, "parts piece pieces hisse hisson tukde हिस्से हिस्सों टुकड़े टुकड़ों");
+know({ is: "make" }, "karo karna kar karke karen kijiye cut kaato kato करो करना कर करके करें करिए कीजिए काटो काटना बनाओ");
 know({ is: "write" }, "write convert change express likho likhiye likhen badlo लिखो लिखिए लिखें लिखना बदलो बदलिए बदलें");
 know({ is: "fits" }, "fit fits go goes aata aate aati aayega aayenge आता आते आती आएगा आएगी आएँगे");
 know({ is: "turns" }, "baar बार");
 know({ is: "over" }, "बटा बटे bate batta over upon");
-know({ is: "whole-and" }, "सही sahi");
+know({ is: "whole-and" }, "सही sahi पूर्णांक");
 know({ is: "/" }, "/");
 know({ is: "blank" }, "? _ □");
 for (const units of [
@@ -133,36 +139,45 @@ for (const units of [
   "l litre litres liter liters लीटर", "cup cups कप", "glass glasses गिलास", "hour hours ghante ghanta घंटा घंटे", "rupee rupees rs ₹ रुपये रुपए रुपयों",
 ]) know({ is: "thing", name: units.split(" ")[0], unit: true }, units);
 for (const things of [
-  "cake cakes केक", "pizza pizzas पिज़्ज़ा", "bar bars पट्टी पट्टियाँ पट्टियों", "chocolate chocolates चॉकलेट", "roti rotis chapati chapatis रोटी रोटियाँ रोटियों",
-  "laddoo laddoos laddu laddus ladoo ladoos लड्डू लड्डुओं", "apple apples सेब सेबों", "mango mangoes आम आमों", "marble marbles कंचे कंचों", "sweets sweet mithai मिठाई मिठाइयाँ",
-  "milk doodh दूध", "water paani pani पानी", "sugar chini चीनी", "rice chawal चावल", "flour आटा", "ribbon रिबन", "cloth kapda कपड़ा",
+  "cake cakes केक", "pizza pizzas पिज़्ज़ा", "bars पट्टी पट्टियाँ पट्टियों", "chocolate chocolates चॉकलेट", "roti rotis chapati chapatis रोटी रोटियाँ रोटियों",
+  "laddoo laddoos laddu laddus ladoo ladoos लड्डू लड्डुओं", "apple apples सेब सेबों", "mango mangoes aam आम आमों", "marble marbles कंचे कंचों", "sweets sweet mithai मिठाई मिठाइयाँ",
+  "milk doodh दूध", "water paani pani पानी", "sugar chini चीनी", "rice chawal चावल", "flour आटा", "ribbon ribbons रिबन", "cloth kapda कपड़ा", "whole wholes पूरा पूरे",
 ]) know({ is: "thing", name: things.split(" ")[0] }, things);
-know({ is: "filler" }, "the find solve calculate evaluate please i you we can my its it this there question tell show equally exactly form terms term both away up whole wholes ! . : ( ) \" ' [ ] { } | "
-  + "sa si batao bataiye dijiye den nikalo hal iska inka sabse zara par ne "
-  + "सा सी बताओ बताइए बता हल दीजिए दें दे देना निकालो निकाल ज्ञात सवाल दोनों इसे इनका इनको रूप सबसे ज़रा पर ने पूरा पूरे");
+know({ is: "filler" }, "the find solve calculate evaluate this question tell show equally form terms term both ! . : ( ) \" ' [ ] { } | "
+  + "sa si batao bataiye dijiye den nikalo gyat hal inka sabse zara ne sawal "
+  + "सा सी बताओ बताइए बता हल दीजिए दें दे देना देने dene dena roop निकालो निकाल निकालिए निकालें ज्ञात खाली जगह भरो भरिए सवाल प्रश्न दोनों इनका इनको रूप सबसे ज़रा ने");
 
-/** भाग is "part" as well as "divide". It divides when it is given (भाग दो) or stands alone between two numbers. */
+/** भाग is "part" as well as "divide". */
 const SHARE = new Set(["भाग", "bhag", "bhaag"].map(plain));
-const GIVES = new Set(["दो", "do", "दे", "de", "देना", "दें", "दीजिए", "dijiye", "करो", "karo", "कर", "kar", "करना", "करें", "कीजिए", "kijiye"].map(plain));
+/** ज्ञात करो, हल कीजिए: here "do" only means "find". */
+const FINDS = new Set(["ज्ञात", "gyat", "हल", "hal", "निकाल", "nikal", "solve", "find", "calculate"].map(plain));
+/** After "having added …" comes a result, never the other amount. */
+const HAVING = new Set(["जोड़कर", "मिलाकर", "घटाकर", "बाँटकर", "करके", "jodkar", "milakar", "karke"].map(plain));
+/** The number of an exercise: (1), 2), 3. , Q4: or (क). */
+const LABEL = /^\s*(?:(?:q|que|ques|question|problem|sum|ex|exercise|प्र|प्रश्न|सवाल|sawal)\s*\.?\s*(?:(?:no|number|संख्या|नंबर)\s*\.?\s*)?\d+\s*[.):]\s*|\(\s*(?:\d+|[a-h]|[ivx]+|[क-ङ])\s*\)\s*|(?:\d+|[a-h]|[ivx]+|[क-ङ])(?:\s*\.?\s*\)\s*|\s*\.\s+))/u;
+/** "(12) का 3/4" and "(3) - 1/2" begin with a number, not a label. */
+const unlabelled = (text: string) => text.replace(LABEL, (label, at: number, all: string) => (/^(?:$|[-+×x*÷/=(]|(?:का|के|की|में|से|को|और|of|in|ka|ke|ki|me|mein|se|ko|and|aur|into|by|times)(?![\p{L}\p{M}]))/u.test(all.slice(label.length)) ? all.slice(at, label.length) : ""));
+const ENGLISH_PARTS = new Set("half halves third thirds quarter quarters fourth fourths fifth fifths sixth sixths seventh sevenths eighth eighths ninth ninths tenth tenths".split(" "));
 /** After one of these, दो can mean "give" (जोड़ दो) and not the number 2. */
 const ASKS = new Set(["भाग", "bhag", "bhaag", "जोड़", "jod", "घटा", "ghata", "कर", "kar", "करके", "karke", "बता", "निकाल", "nikal", "बाँट", "bant", "baant", "baat", "bat"].map(plain));
 
 const VULGAR: Record<string, string> = { "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅕": "1/5", "⅖": "2/5", "⅗": "3/5", "⅘": "4/5", "⅙": "1/6", "⅚": "5/6", "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8", "⅐": "1/7", "⅑": "1/9", "⅒": "1/10" };
 
-const split = (input: string) => plain(input)
-  .replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966))
-  // The number of an exercise: (1), 2), 3. , Q4: or (क).
-  .replace(/^\s*(?:(?:q|que|ques|question|प्रश्न|सवाल)\s*\.?\s*(?:no\.?\s*)?\d+\s*[.):-]?\s+|\(\s*(?:\d+|[a-h]|[ivx]+|[क-ङ])\s*\)\s*|(?:\d+|[a-h]|[ivx]+|[क-ङ])(?:\s*\.?\s*\)\s*|\s*\.\s+))(?=[\p{L}\d½-⅞?])/u, "")
+const split = (input: string) => unlabelled(plain(input).replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966)))
+  // Polite openings.
+  .replace(/^\s*(?:please (?:do )?|can you |could you |how (?:do|can|to) (?:(?:you|i|we) )?|what (?:do|will) (?:you|i|we) get (?:if|when) (?:you|i|we) )+/, "")
+  .replace(/^\s*if /, "").replace(/\b(what|which)\s*['’]\s*s\b/g, "$1 is").replace(/\b(?:this|the) sum(?=\s*:?\s*\d)/g, " ")
+  .replace(/\b(is|are) there\b/g, "$1").replace(/\bits (?=simplest|lowest)/g, "").replace(/(?:इसका|iska) (?=उत्तर|जवाब|answer|jawab|uttar)/g, "")
   .replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅐⅑⅒]/g, (sign) => ` ${VULGAR[sign]} `)
   .replace(/\ufe0f/g, "").replace(/➕/g, "+").replace(/➖/g, "-").replace(/➗/g, "÷")
-  .replace(/[⁄∕]/g, "/").replace(/[–—−]/g, "-").replace(/[✕✖·]/g, "×").replace(/(\d\/\d+)\s+\/\s+(?=\d)/g, "$1 ÷ ").replace(/।/g, ".").replace(/…/g, "?")
+  .replace(/[⁄∕]/g, "/").replace(/[–—−]/g, "-").replace(/[✕✖·]/g, "×").replace(/^.*\d\/\d+\s+\/\s+\d.*$/, (sum) => sum.replace(/\s+\/\s+/g, " ÷ ")).replace(/।/g, ".").replace(/(\p{L}\p{M}*)\.(?=\d)/gu, "$1 . ").replace(/…/g, "?")
   // "one-half" is two words, not a subtraction, and 3/4th is 3/4.
   .replace(/(\p{L}\p{M}*)-(?=\p{L})/gu, "$1 ")
   .replace(/(\d\s*\/\s*\d+)\s*(?:ths?|rds?|nds?|st|s)(?!\p{L})/gu, "$1 ")
   // A comma beside a fraction is a comma, not a decimal point.
   .replace(/(\/\s*\d+)\s*,/g, "$1 , ").replace(/,(?=\s*\d+\s*\/)/g, " , ")
-  .replace(/\bwork out\b|\btell me\b|\btake away\b/g, (words) => (words === "take away" ? "subtract" : " "))
-  .match(/\d+(?:[.,]\d+)?|[\p{L}\p{M}]+|_+|[^\s]/gu) ?? [];
+  .replace(/\bwork out\b|\btell me\b|\btake away\b|\baway (?=from)/g, (words) => (words === "take away" ? "subtract" : " "))
+  .match(/\d*[.,]\d+|\d+|[\p{L}\p{M}]+|_+|[^\s]/gu) ?? [];
 
 const wholeOf = (word: string | undefined) => {
   if (word === undefined) return null;
@@ -180,35 +195,48 @@ function isTwo(words: readonly string[], index: number): boolean | null {
   const [word, before, after] = [words[index], words[index - 1], words[index + 1]];
   const [left, right] = [roleOf(before), roleOf(after)];
   const isOver = (role: string | undefined, other: string | undefined) => ["over", "/", "whole-and"].includes(role ?? "") || other === "bata";
+  // "बता दो तिहाई" could be "tell a third" or "tell two thirds".
+  const help = right === "part" && WORDS.get(after) !== WORDS.get("half") ? null : false;
   if (isOver(right, after) || left === "quarters") return true;
-  if (before === "bata") return wholeOf(words[index - 2]) !== null && !/\d/.test(words[index - 2]);
+  if (before === "bata") return wholeOf(words[index - 2]) !== null && !/\d/.test(words[index - 2]) ? true : help;
   if (isOver(left, before)) return true;
-  if (left === "answer" || (!after && ["in", "se", "ko"].includes(left ?? ""))) return false;
-  if (before && ASKS.has(before)) {
-    if (right !== "part" || WORDS.get(after) === WORDS.get("half")) return false;
-    return isNumber(words[index - 2]) ? true : null;
-  }
-  const beside = ["plus", "minus", "times", "÷", "multiply", "of", "in", "se", "ko", "part", "people", "thing"];
+  if (left === "answer" || (!after && ["me", "se", "ko"].includes(left ?? ""))) return help;
+  // "आधा जोड़ दो तिहाई" adds two thirds; "बता दो तिहाई" could be either.
+  if (before && ASKS.has(before)) return help === null && isNumber(words[index - 2]) ? true : help;
+  const beside = ["plus", "minus", "times", "÷", "multiply", "ka", "me", "se", "ko", "part", "people", "thing"];
+  // In English "do" is only a verb: "Do half of 12", "Do 1/2 + 1/3".
+  if (word === "do" && ENGLISH_PARTS.has(after)) return !before || ["i", "we", "you"].includes(before) ? false : null;
+  if (word === "do" && !before && /^\d/.test(after ?? "")) return words.slice(1).every((other) => !/\p{L}/u.test(other) || ["of", "plus", "minus", "times"].includes(other)) ? false : null;
   if (word !== "do" || beside.includes(right ?? "")) return true;
-  if (!before || ["which", "much", "filler", "make", "is"].includes(left ?? "") || ["i", "we", "you", "the", "this"].includes(after)) return false;
+  if (!before) return isNumber(after) ? null : false;
   return beside.includes(left ?? "") ? true : null;
 }
 
 /** A word and what it does. `apart` when something was left out before it, so "2 kg 1/2" is not 2 1/2. */
 type Read = Token & Readonly<{ apart?: boolean }>;
+const OPERATIONS = ["plus", "minus", "times", "÷", "add", "take", "multiply", "divide", "share"];
 
 /** What every word does, or null when one of them is not known or the amounts are of different things. */
 function understand(words: readonly string[]): Read[] | null {
   const tokens: Read[] = [];
   const units = new Set<string>();
   const things = new Set<string>();
-  let apart = false;
+  let [apart, loose, ofThings] = [false, false, 0];
   const add = (token: Token) => { tokens.push(apart ? { ...token, apart } : token); apart = false; };
+  // "Question 2 1/2 + 1/4": where does the number of the question end?
+  if (/^(?:q|que|ques|question|प्रश्न|सवाल|sawal)$/.test(words[0]) && (words[1] === "." || (wholeOf(words[1]) !== null && (isNumber(words[2]) || [",", "minus"].includes(roleOf(words[2]) ?? ""))))) return null;
+
   for (const [index, word] of words.entries()) {
     const [before, after] = [words[index - 1], words[index + 1]];
     const last = tokens.at(-1)?.is;
     const known = WORDS.get(word.startsWith("_") ? "_" : word);
-    if (/^\d+$/.test(word)) add({ is: "number", n: Number(word) });
+    const [said, coming] = [words.slice(0, index), words.slice(index + 1)].map((some) => some.some(isNumber));
+    if (HAVING.has(before) && isNumber(word)) return null;
+    // Two sentences with a number in each are a story. "kg." is only short for a word.
+    if ((word === "." || word === "?") && said && coming && roleOf(before) !== "thing" && !["/", "=", ...OPERATIONS].some((role) => role === roleOf(after) || role === roleOf(before))) return null;
+    // A tin and the bees, not तीन and बीस.
+    if ((word === "tin" || word === "bees") && (before === "a" || before === "the")) return null;
+    if (/^\d+$/.test(word)) add({ is: "number", n: Number(word), digits: true });
     else if (word === "a" || word === "an") continue;
     else if (word === "दो" || word === "do") {
       const two = isTwo(words, index);
@@ -218,35 +246,63 @@ function understand(words: readonly string[]): Read[] | null {
     } else if (word === "bata") {
       // "ek bata do" is 1/2, but "1/2 + 1/3 bata do" says "tell me".
       const [top, bottom] = [before, after].map((side) => (side === "do" ? 2 : wholeOf(side)));
+      // "aadha jod teen bata do": add 3/2, or add three and tell?
+      if (after === "do" && !words[index + 2] && top !== null && top !== 1 && !/\d/.test(before) && words.slice(0, index - 1).some(isNumber)) return null;
       if (top !== null && bottom !== null && /\d/.test(before) === /\d/.test(after) && !["/", "over"].includes(roleOf(words[index - 2]) ?? "")) add({ is: "over" });
       else apart = true;
     } else if (SHARE.has(word)) {
-      const alone = isNumber(before) && isNumber(after) && !words.some((other) => ["plus", "minus", "times", "÷", "add", "take", "multiply", "divide", "share"].includes(roleOf(other) ?? ""));
-      const given = after !== undefined && GIVES.has(after);
-      // "1/2 के 3 भाग करो" makes 3 parts, and "1/2 का भाग 6 में दो" divides.
-      const [count, link] = last === "equal" ? [tokens.at(-2), tokens.at(-3)] : [tokens.at(-1), tokens.at(-2)];
-      const makes = count?.is === "number" && link?.is === "of" && roleOf(after) === "make";
-      const givenLater = last === "of" && isNumber(after) && GIVES.has(words.at(-1)!);
-      add({ is: (given && !makes) || alone || givenLater ? "divide" : "parts" });
-    } else if (word === ":" && /^\d/.test(before ?? "") && /^\d/.test(after ?? "")) add({ is: "÷" });
+      // After an amount it is a part (20 का 3/4 भाग), unless it stands alone between two (3/4 भाग 1/8).
+      const alone = isNumber(before) && isNumber(after) && !words.some((other, at) => (at !== index && SHARE.has(other)) || ["ka", "ko", "me", "se", ...OPERATIONS].includes(roleOf(other) ?? ""));
+      if (isNumber(before) && (after === "दो" || after === "do") && !words.some((other) => roleOf(other) === "ka")) return null;
+      // "3 बराबर भाग" are parts too.
+      const counted = isNumber(before) || (roleOf(before) === "equal" && isNumber(words[index - 2]));
+      add({ is: counted && !alone ? "portion" : "bhag" });
+    } else if (word === ":" && /^\d/.test(before ?? "") && /^\d/.test(after ?? "")) return null;
     else if (word === "x" && before === "=") add({ is: "blank" });
+    else if (word === "bar" && (before === "kitni" || before === "kitne")) add({ is: "turns" });
     else if (word === "-" && index === 0) return null;
     else if (!known) return null;
+    else if (known.is === "less" && (word === "कम" || word === "kam") && roleOf(after) === "make") {
+      // "3/4 को 1/2 से कम करो": by 1/2, or from 1/2?
+      if (words.some((other) => roleOf(other) === "ko")) return null;
+      add({ is: "take" });
+    }
+    else if (known.is === "make" && FINDS.has(before)) apart = true;
     else if (word === "one" && ["which", "more", "less"].includes(last ?? "") && (after === "," || !["by", "over", "/", "part", "and"].includes(roleOf(after) ?? ""))) apart = true;
-    else if (known.is === "blank" && word === "?" && after !== "/" && before !== "/" && after !== "=" && !["plus", "minus", "times", "÷"].includes(roleOf(before) ?? "") && !["plus", "minus", "times", "÷"].includes(roleOf(after) ?? "")) apart = true;
-    else if (known.is === "thing") {
-      // "1/2 kg rice" is one thing; "3 cups + 2 rotis" is two.
+    else if (word === "?" && !after && before !== "/" && before !== "is" && !OPERATIONS.includes(roleOf(before) ?? "")) apart = true;
+    else if (known.is === "," && roleOf(after) === "and") apart = true;
+    else if (known.is === "number") {
+      const tens = tokens.at(-1);
+      if (tens?.is === "number" && !tens.digits && !apart) {
+        // "twenty two" is one number; "three four" is not.
+        if (tens.n !== 20 || known.n > 9) return null;
+        tokens[tokens.length - 1] = { ...tens, n: 20 + known.n };
+      } else add(known);
+    } else if (known.is === "thing") {
+      const afterUnit = (at: number) => WORDS.get(words[at])?.is === "thing" && "unit" in WORDS.get(words[at])!;
       if (known.unit) units.add(known.name);
-      else if (things.size === 0 && units.size > 0 && !(roleOf(before) === "thing" || (last === "of" && roleOf(words[index - 2]) === "thing"))) return null;
       else things.add(known.name);
-      // "1/2 of cake": the cake is one whole, so nothing is left to take a part of.
-      if (last === "of" && !isNumber(after)) tokens.pop();
+      if (last === "of" && !isNumber(after)) {
+        // "1/2 of cake": the cake is one whole, so nothing is left to take a part of. "1/2 kg of rice" is an amount of rice.
+        tokens.pop();
+        if (!afterUnit(index - 2)) ofThings += 1;
+      }
+      // "1/2 kg rice" is one thing; "3 cakes and 1/2 kg" is two.
+      if (!known.unit && !afterUnit(index - 1) && !(roleOf(before) === "of" && afterUnit(index - 2))) loose = true;
       apart = true;
-    } else if (known.is === "of" && roleOf(before) === "thing" && !["number", "part", "named", "over"].includes(last ?? "")) apart = true;
-    else if (known.is === "filler") apart = true;
-    else if (known.is !== last || known.is === "number" || known.is === "part") add(known);
+    } else if (known.is === "ka" && roleOf(before) === "thing" && !["number", "part", "named", "over"].includes(last ?? "")) {
+      ofThings += 1;
+      apart = true;
+    } else if (known.is === "filler") apart = true;
+    else if (known.is !== last || known.is === "part" || OPERATIONS.includes(known.is)) add(known);
   }
-  return things.size > 1 || units.size > 1 ? null : tokens;
+  if (things.size > 1 || units.size > 1 || (units.size > 0 && loose)) return null;
+  // "1/4 of the sweets + 12 sweets": a quarter of how many?
+  const amounts = tokens.filter(({ is }, at) => ["number", "part", "named", "quarters"].includes(is) && !["number", "/", "over", "whole-and", "quarters"].includes(tokens[at - 1]?.is ?? "")).length;
+  if (ofThings > 0 && ofThings !== amounts) return null;
+  // "2 cakes into quarters" cuts cakes up; only bare numbers are multiplied by "into".
+  if (things.size + units.size > 0 && tokens.some(({ is }) => is === "into") && !tokens.some(({ is }) => ["divide", "share", "make", "fits"].includes(is))) return null;
+  return tokens;
 }
 
 /** Every number in a piece of text, however it is written. A word like "half" holds a 1 and a 2. */
@@ -265,16 +321,20 @@ export function numbersIn(input: string): Set<string> {
 
 /* --------------------------------------------------------- the amounts */
 
-type Amount = Readonly<{ is: "A"; value: Fraction; written: boolean; mixed: boolean }>;
+/** An amount is A. A plain whole number, which can count people or parts, is N. A blank over a number, such as ?/8, is B. */
+type Amount = Readonly<{ is: "A" | "N"; value: Fraction; written: boolean; mixed: boolean }>;
+const isAmount = (piece: Piece | undefined): piece is Amount => piece?.is === "A" || piece?.is === "N";
 type Piece = Amount | Readonly<{ is: "B"; d: number }> | Readonly<{ is: Role }>;
 
 /**
  * Joins words into amounts. "By" can say a fraction (3 by 4) or an operation
- * (divide 3 by 4), and "and" can join a mixed number (2 and 1/3) or two amounts,
- * so the caller tries each way.
+ * (divide 3 by 4), and "and" can join a mixed number (two and a half) or two
+ * amounts, so the caller tries each way.
  */
 function gather(tokens: readonly Read[], byIsOver: "never" | "always" | "last", andJoins: boolean): Piece[] {
   const pieces: Piece[] = [];
+  // "Multiply 3 by 4 and 1/2": is that 3/4, or 4 1/2?
+  if (byIsOver !== "never" && ["multiply", "divide"].includes(tokens[0]?.is ?? "") && tokens.some(({ is }) => is === "and")) return pieces;
   const lastBy = tokens.map(({ is }) => is).lastIndexOf("by");
   const isOver = (at: number) => {
     const [token, below] = [tokens[at], tokens[at + 1]];
@@ -289,7 +349,7 @@ function gather(tokens: readonly Read[], byIsOver: "never" | "always" | "last", 
     if (second?.is === "part" && !second.apart) return { value: fraction(first.n, second.d), next: at + 2 };
     return isOver(at + 1) && third?.is === "number" ? { value: { n: first.n, d: third.n }, next: at + 3 } : null;
   };
-  const put = (value: Fraction, written: boolean, mixed = false) => pieces.push({ is: "A", value, written, mixed });
+  const put = (value: Fraction, written: boolean, mixed = false) => pieces.push({ is: written ? "A" : "N", value, written, mixed });
 
   for (let at = 0; at < tokens.length;) {
     const token = tokens[at];
@@ -298,15 +358,18 @@ function gather(tokens: readonly Read[], byIsOver: "never" | "always" | "last", 
       put(part.value, true);
       at = part.next;
     } else if (token.is === "number") {
-      const joined = tokens[at + 1]?.is === "whole-and" || (andJoins && tokens[at + 1]?.is === "and");
-      const from = joined ? at + 2 : at + 1;
-      const extra = tokens[from]?.apart ? null : partAt(from);
+      const link = tokens[at + 1]?.is;
+      const from = link === "whole-and" || link === "and" ? at + 2 : at + 1;
+      const next = tokens[from];
+      // 2 1/2 and "two and a half" are one number. "One 1/2" and "2 and 1/2" are two.
+      const joins = link === "whole-and" || (link === "and" ? andJoins && !(next?.is === "number" && next.digits) : token.digits && next?.is === "number" && next.digits && !next.apart);
+      const extra = joins ? partAt(from) : null;
       if (extra && extra.value.n < extra.value.d) {
         put(fraction(token.n * extra.value.d + extra.value.n, extra.value.d), true, true);
         at = extra.next;
-      } else if (tokens[at + 1]?.is === "noun" && !tokens[at + 1].apart) {
-        // "the two fractions 1/2 and 1/3" counts the fractions.
-        at += 2;
+      } else if (token.n === 2 && link === "noun") {
+        // "the two fractions 1/2 and 1/3" counts the fractions, and so does "दो भिन्नों का योग".
+        at += ["ka", "of"].includes(tokens[at + 2]?.is ?? "") ? 3 : 2;
       } else {
         put(fraction(token.n), false);
         at += 1;
@@ -317,16 +380,15 @@ function gather(tokens: readonly Read[], byIsOver: "never" | "always" | "last", 
     } else if (token.is === "quarters") {
       const next = tokens[at + 1];
       const whole = next?.is === "number" ? next.n : 1;
+      if (token.more === 2 && next?.is !== "number") return [];
       const value = token.more === 2 ? fraction(2 * whole + 1, 2) : fraction(4 * whole + token.more, 4);
       put(value, true, value.n > value.d);
       at += next?.is === "number" ? 2 : 1;
-    } else if (token.is === "blank" || token.is === "/") {
-      // "?/8", or "/8" alone
-      const bar = token.is === "/" ? at : at + 1;
-      const below = tokens[bar + 1];
-      const whole = tokens[bar]?.is === "/" && below?.is === "number";
+    } else if (token.is === "blank") {
+      const below = tokens[at + 2];
+      const whole = tokens[at + 1]?.is === "/" && below?.is === "number";
       pieces.push(whole ? { is: "B", d: below.n } : { is: "blank" });
-      at = whole ? bar + 2 : at + 1;
+      at += whole ? 3 : 1;
     } else {
       pieces.push({ is: token.is } as Piece);
       at += 1;
@@ -338,20 +400,23 @@ function gather(tokens: readonly Read[], byIsOver: "never" | "always" | "last", 
 /** Leaves out the words that add nothing where they stand. The same word elsewhere may change the question, and then it stays. */
 function tidy(pieces: readonly Piece[]): Piece[] {
   const roles = new Set(pieces.map(({ is }) => is));
-  const shares = roles.has("divide") || roles.has("share") || roles.has("÷");
+  const has = (...some: readonly Piece["is"][]) => some.some((role) => roles.has(role));
   const kept: Piece[] = [];
   // Backwards, so that each word can look at what follows it.
-  for (const [index, piece] of [...pieces.entries()].reverse()) {
+  for (const [index, found] of [...pieces.entries()].reverse()) {
     const [before, next] = [pieces[index - 1], kept[0]];
-    const afterFraction = before?.is === "A" && before.written;
-    if (piece.is === "equal" && shares && next?.is !== "parts") continue;
-    else if (piece.is === "people" && !shares) continue;
-    else if (piece.is === "noun" && (next?.is === "A" || afterFraction || ["more", "less", "mixed"].includes(before?.is ?? "") || (before?.is === "which" && next && ["more", "less", "is"].includes(next.is)))) continue;
-    else if (piece.is === "parts" && afterFraction && next?.is !== "make") continue;
-    else if (piece.is === "make" && before?.is !== "parts" && !(index === 0 && roles.has("parts"))) continue;
-    else if (piece.is === "write" && (roles.has("simplest") || roles.has("add") || roles.has("take") || roles.has("multiply"))) continue;
-    else if (piece.is !== "A" && piece.is === next?.is) continue;
-    else kept.unshift(piece);
+    // "3 भाग" are three parts; "3/4 भाग" is just 3/4.
+    const piece: Piece = found.is === "portion" && (before?.is === "N" || before?.is === "equal") ? { is: "parts" } : found;
+    const after = (...some: readonly Piece["is"][]) => before !== undefined && some.includes(before.is);
+    const spare = {
+      equal: has("divide", "bhag", "share", "÷") && next?.is !== "parts",
+      noun: isAmount(next) || after("A", "more", "less", "mixed") || (after("which") && next !== undefined && ["more", "less", "is"].includes(next.is)),
+      portion: after("A") && !has("into", "divide", "share"),
+      parts: after("A") && !has("into", "make", "much", "divide", "share"),
+      make: after("add", "take", "multiply", "bhag", "divide", "share", "compare", "simplest", "minus", "plus", "gap") || (after("A", "N") && has("plus", "minus", "times", "÷")),
+      write: has("simplest", "add", "take", "multiply"),
+    }[piece.is as string];
+    if (!spare) kept.unshift(piece);
   }
   return kept;
 }
@@ -363,93 +428,107 @@ type Order = "as said" | "turned" | "bigger first";
 type Kind = "add" | "subtract" | "multiply" | "divide" | "compare" | "of" | "rename" | "name" | "wholes" | "parts";
 
 /**
- * Every sentence Bodh can read. | is "or", and ? means "may be left out". What
- * is not here is refused: a sentence that is nearly right is a different sentence.
+ * Every sentence Bodh can read. A is any amount, N a plain whole number, F a
+ * fraction and B a blank such as ?/8; & is "and" or a comma, | is "or", and ? means "may be left
+ * out". What is not here is refused: nearly the same sentence is a different one.
  */
 const SHAPES: readonly (readonly [Kind, Order, readonly string[]])[] = [
   ["add", "as said", [
-    "A plus A total?", "total A plus A", "A plus A of|ko? add", "add A plus A", // 1/2 + 1/3
-    "A is? add to|with? A", "add of? A and|to|with A total?", // add 1/2 and 1/3, the sum of 1/2 and 1/3
-    "A and A of|ko? add", "A in A ko? add", "A ko A in add", "A in add A", // 1/2 और 1/3 का योग, 1/2 में 1/3 जोड़ो
-    "total of A and A", "A and A of? total",
+    "A plus A total?", "total A plus A", "A plus A ka|ko? add", "add A plus A", // 1/2 + 1/3
+    "A is? add to|with? A", "add of? A to|with|& A ko?", "A add A", "A & A total", "total of? A & A", // add 1/2 and 1/3, the sum of 1/2 and 1/3
+    "A &|or A ka|ko add", "A & A add", "A me A ko? add", "A ko A me|se add", "A me add A", "A & A ka total", // 1/2 और 1/3 का योग, 1/2 में 1/3 जोड़ो
   ]],
   ["subtract", "as said", [
-    "A minus A", "take A minus A", "A take A", "from A take A", // 3/4 घटा 1/4
-    "A in? se A ko? take|minus", "A in? se take A", "A in se A less", // 3/4 में से 1/4 घटाओ
+    "A minus A", "take|gap A minus A", "A take A", "from A take A", // 3/4 घटा 1/4
+    "A me? se A ko? take|minus", "A me? se take A", "take A me se A", // 3/4 में से 1/4 घटाओ
   ]],
   ["subtract", "turned", [
-    "take|remove|minus A from A", "A is? take from A", // subtract 1/4 from 3/4
-    "A ko A in? se take", "A take A in? se", // 1/4 को 3/4 में से घटाओ
+    "take|remove|minus A from A", "take of A from A", "A is? take from A", // subtract 1/4 from 3/4
+    "A ko A me? se take", "A take A me? se", "take A ko A me? se", // 1/4 को 3/4 में से घटाओ
   ]],
   ["subtract", "bigger first", [
-    "gap among|of|in A and A", "A and|se A of|in much? gap", "A and A gap", // the difference between 1/2 and 1/3
-    "A and? A se much more|less", "A se A much more|less", "much more|less is A than A", "A is much more|less than A", // 3/4, 1/2 से कितना ज़्यादा है?
+    "gap among|of|in A & A", "A & A gap", "A &|or|se A ka|me much? gap", "A & A ka among ka? much? gap", "A & A me much more|less", // the difference between 1/2 and 1/3
+    "much more|less is A than A", "A is much more|less than A", "by? much is? A is? more|less than A", "A is? more|less than A by? much", "A ,? A se much more|less", "A se A much more|less", // 3/4, 1/2 से कितना ज़्यादा है?
   ]],
   ["multiply", "as said", [
-    "A times A", "A A times", "multiply of? A times A", "A into A", // in India, "2 into 3" is 2 × 3
-    "A is? multiply by|with|to? A", "multiply A by|with|and|to A", "multiply of A and A", // multiply 1/2 by 3, the product of 1/2 and 3
-    "A and A of|ko? multiply", "A ko|in|of A se? multiply", "A in A of multiply", "A se A ko? multiply", // 1/2 को 3 से गुणा करो
+    "A times A", "A N times", "multiply A times A", "A into A", "A multiply A", // in India, "2 into 3" is 2 × 3
+    "A is? multiply by|with A", "multiply A by|with|& A", "A times of A", "multiply A ko A se", "A ka multiply A se make?", "multiply of A & A", // multiply 1/2 by 3, the product of 1/2 and 3
+    "A &|or A ka|ko multiply", "A & A multiply", "A ko|me|ka A se? multiply", "A me A ka multiply", "A se A ko? multiply", // 1/2 को 3 से गुणा करो
   ]],
   ["divide", "as said", [
-    "A people? ÷ A people?", "divide A ÷ A", "A divide A", "divide of A and A", // 3 भाग 4
-    "A people? is? divide by A people?", "divide A people? by A people?", // divide 3 by 4
-    "A people? ko|in A se divide", "A in A of divide", "A of A se divide", "A of divide A se", // 3/4 को 1/8 से भाग दो
-    "divide|share A among|in|to|with? A people", "A is? divide|share among|in|by|to A people", "share A among A", // share 3 rotis among 4 children
-    "A ko|and? A people in ko? divide|share", "A ko A in share", // 3 रोटी 4 बच्चों में बाँटो
-    "divide|make A into|in A equal? parts", "A is? divide into|in A equal? parts", "A ko A equal? parts in divide|share|make", // divide 1/2 into 3 parts
-    "A of A equal? parts make", "A of A equal parts", // 1/2 के 3 हिस्से करो
-    "A in A much turns? fits", "A in much A fits?", // 2 में 1/4 कितनी बार आता है?
+    "A people? ÷ A people?", "divide|bhag A ÷ A", "A bhag|divide A", "divide of A & A", "divide of A by A", "A & A ka divide", // 3 भाग 4
+    "A is? divide by A", "divide A by A", "A is? divide by N people", "divide A by N people", "A is? share by N people", // divide 3 by 4
+    "A ko|me A se bhag|divide", "bhag|divide A ko|me A se", "A me A ka bhag", "A ka A se bhag", "A ka bhag A se", // 3/4 को 1/8 से भाग दो
+    "divide|share A among|in|into|to N people", "A is? divide|share? among|in|into|to N people", "share A among N", // share 3 rotis among 4 children
+    "A ko? N people ko share", "A ko|&? N people me ko? share|divide|bhag", "A ko N me share", // 3 रोटी 4 बच्चों में बाँटो
+    "divide|make A into|in N equal? parts", "A is? divide|make into|in N equal? parts", // divide 1/2 into 3 parts
+    "A ko N equal? parts me share|divide|bhag|make", "A ka N equal? parts make", "A ka N equal parts", // 1/2 के 3 हिस्से करो
+    "in A much A", "A me A much turns? fits", "A me much A fits|is", // 2 में 1/4 कितनी बार आता है?
   ]],
   ["divide", "turned", [
-    "A se A ko|in divide", "A of divide A in", "A of A in divide", // 1/8 से 3/4 को भाग दो
-    "A people divide|share A", "A people in|ko? A ko? divide|share", // 4 friends share 3 rotis
-    "much times? is? A fits|is? in|into A", // how many times does 1/8 fit in 3/4?
+    "A se A ko|me bhag|divide", "A ka bhag A me", "A ka A me bhag", // 1/8 से 3/4 को भाग दो
+    "N people divide|share A", "N people A share", "N people me|ko A ko? share", "N people me A ko? divide|bhag", "N people A divide|bhag", // 4 friends share 3 rotis
+    "much times is? A fits in|into A", "much times is A in|into A", "much times A is? fits? in|into A", "much A parts? is? fits|is? in A", "much parts of A is? fits|is? in A", "much A fits into A", // how many times does 1/8 fit in 3/4?
   ]],
   ["compare", "as said", [
-    "A or A", "compare A and|with|to|or A", "A and|or A of|ko|in? compare", // compare 1/2 and 1/3
-    "is A =|equal to? A", "A and A equal", "which? A and A equal is? which?", // are 1/2 and 2/4 equal?
-    "A or A in? se? which? is? more|less", "A and A in se? which? is? more|less", "A and A which is? more|less", "A and|or A in? se? more|less is? which", // 1/2 और 1/3 में कौन बड़ा है?
-    "which? of? is? more|less is? among|of|in|and? A and|or A", "which of A and|or A is more|less", "which is A or A", // which is more, 1/2 or 1/3?
-    "A is? more|less is? or A", "A more|less is? of A", "A more|less is? A se", // 1/2 बड़ा है या 1/3?
-    "is A more|less than A", "A is more|less than A", "A and? A se more|less", // is 1/2 bigger than 1/3?
+    "A or A", "compare A &|with|to|or A", "A &|or A ka|ko|me? compare", "A & A ka compare &? which more is?", "more|less which is? A or A", // compare 1/2 and 1/3
+    "is A =|equal to? A", "is|which? A & A equal is? which?", "which? A ,? A ka equal is? which?", // are 1/2 and 2/4 equal?
+    "A or A ,? which? is? more|less is? which?", "which A &|or A is? more|less is? which?", "A & A which is? more|less is?", "A & A is? more|less is? which", "A &|or A me se? which? is? more|less is? which? is?", // 1/2 और 1/3 में कौन बड़ा है?
+    "which? of? is? more|less is? ,? among|of|in? A or|& A", "which of A or|& A is more|less", // which is more, 1/2 or 1/3?
+    "which|is? A is? more|less is? or A", "A more|less is? ka A", "which? A more|less is? A se", // is 1/2 bigger, or 1/3?
+    "is A more|less than A", "A is more|less than A", "which? A ,? A se more|less is? which?", // is 1/2 bigger than 1/3?
   ]],
-  ["of", "as said", ["A of total? A", "A total? of A", "total A of A", "remove A of A", "A A of"]], // 3/4 of 20, 20 का 3/4
+  ["of", "as said", ["A of total? A", "A total? ka A", "total A of|ka A", "remove A of A", "N people ka F", "F of N people", "A ka F make"]], // 3/4 of 20, 20 का 3/4
   ["rename", "as said", [
-    "simplest to? simplest? A", "simplest A in|to simplest", "simplest of A", "A ko|of|in|is|to? simplest in?", // 6/8 को सरल करो
-    "A is? =|equal to? B", "B is? =|equal to? A", // 3/4 = ?/8
+    "simplest to|me? simplest? A", "simplest A in|to|into simplest", "write A in|to|into simplest", "simplest of A", "A ko|ka|of|in|is|to? simplest in|me?", // 6/8 को सरल करो
+    "A is? =|equal to? B", "B is? =|equal to? A", "A ka equal B", // 3/4 = ?/8
   ]],
   ["name", "as said", ["A"]],
-  ["wholes", "as said", ["write? A to|in|ko mixed in?", "A ko? mixed in"]], // write 7/4 as a mixed number
-  ["parts", "as said", ["A of A parts", "A parts of A"]], // 3 parts of 1/4
+  ["wholes", "as said", ["write? A to|in|into|ko mixed me?", "A mixed me?", "A to|in|ko mixed me? write"]], // write 7/4 as a mixed number
+  ["parts", "as said", ["N parts of A"]], // 3 parts of 1/4
 ];
 
+const NAMES: Readonly<Record<string, string>> = { A: "[AN]", F: "A", "&": "and|," };
 const shape = (pattern: string) => new RegExp(`^${pattern.split(" ").map((word) => {
-  const choice = `(?:${word.replace("?", "").split("|").join("|")}) `;
+  const choice = `(?:${word.replace("?", "").split("|").map((name) => NAMES[name] ?? name).join("|")}) `;
   return word.endsWith("?") ? `(?:${choice})?` : choice;
 }).join("")}$`);
 const READY = SHAPES.map(([kind, order, patterns]) => ({ kind, order, patterns: patterns.map(shape) }));
 
-/** "What is … ?", "… कितना है?", "= ___" and "How much does each get?" may stand around any question. */
-const BEFORE = /^(?:(?:which|much|is|of|answer) )+/;
-const AFTER = /(?:(?:and )?(?:(?:much|is|which|ko) )*each (?:(?:much|is|each|people|ko|=|blank) )*|(?:(?:=|equal|which|much|is|blank|of answer|answer) )+)$/;
-/** So may "Simplify:" and "in simplest form", when there is something else to work out. */
-const HEADING = /^simplest (?:and )?(?=A \S+.* A )/;
-const ENDING = /^(.*A \S+.* A )(?:in |to )?simplest $/;
+/** "What is …", "How much is …" and "The answer of …" may open any sum. */
+const OPENING = /^(?:which (?:is )?|much is )?(?:answer (?:(?:of|ka) )?)?/;
+/** "= ?", "is how much", "का उत्तर" and "करने पर कितना होगा" may close it. A bare "is" may not: "जोड़ने पर 3/4 है" tells the result. */
+const CLOSING = [
+  /(?:(?:ka )?answer )?(?:par )?(?:is )?(?:(?:=|equal) (?:to )?)?(?:which|much|blank) (?:is )?$/,
+  /(?:= |(?:ka )?answer (?:is )?)$/,
+  // "… जोड़ने पर क्या मिलेगा"
+  /par (?:which|much) each $/,
+  /^(.*[a-z÷] )is $/,
+];
+/** "How much does each get?" may follow only when something is shared, and "How much is left?" only when something is taken away. */
+const EACH = /(?:& |and |, )?(?:each (?:people )?(?:ko )?(?:much|which) (?:is )?(?:each )?|(?:much|which) (?:is )?each (?:people )?(?:each )?)$/;
+const LEFT = /(?:, )?(?:par )?(?:much|which) (?:is )?left (?:is )?$/;
+/** "Simplify:" and "in simplest form" may be added when there is something else to work out. */
+const SIMPLEST = [/^((?:add|take|multiply|divide) )and simplest (?=.*[AN] .+[AN] )/, /^simplest (?:and )?(?=.*[AN] .+[AN] )/, /^(.*[AN] .+[AN] .*?)(?:in |to |and )?simplest $/];
 
 function shapeOf(pieces: readonly Piece[]): Readonly<{ kind: Kind; order: Order }> | undefined {
   const whole = `${pieces.map(({ is }) => is).join(" ")} `;
-  const without = (words: string, ...extras: readonly RegExp[]) => extras.reduce((left, extra) => left.replace(extra, (_, kept: unknown) => (typeof kept === "string" ? kept : "")), words);
-  const forms = [whole, without(whole, AFTER), without(whole, BEFORE), without(whole, BEFORE, AFTER)];
-  const work = forms.map((words) => without(words, HEADING, ENDING, BEFORE, AFTER)).filter((words, index) => words !== forms[index]);
-  for (const words of forms) {
-    const found = READY.find(({ patterns }) => patterns.some((pattern) => pattern.test(words)));
+  const without = (words: string, extra: RegExp) => words.replace(extra, (_, kept: unknown) => (typeof kept === "string" ? kept : ""));
+  const find = (words: string, allowed: (kind: Kind) => boolean) => READY.find(({ kind, patterns }) => allowed(kind) && patterns.some((pattern) => pattern.test(words)));
+  // Which is more, and by how much, are different questions, so nothing may be left out of a comparison.
+  const exact = find(without(whole, /blank $/), () => true);
+  if (exact) return exact;
+  const open = (words: string) => [words, without(words, OPENING)];
+  const closed = [whole, ...CLOSING.map((extra) => without(whole, extra))].flatMap(open);
+  const plain = [...closed, ...closed.flatMap((words) => SIMPLEST.map((extra) => without(words, extra))).flatMap((words) => [words, ...CLOSING.map((extra) => without(words, extra))]).flatMap(open)];
+  // "Pieces of 3/4 m, how many?" does not count the pieces.
+  const counts = !/much (?:is )?$/.test(whole);
+  for (const words of plain) {
+    const found = find(words, (kind) => kind !== "compare" && (kind !== "parts" || counts));
     if (found) return found;
   }
-  for (const words of work) {
-    const found = READY.find(({ kind, patterns }) => kind !== "compare" && patterns.some((pattern) => pattern.test(words)));
-    if (found) return found;
-  }
-  return undefined;
+  return open(without(whole, EACH)).map((words) => find(words, (kind) => kind === "divide")).find(Boolean)
+    ?? open(without(whole, LEFT)).map((words) => find(words, (kind) => kind === "subtract")).find(Boolean);
 }
 
 /* --------------------------------------------------------- the question */
@@ -459,7 +538,7 @@ const trouble = (reason: Trouble): Reading => ({ problem: null, trouble: reason 
 
 function make(gathered: readonly Piece[]): Reading {
   const pieces = tidy(gathered);
-  const amounts = pieces.filter((piece) => piece.is === "A");
+  const amounts = pieces.filter(isAmount);
   const blank = pieces.find((piece) => piece.is === "B");
 
   if (amounts.length === 0) return trouble("words");
@@ -506,7 +585,7 @@ function make(gathered: readonly Piece[]): Reading {
 export function readQuestion(input: string): Reading {
   const words = split(input);
   if (words.length === 0) return trouble("empty");
-  if (words.some((word) => /\d[.,]\d/.test(word))) return trouble("not-yet");
+  if (words.some((word) => /[.,]\d/.test(word))) return trouble("not-yet");
   const tokens = understand(words);
   if (!tokens) return trouble("words");
   const tries = (["never", "always", "last"] as const).flatMap((by) => [false, true].map((and) => make(gather(tokens, by, and))));

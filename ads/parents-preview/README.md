@@ -22,7 +22,8 @@ Everything in it is drawn by the code here. Nothing is bought or licensed from a
 sh make.sh
 ```
 
-It needs Node 22, Python 3, ffmpeg and Playwright's Chromium, and writes `bodh-ad.mp4`.
+It needs Node 22, Python 3, ffmpeg and Playwright's Chromium, and writes `bodh-ad.mp4`
+and a lighter copy, `bodh-ad-whatsapp.mp4`.
 
 - To change words on screen, such as the date or the email address, edit `src/words.js`,
   delete `frames/` and run it again.

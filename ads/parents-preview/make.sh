@@ -10,5 +10,9 @@ if [ -f voice/track.flac ]; then ffmpeg -v error -y -i voice/track.flac voice/tr
 $P make/glyphs.py; $P make/elephant.py; sh bundle.sh
 ffmpeg -v error -y -i voice/track.wav -af "highpass=f=75,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=3400:t=q:w=1.2:g=2.2,acompressor=threshold=-21dB:ratio=2.6:attack=6:release=90:makeup=2,aresample=44100" -ar 44100 voice/voice44.wav
 node render.mjs out=frames scale=0.1 n=1 cues=data/cues.json; $P make/music.py; sh make/level.sh
-node render.mjs out=frames scale=1 n=10 from=0 to=$(node -p "Math.floor(require('./data/timing.json').total*24)") keep=1
-ffmpeg -v error -y -framerate 24 -i frames/f%05d.jpg -i data/final.wav -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart -shortest bodh-ad.mp4
+node render.mjs out=frames scale=1 n=10 from=0 to=$(node -p "Math.ceil(require('./data/timing.json').total*24)") keep=1
+# The film, and a lighter copy for WhatsApp.
+C="-profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -shortest"
+X="in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p"
+ffmpeg -v error -y -framerate 24 -i frames/f%05d.jpg -i data/final.wav -vf "scale=$X" -c:v libx264 -preset medium -crf 19 -c:a aac -b:a 192k $C bodh-ad.mp4
+ffmpeg -v error -y -framerate 24 -i frames/f%05d.jpg -i data/final.wav -vf "scale=720:1280:$X" -c:v libx264 -preset medium -crf 22 -maxrate 1600k -bufsize 3200k -c:a aac -b:a 128k $C bodh-ad-whatsapp.mp4

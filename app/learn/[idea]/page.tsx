@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { IDEAS } from "../../../lib/ideas";
-import { isIdeaId } from "../../../lib/path";
+import { IDEA_IDS, isIdeaId } from "../../../lib/path";
 import { Lesson } from "./Lesson";
 
 type Props = Readonly<{ params: Promise<{ idea: string }> }>;
+
+export const dynamicParams = false;
+export const generateStaticParams = () => IDEA_IDS.map((idea) => ({ idea }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { idea } = await params;

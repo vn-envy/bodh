@@ -54,7 +54,7 @@ Nothing else is needed: lessons, practice, reviews and typed questions all run o
 | `lib/path.ts`, `lib/progress.ts` | The order of ideas, what is learned, and when it comes back. |
 | `app/blocks/` | Draws a scene in 3D (three.js) or as SVG. Both use the same flat projection, so equal parts always look equal. |
 | `app/` | Five screens: home, lesson, your question, review, parents. |
-| `worker/` | Two optional routes, `/api/read` and `/api/voice`. |
+| `worker/` | Two optional routes, `/api/read` and `/api/voice`. Everything else online is a file. |
 
 **The model reads, the code teaches.** When OpenAI is switched on it may only copy a question out of a photo or a story. What it returns has to pass the same rules as a typed question, and no answer or explanation ever comes from it.
 
@@ -62,10 +62,34 @@ Nothing else is needed: lessons, practice, reviews and typed questions all run o
 
 ## Putting it online
 
-It is a standard Cloudflare Worker with static files, so any host that runs one will do. Two rules matter because Bodh is for children under 13:
+Bodh runs on [Cloudflare](https://developers.cloudflare.com/workers/static-assets/). Every page is a finished file, so lessons are free to serve and never wait for a server. Only the two optional routes run code.
 
-- **ChatGPT Sites** asks that a site made for children under 13 [stays private and non-commercial](https://learn.chatgpt.com/docs/sites.md). A public Bodh needs another host. Change `metadataBase` in `app/layout.tsx` to the new address.
-- **OpenAI** asks for [zero data retention](https://platform.openai.com/docs/guides/safety-checks/under-18-api-guidance) before its API handles personal data of children under 13. Leave `OPENAI_API_KEY` empty until that is in place. Bodh teaches everything without it.
+```sh
+npm run preview    # the finished site on this computer, in Cloudflare's own runtime
+npx wrangler login # once
+npm run deploy     # runs every test, then puts it online
+npx wrangler rollback # if something is wrong, goes back to the version before
+```
+
+The address is `SITE` in `app/layout.tsx`, and the account's name is part of it. For your own domain, change `SITE` and add the `routes` line shown in `wrangler.jsonc`.
+
+| | |
+|---|---|
+| `wrangler.jsonc` | The site's name and settings. It keeps no logs, because they would hold children's network addresses. |
+| `public/_headers` | Tells browsers that a page may load from and send to this site only. |
+| `public/_redirects` | Where links to Bodh's first version lead now. |
+
+**Photos, word problems and the AI voice** stay off until you switch them on. OpenAI asks for [zero data retention](https://platform.openai.com/docs/guides/safety-checks/under-18-api-guidance) before its API handles personal data of children under 13, so get that first. Then:
+
+```sh
+npx wrangler d1 create bodh --binding DB --update-config
+npx wrangler d1 execute bodh --remote --file drizzle/0001_wide_mach_iv.sql
+npx wrangler secret put BODH_RATE_LIMIT_SALT # any long random text
+npx wrangler secret put OPENAI_API_KEY
+npm run deploy
+```
+
+The database only counts how often the reader is used. The voice also needs `BODH_TTS_RUNTIME_ENABLED` set to `true` in the same way.
 
 ## Earlier version
 

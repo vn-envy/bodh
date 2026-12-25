@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Every page is written out as a file at build time.
+  output: "export",
 };
 
 export default nextConfig;

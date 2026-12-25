@@ -1,0 +1,18 @@
+# Nothing a page loads or sends can go anywhere but this site.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+  Referrer-Policy: same-origin
+  X-Content-Type-Options: nosniff
+
+# The data a page needs when a child moves on without a full reload.
+/*.rsc
+  Content-Type: text/x-component
+
+# Their names change whenever their contents do.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/art/*
+  Cache-Control: public, max-age=604800
